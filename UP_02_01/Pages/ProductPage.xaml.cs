@@ -27,7 +27,7 @@ namespace UP_02_01.Pages
 
         private void TypeProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-
+           
         }
     }
 }

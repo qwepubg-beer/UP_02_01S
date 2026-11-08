@@ -26,6 +26,7 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             <Button Name="Exit" Click="Exit_Click" Grid.Column="5"></Button>
+            <Button Name="Back" Click="Exit_Click" Grid.Column="0"></Button>
         </Grid>
         <Frame Name="MainFrame" NavigationUIVisibility="Hidden" Grid.Row="1" Grid.ColumnSpan="2"></Frame>
     </Grid>
