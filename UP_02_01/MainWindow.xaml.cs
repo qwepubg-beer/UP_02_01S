@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using UP_02_01.Pages;
 
 namespace UP_02_01
 {
@@ -23,11 +24,83 @@ namespace UP_02_01
         public MainWindow()
         {
             InitializeComponent();
+            showMenu();
+        }
+        private void showMenu()
+        {
+            if (!(Core.AuthUsers is null))
+            {
+                Exit.Content = "выход";
+                TB_UserName.Text = Core.AuthUsers.FIO;
+                switch (Core.AuthUsers.RoleID)
+                {
+                    case 1:
+                        Product.Visibility= Visibility.Visible;
+                        Order.Visibility = Visibility.Visible;
+                        EditOrder.Visibility = Visibility.Visible;
+                        EditProduct.Visibility = Visibility.Visible;
+                        break;
+                    case 2:
+                        Product.Visibility = Visibility.Visible; 
+                        Order.Visibility = Visibility.Visible;
+                        break;
+                    case 3:
+                        Product.Visibility = Visibility.Visible;
+                        break;
+                }
+            }
+            {
+                TB_UserName.Text = "";
+                MainFrame.NavigationService.Navigate(new AuthPage());
+                Exit.Content = "вход";
+            }
+        }
+        private void putAwayMenu()
+        {
+            Product.Visibility = Visibility.Collapsed;
+            Order.Visibility = Visibility.Collapsed;
+            EditOrder.Visibility = Visibility.Collapsed;
+            EditProduct.Visibility = Visibility.Collapsed;
         }
 
         private void Exit_Click(object sender, RoutedEventArgs e)
         {
+            if (Core.AuthUsers is null)
+            {
+                MainFrame.NavigationService.Navigate(new AuthPage());
+            }
+            else
+            {
+                Core.AuthUsers = null;
+                putAwayMenu();
+                showMenu();
+            }
 
+        }
+
+        private void Back_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainFrame.NavigationService.CanGoBack) { MainFrame.NavigationService.GoBack(); }
+        }
+
+        private void EditOrder_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void EditProduct_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void Order_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void Product_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.NavigationService.Navigate(new ProductPage());
         }
     }
 }
