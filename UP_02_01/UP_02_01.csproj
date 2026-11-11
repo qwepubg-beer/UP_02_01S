@@ -35,8 +35,15 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.5.0.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
     <Reference Include="System.Xml" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Core" />
@@ -55,6 +62,47 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="bd.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Manufactorer.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Orders.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Order_items.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Order_Status.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Products.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Product_Category.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PVZs.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Suppliers.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="sysdiagrams.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Units.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Users.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="User_Roles.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -62,6 +110,16 @@
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="bd.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>bd.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="bd.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>bd.edmx</DependentUpon>
     </Compile>
     <Compile Include="Core.cs" />
     <Compile Include="ITrackChanges.cs" />
@@ -120,6 +178,14 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EntityDeploy Include="bd.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>bd.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="bd.edmx.diagram">
+      <DependentUpon>bd.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -131,6 +197,21 @@
   <ItemGroup>
     <Folder Include="docs\" />
     <Folder Include="Images\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="bd.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>bd.Context.cs</LastGenOutput>
+      <DependentUpon>bd.edmx</DependentUpon>
+    </Content>
+    <Content Include="bd.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>bd.edmx</DependentUpon>
+      <LastGenOutput>bd.cs</LastGenOutput>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
