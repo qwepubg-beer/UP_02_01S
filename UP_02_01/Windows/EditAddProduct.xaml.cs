@@ -18,7 +18,7 @@ namespace UP_02_01.Windows
         private bool _isEditMode = false;
         private string _oldImagePath = null;
         private string _tempNewImagePath = null;
-        private static bool _isWindowOpen = false;
+        public static bool _isWindowOpen = false;
         public EditAddProduct(Products product = null)
         {
             InitializeComponent();

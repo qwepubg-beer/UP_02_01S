@@ -12,7 +12,7 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="10*"/>
         </Grid.RowDefinitions>
-        <Grid Name="AdminMenu" >
+        <Grid Name="AdminMenu" Visibility="Collapsed">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="1*"/>
                 <ColumnDefinition Width="1*"/>
@@ -27,7 +27,7 @@
                 <ComboBoxItem Content="Цена возрастание"></ComboBoxItem>
             </ComboBox>
             <Button Name="GoToEditWindow" Click="GoToEditPage_Click" Grid.Column="3" Content="Изменить" Visibility="Collapsed"/>
-            <Button Name="GoToAddWindow" Click="GoToEditPage_Click" Grid.Column="4" Content="Добавить" Visibility="Collapsed"/>
+            <Button Name="GoToAddWindow" Click="GoToAddWindow_Click" Grid.Column="4" Content="Добавить" Visibility="Collapsed"/>
         </Grid>
         <ListView Name="ProductsListView" HorizontalContentAlignment="Stretch" Grid.Row="1" Margin="0,5">
             <ListView.ItemTemplate>

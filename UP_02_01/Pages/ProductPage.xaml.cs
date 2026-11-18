@@ -13,6 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using UP_02_01.Windows;
 
 namespace UP_02_01.Pages
 {
@@ -31,6 +32,7 @@ namespace UP_02_01.Pages
         private void loadMenu()
         {
             AdminMenu.Visibility = Visibility.Visible;
+            if(Core.AuthUsers.RoleID==1) { GoToAddWindow.Visibility = Visibility.Visible; GoToEditWindow.Visibility = Visibility.Visible; }
         }
         private void load()
         {
@@ -63,7 +65,30 @@ namespace UP_02_01.Pages
 
         private void GoToEditPage_Click(object sender, RoutedEventArgs e)
         {
+            if (EditAddProduct._isWindowOpen)
+            {
+                MessageBox.Show("Окно редактирования уже открыто. Закройте его, чтобы продолжить.",
+                                "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            Products selectedProduct = ProductsListView.SelectedItem as Products;
+            if (selectedProduct != null)
+            {
+                var editWindow = new EditAddProduct(selectedProduct);
+                editWindow.ShowDialog();
+            }
+        }
 
+        private void GoToAddWindow_Click(object sender, RoutedEventArgs e)
+        {
+            if (EditAddProduct._isWindowOpen)
+            {
+                MessageBox.Show("Окно редактирования уже открыто. Закройте его, чтобы продолжить.",
+                                "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            var editWindow = new EditAddProduct(null);
+            editWindow.ShowDialog();
         }
     }
 }
