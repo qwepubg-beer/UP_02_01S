@@ -21,7 +21,11 @@
                 <ColumnDefinition Width="1*"/>
             </Grid.ColumnDefinitions>
             <TextBox Name="Search" Height="40" SelectionChanged="Search_SelectionChanged"></TextBox>
-            <ComboBox x:Name="TypeProductComboBox" Grid.Column="3" IsEditable="True" DisplayMemberPath="Name" SelectedValuePath="Id" SelectionChanged="TypeProductComboBox_SelectionChanged" Height="40"></ComboBox>  
+            <ComboBox x:Name="TypeProductComboBox" Grid.Column="3" IsEditable="True" DisplayMemberPath="Name" SelectedValuePath="Id" SelectionChanged="TypeProductComboBox_SelectionChanged" Height="40"></ComboBox>
+            <ComboBox x:Name="SortComboBox" Grid.Column="4" IsEditable="True" SelectionChanged="SortComboBox_SelectionChanged" Height="40">
+                <ComboBoxItem Content="Цена убывание"></ComboBoxItem>
+                <ComboBoxItem Content="Цена возрастание"></ComboBoxItem>
+            </ComboBox>
         </Grid>
         <ListView Name="ProductsListView" HorizontalContentAlignment="Stretch" Grid.Row="1" Margin="0,5">
             <ListView.ItemTemplate>

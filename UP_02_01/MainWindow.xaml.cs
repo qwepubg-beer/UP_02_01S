@@ -28,10 +28,8 @@ namespace UP_02_01
         }
         public void showMenu()
         {
-            if (!(Core.AuthUsers is null))
-            {
-                Exit.Content = "выход";
-                TB_UserName.Text = Core.AuthUsers.FIO;
+            if (Core.AuthUsers !=null)
+            {       
                 switch (Core.AuthUsers.RoleID)
                 {
                     case 1:
@@ -39,24 +37,30 @@ namespace UP_02_01
                         Order.Visibility = Visibility.Visible;
                         EditOrder.Visibility = Visibility.Visible;
                         EditProduct.Visibility = Visibility.Visible;
-                        MainFrame.NavigationService.Navigate(new ProductPage());
+                        addMenu();
                         break;
                     case 2:
                         Product.Visibility = Visibility.Visible; 
                         Order.Visibility = Visibility.Visible;
-                        MainFrame.NavigationService.Navigate(new ProductPage());
+                        addMenu();
                         break;
                     case 3:
                         Product.Visibility = Visibility.Visible;
-                        MainFrame.NavigationService.Navigate(new ProductPage());
+                        addMenu();
+
                         break;
                 }
             }
             {
-                TB_UserName.Text = "";
                 MainFrame.NavigationService.Navigate(new AuthPage());
-                Exit.Content = "вход";
             }
+        }
+        private void addMenu()
+        {
+            TB_UserName.Text = Core.AuthUsers.FIO;
+            TB_UserName.Visibility = Visibility.Visible;
+            Exit.Visibility = Visibility.Visible;
+            MainFrame.NavigationService.Navigate(new ProductPage());
         }
         private void putAwayMenu()
         {
@@ -76,7 +80,9 @@ namespace UP_02_01
             {
                 Core.AuthUsers = null;
                 putAwayMenu();
-                showMenu();
+                TB_UserName.Visibility= Visibility.Collapsed;
+                Exit.Visibility = Visibility.Collapsed;
+                MainFrame.NavigationService.Navigate(new AuthPage());
             }
 
         }
@@ -88,17 +94,17 @@ namespace UP_02_01
 
         private void EditOrder_Click(object sender, RoutedEventArgs e)
         {
-
+            
         }
 
         private void EditProduct_Click(object sender, RoutedEventArgs e)
         {
-
+            MainFrame.NavigationService.Navigate(new EditProductPage());
         }
 
         private void Order_Click(object sender, RoutedEventArgs e)
         {
-
+            MainFrame.NavigationService.Navigate(new OrderPage());
         }
 
         private void Product_Click(object sender, RoutedEventArgs e)

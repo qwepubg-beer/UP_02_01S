@@ -25,21 +25,35 @@ namespace UP_02_01.Pages
         public ProductPage()
         {
             InitializeComponent();
+            load();
         }
         private void load()
         {
-            Products = new ObservableCollection<Products>(Core.BicycleEntities.Products.Where(a=>a.IsActive).ToList());
-            ProductsListView.ItemsSource = Products;    
+            Products = new ObservableCollection<Products>(Core.BicycleEntities.Products.Where(a => a.IsActive).ToList());
+            ProductsListView.ItemsSource = Products;
         }
         private void TypeProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             var item = TypeProductComboBox.SelectedItem as Product_Category;
-            ProductsListView.ItemsSource = Products.Where(a=>a.CategoryID==item.Category_Product_ID).ToList();  
+            ProductsListView.ItemsSource = Products.Where(a => a.CategoryID == item.Category_Product_ID).ToList();
         }
 
         private void Search_SelectionChanged(object sender, RoutedEventArgs e)
         {
             ProductsListView.ItemsSource = Products.Where(a => a.Name.Contains(Search.Text)).ToList();
         }
+
+        private void SortComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (SortComboBox.SelectedItem != null)
+            {
+                switch (SortComboBox.SelectedIndex)
+                {
+                    case 0: ProductsListView.ItemsSource = Products.OrderByDescending(a => a.Price).ToList(); break;
+                    case 1: ProductsListView.ItemsSource = Products.OrderBy(a => a.Price).ToList(); break;
+                }
+            }
+        }
     }
 }
+

@@ -18,29 +18,15 @@
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <Grid Grid.Row="0" Margin="5">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="1*"/>
-                    <ColumnDefinition Width="1*"/>
-                    <ColumnDefinition Width="1*"/>
-                    <ColumnDefinition Width="1*"/>
-                    <ColumnDefinition Width="1*"/>
-                </Grid.ColumnDefinitions>
-                <TextBox Name="Search" Height="30" SelectionChanged="Search_SelectionChanged" Grid.ColumnSpan="2" Margin="0,0,5,0"/>
-                <ComboBox x:Name="TypeProductComboBox" Grid.Column="3" Grid.ColumnSpan="2" IsEditable="True" DisplayMemberPath="Name" SelectedValuePath="Category_Product_ID" SelectionChanged="TypeProductComboBox_SelectionChanged" Height="30"/>
-            </Grid>
             <ListView x:Name="ProductsListView" Grid.Row="1" HorizontalContentAlignment="Stretch" Margin="5" 
                   SelectionChanged="ProductsListView_SelectionChanged">
                 <ListView.View>
                     <GridView>
-                        <GridViewColumn Header="Артикул" DisplayMemberBinding="{Binding ProductID}" Width="80"/>
+                        <GridViewColumn Header="Артикул" DisplayMemberBinding="{Binding ProductID}" Width="60"/>
                         <GridViewColumn Header="Название" DisplayMemberBinding="{Binding Name}" Width="150"/>
                         <GridViewColumn Header="Категория" DisplayMemberBinding="{Binding Product_Category.Name}" Width="120"/>
-                        <GridViewColumn Header="Производитель" DisplayMemberBinding="{Binding Manufactorer.Name}" Width="120"/>
-                        <GridViewColumn Header="Поставщик" DisplayMemberBinding="{Binding Suppliers.Name}" Width="120"/>
-                        <GridViewColumn Header="Цена" DisplayMemberBinding="{Binding Price, StringFormat={}{0:C}}" Width="80"/>
+                        <GridViewColumn Header="Цена" DisplayMemberBinding="{Binding Price, StringFormat={}{0:C}}" Width="60"/>
                         <GridViewColumn Header="Скидка" DisplayMemberBinding="{Binding Discount, StringFormat={}{0}%}" Width="60"/>
-                        <GridViewColumn Header="Кол-во" DisplayMemberBinding="{Binding Quantity}" Width="60"/>
                     </GridView>
                 </ListView.View>
             </ListView>
@@ -49,24 +35,16 @@
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel x:Name="EditPanel">
                     <TextBlock Text="Редактирование товара" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
-
                     <TextBlock Text="Название:"/>
                     <TextBox x:Name="TxtName" Margin="0,0,0,5"/>
-
                     <TextBlock Text="Описание:"/>
                     <TextBox x:Name="TxtDescription" Margin="0,0,0,5" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
-
                     <TextBlock Text="Категория:"/>
                     <ComboBox x:Name="CmbCategory" DisplayMemberPath="Name" SelectedValuePath="Category_Product_ID" Margin="0,0,0,5"/>
-
                     <TextBlock Text="Производитель:"/>
                     <ComboBox x:Name="CmbManufactorer" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
-
                     <TextBlock Text="Поставщик:"/>
                     <ComboBox x:Name="CmbSupplier" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
-
-                    <TextBlock Text="Единица измерения:"/>
-                    <ComboBox x:Name="CmbUnit" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
                     <TextBlock Text="Цена:"/>
                     <TextBox x:Name="TxtPrice" Margin="0,0,0,5"/>
                     <TextBlock Text="Количество:"/>

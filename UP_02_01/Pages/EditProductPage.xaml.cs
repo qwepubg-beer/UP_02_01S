@@ -29,44 +29,28 @@ namespace UP_02_01.Pages
         public EditProductPage()
         {
             InitializeComponent();
+            LoadData();
         }
         private void LoadData()
         {
-            // Загрузка товаров с подгрузкой связанных таблиц
-            ProductsListView.ItemsSource = Core.BicycleEntities.Products
-                .Include("Product_Category")
-                .Include("Manufactorer")
-                .Include("Suppliers")
-                .ToList();
-
-            // Заполнение ComboBox для фильтров и редактирования
+            ProductsListView.ItemsSource = Core.BicycleEntities.Products.ToList();
             var categories = Core.BicycleEntities.Product_Category.ToList();
             var manufacturers = Core.BicycleEntities.Manufactorer.ToList();
             var suppliers = Core.BicycleEntities.Suppliers.ToList();
-
-            TypeProductComboBox.ItemsSource = categories;
-
             CmbCategory.ItemsSource = categories;
             CmbManufactorer.ItemsSource = manufacturers;
             CmbSupplier.ItemsSource = suppliers;
-            // Если есть таблица Units, раскомментируйте:
-            // CmbUnit.ItemsSource = _db.Units.ToList();
         }
-
-        // Выбор строки в таблице
         private void ProductsListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (ProductsListView.SelectedItem is Products product)
             {
                 _selectedProduct = product;
-
-                // Заполняем поля формы
                 TxtName.Text = product.Name;
                 TxtDescription.Text = product.Description;
                 CmbCategory.SelectedValue = product.CategoryID;
                 CmbManufactorer.SelectedValue = product.ManufactorerID;
                 CmbSupplier.SelectedValue = product.SupplierID;
-                // CmbUnit.SelectedValue = product.UnitID;
                 TxtPrice.Text = product.Price?.ToString();
                 TxtQuantity.Text = product.Quantity?.ToString();
                 TxtDiscount.Text = product.Discount?.ToString();
@@ -74,16 +58,12 @@ namespace UP_02_01.Pages
                 ChkIsActive.IsChecked = product.IsActive;
             }
         }
-
-        // Кнопка "Добавить" (подготовка формы для новой записи)
         private void BtnAdd_Click(object sender, RoutedEventArgs e)
         {
             _selectedProduct = null;
             ClearForm();
             TxtName.Focus();
         }
-
-        // Кнопка "Сохранить" (Add или Update)
         private void BtnSave_Click(object sender, RoutedEventArgs e)
         {
             try
@@ -94,18 +74,16 @@ namespace UP_02_01.Pages
                     return;
                 }
 
-                if (_selectedProduct == null) // Добавление нового
+                if (_selectedProduct == null)
                 {
                     var newProduct = new Products
                     {
-                        // Генерация ID (лучше делать в БД через автоинкремент, но если ID строка - генерируем GUID)
                         ProductID = Guid.NewGuid().ToString().Substring(0, 8),
                         Name = TxtName.Text,
                         Description = TxtDescription.Text,
                         CategoryID = (int?)CmbCategory.SelectedValue,
                         ManufactorerID = (int)CmbManufactorer.SelectedValue,
                         SupplierID = (int)CmbSupplier.SelectedValue,
-                        // UnitID = (int)CmbUnit.SelectedValue,
                         Price = string.IsNullOrEmpty(TxtPrice.Text) ? (double?)null : double.Parse(TxtPrice.Text),
                         Quantity = string.IsNullOrEmpty(TxtQuantity.Text) ? (int?)null : int.Parse(TxtQuantity.Text),
                         Discount = string.IsNullOrEmpty(TxtDiscount.Text) ? (double?)null : double.Parse(TxtDiscount.Text),
@@ -114,7 +92,7 @@ namespace UP_02_01.Pages
                     };
                     Core.BicycleEntities.Products.Add(newProduct);
                 }
-                else // Редактирование существующего
+                else
                 {
                     var prodToUpdate = Core.BicycleEntities.Products.Find(_selectedProduct.ProductID);
                     if (prodToUpdate != null)
@@ -124,7 +102,6 @@ namespace UP_02_01.Pages
                         prodToUpdate.CategoryID = (int?)CmbCategory.SelectedValue;
                         prodToUpdate.ManufactorerID = (int)CmbManufactorer.SelectedValue;
                         prodToUpdate.SupplierID = (int)CmbSupplier.SelectedValue;
-                        // prodToUpdate.UnitID = (int)CmbUnit.SelectedValue;
                         prodToUpdate.Price = string.IsNullOrEmpty(TxtPrice.Text) ? (double?)null : double.Parse(TxtPrice.Text);
                         prodToUpdate.Quantity = string.IsNullOrEmpty(TxtQuantity.Text) ? (int?)null : int.Parse(TxtQuantity.Text);
                         prodToUpdate.Discount = string.IsNullOrEmpty(TxtDiscount.Text) ? (double?)null : double.Parse(TxtDiscount.Text);
@@ -134,7 +111,7 @@ namespace UP_02_01.Pages
                 }
 
                 Core.BicycleEntities.SaveChanges();
-                LoadData(); // Обновляем таблицу
+                LoadData();
                 ClearForm();
                 MessageBox.Show("Данные сохранены!");
             }
@@ -143,8 +120,6 @@ namespace UP_02_01.Pages
                 MessageBox.Show("Ошибка при сохранении: " + ex.Message);
             }
         }
-
-        // Кнопка "Удалить"
         private void BtnDelete_Click(object sender, RoutedEventArgs e)
         {
             if (_selectedProduct != null)
@@ -153,11 +128,11 @@ namespace UP_02_01.Pages
                 {
                     try
                     {
-                        var prod = _db.Products.Find(_selectedProduct.ProductID);
+                        var prod = Core.BicycleEntities.Products.Find(_selectedProduct.ProductID);
                         if (prod != null)
                         {
-                            _db.Products.Remove(prod);
-                            _db.SaveChanges();
+                            prod.IsActive = false;
+                            Core.BicycleEntities.SaveChanges();
                             LoadData();
                             ClearForm();
                         }
@@ -169,8 +144,6 @@ namespace UP_02_01.Pages
                 }
             }
         }
-
-        // Кнопка очистки формы
         private void BtnClear_Click(object sender, RoutedEventArgs e)
         {
             ClearForm();
@@ -187,13 +160,10 @@ namespace UP_02_01.Pages
             CmbCategory.SelectedIndex = -1;
             CmbManufactorer.SelectedIndex = -1;
             CmbSupplier.SelectedIndex = -1;
-            // CmbUnit.SelectedIndex = -1;
             ChkIsActive.IsChecked = false;
             ProductsListView.SelectedItem = null;
             _selectedProduct = null;
         }
-        private void Search_SelectionChanged(object sender, RoutedEventArgs e) { /* Ваша логика поиска */ }
-        private void TypeProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) { /* Ваша логика фильтрации */ }
     }
 }
 
