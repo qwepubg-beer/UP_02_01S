@@ -1,59 +1,61 @@
-﻿<Page x:Class="UP_02_01.Pages.EditProductPage"
-      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:System="clr-namespace:System;assembly=mscorlib" 
-      xmlns:local="clr-namespace:UP_02_01.Pages"
-      mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="EditProductPage">
+﻿<Window x:Class="UP_02_01.Windows.EditAddProduct"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:UP_02_01.Windows"
+        mc:Ignorable="d"
+        Title="EditAddProduct" Height="450" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="350" />
+            <ColumnDefinition Width="4*" />
+            <ColumnDefinition Width="4*" />
         </Grid.ColumnDefinitions>
-        <Grid Grid.Column="0">
+
+        <!-- Левая часть: Изображение -->
+        <Grid Grid.Column="0" Margin="10">
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="8*"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <ListView x:Name="ProductsListView" Grid.Row="1" HorizontalContentAlignment="Stretch" Margin="5" 
-                  SelectionChanged="ProductsListView_SelectionChanged">
-                <ListView.View>
-                    <GridView>
-                        <GridViewColumn Header="Артикул" DisplayMemberBinding="{Binding ProductID}" Width="60"/>
-                        <GridViewColumn Header="Название" DisplayMemberBinding="{Binding Name}" Width="150"/>
-                        <GridViewColumn Header="Категория" DisplayMemberBinding="{Binding Product_Category.Name}" Width="120"/>
-                        <GridViewColumn Header="Цена" DisplayMemberBinding="{Binding Price, StringFormat={}{0:C}}" Width="60"/>
-                        <GridViewColumn Header="Скидка" DisplayMemberBinding="{Binding Discount, StringFormat={}{0}%}" Width="60"/>
-                    </GridView>
-                </ListView.View>
-            </ListView>
+            <!-- Заглушка по умолчанию, если пути нет -->
+            <Image x:Name="ProductImage" MaxHeight="300" MaxWidth="200" VerticalAlignment="Center" Stretch="Uniform" Source="/Images/picture.png"/>
+            <Button Name="EditPath" Content="Изменить фото" Grid.Row="1" MaxHeight="40" MaxWidth="200" Click="BtnChangeImage_Click"/>
         </Grid>
+
+        <!-- Правая часть: Форма редактирования -->
         <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1,0,0,0" Padding="10">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel x:Name="EditPanel">
-                    <TextBlock Text="Редактирование товара" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
                     <TextBlock Text="Название:"/>
                     <TextBox x:Name="TxtName" Margin="0,0,0,5"/>
+
                     <TextBlock Text="Описание:"/>
                     <TextBox x:Name="TxtDescription" Margin="0,0,0,5" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
+
                     <TextBlock Text="Категория:"/>
                     <ComboBox x:Name="CmbCategory" DisplayMemberPath="Name" SelectedValuePath="Category_Product_ID" Margin="0,0,0,5"/>
+
                     <TextBlock Text="Производитель:"/>
                     <ComboBox x:Name="CmbManufactorer" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
+
                     <TextBlock Text="Поставщик:"/>
                     <ComboBox x:Name="CmbSupplier" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
+
                     <TextBlock Text="Цена:"/>
                     <TextBox x:Name="TxtPrice" Margin="0,0,0,5"/>
+
                     <TextBlock Text="Количество:"/>
                     <TextBox x:Name="TxtQuantity" Margin="0,0,0,5"/>
+
+                    <TextBlock Text="Единица измерения:"/>
+                    <ComboBox x:Name="CmbUnit" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
+
                     <TextBlock Text="Скидка (%):"/>
                     <TextBox x:Name="TxtDiscount" Margin="0,0,0,5"/>
-                   <TextBlock Text="Путь к фото:"/>
-                    <TextBox x:Name="TxtPhoto" Margin="0,0,0,5"/>
+
                     <CheckBox x:Name="ChkIsActive" Content="Активен" Margin="0,10,0,10"/>
+
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <Button x:Name="BtnAdd" Content="Добавить" Width="90" Height="30" Margin="0,0,10,0" Click="BtnAdd_Click"/>
                         <Button x:Name="BtnSave" Content="Сохранить" Width="90" Height="30" Margin="0,0,10,0" Click="BtnSave_Click"/>
@@ -64,4 +66,4 @@
             </ScrollViewer>
         </Border>
     </Grid>
-</Page>
+</Window>

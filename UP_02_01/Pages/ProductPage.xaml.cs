@@ -26,10 +26,16 @@ namespace UP_02_01.Pages
         {
             InitializeComponent();
             load();
+            loadMenu();
+        }
+        private void loadMenu()
+        {
+            AdminMenu.Visibility = Visibility.Visible;
         }
         private void load()
         {
             Products = new ObservableCollection<Products>(Core.BicycleEntities.Products.Where(a => a.IsActive).ToList());
+            TypeProductComboBox.ItemsSource = Core.BicycleEntities.Product_Category.ToList();   
             ProductsListView.ItemsSource = Products;
         }
         private void TypeProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -53,6 +59,11 @@ namespace UP_02_01.Pages
                     case 1: ProductsListView.ItemsSource = Products.OrderBy(a => a.Price).ToList(); break;
                 }
             }
+        }
+
+        private void GoToEditPage_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }
