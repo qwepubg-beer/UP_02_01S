@@ -21,15 +21,15 @@ namespace UP_02_01
     
         public string ID { get; set; }
         public int UserID { get; set; }
-        public int pvzid { get; set; }
+        public int DeliveryPointID { get; set; }
         public int OrderStatusID { get; set; }
-        public Nullable<int> receiptCode { get; set; }
-        public Nullable<System.DateTime> orderDate { get; set; }
-        public Nullable<System.DateTime> deliveryDate { get; set; }
+        public Nullable<int> ReceiptCode { get; set; }
+        public Nullable<System.DateTime> OrderDate { get; set; }
+        public Nullable<System.DateTime> DeliveryDate { get; set; }
     
+        public virtual DeliveryPoint DeliveryPoint { get; set; }
         public virtual ICollection<Order_items> Order_items { get; set; }
         public virtual Order_Status Order_Status { get; set; }
-        public virtual PVZs PVZs { get; set; }
         public virtual Users Users { get; set; }
     }
 }

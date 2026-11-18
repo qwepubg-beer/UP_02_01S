@@ -8,91 +8,82 @@
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="EditProductPage">
-    <Page.Resources>
-        <x:Array x:Key="CategoriesArray" Type="System:String">
-            <System:String>Углеводы</System:String>
-            <System:String>Белки</System:String>
-            <System:String>Жиры</System:String>
-            <System:String>Сладости</System:String>
-        </x:Array>
-    </Page.Resources>
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="10*"/>
-        </Grid.RowDefinitions>
-        <Grid Grid.Row="0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="7*"/>
-                <ColumnDefinition/>
-                <ColumnDefinition/>
-            </Grid.ColumnDefinitions>
-            <Button Name="Save" Content="Сохранить" Click="Save_Click" Grid.Column="1"/>
-            <Button Name="Add" Content="Добавить" Click="Add_Click" Grid.Column="2"/>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="350" />
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Margin="5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+                <TextBox Name="Search" Height="30" SelectionChanged="Search_SelectionChanged" Grid.ColumnSpan="2" Margin="0,0,5,0"/>
+                <ComboBox x:Name="TypeProductComboBox" Grid.Column="3" Grid.ColumnSpan="2" IsEditable="True" DisplayMemberPath="Name" SelectedValuePath="Category_Product_ID" SelectionChanged="TypeProductComboBox_SelectionChanged" Height="30"/>
+            </Grid>
+            <ListView x:Name="ProductsListView" Grid.Row="1" HorizontalContentAlignment="Stretch" Margin="5" 
+                  SelectionChanged="ProductsListView_SelectionChanged">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Артикул" DisplayMemberBinding="{Binding ProductID}" Width="80"/>
+                        <GridViewColumn Header="Название" DisplayMemberBinding="{Binding Name}" Width="150"/>
+                        <GridViewColumn Header="Категория" DisplayMemberBinding="{Binding Product_Category.Name}" Width="120"/>
+                        <GridViewColumn Header="Производитель" DisplayMemberBinding="{Binding Manufactorer.Name}" Width="120"/>
+                        <GridViewColumn Header="Поставщик" DisplayMemberBinding="{Binding Suppliers.Name}" Width="120"/>
+                        <GridViewColumn Header="Цена" DisplayMemberBinding="{Binding Price, StringFormat={}{0:C}}" Width="80"/>
+                        <GridViewColumn Header="Скидка" DisplayMemberBinding="{Binding Discount, StringFormat={}{0}%}" Width="60"/>
+                        <GridViewColumn Header="Кол-во" DisplayMemberBinding="{Binding Quantity}" Width="60"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
         </Grid>
-        <ListView x:Name="ProductDataGrid" Grid.Row="1" FontSize="18" Margin="10" HorizontalContentAlignment="Stretch">
-            <ListView.View>
-                <GridView>
-                    <GridViewColumn Header="Название" Width="180">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="160"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
-                    <GridViewColumn Header="Калории" Width="90">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBox Text="{Binding Calories, UpdateSourceTrigger=PropertyChanged}" Width="70"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
-                    <GridViewColumn Header="Белки" Width="80">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBox Text="{Binding ProteinG, UpdateSourceTrigger=PropertyChanged}" Width="60"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
-                    <GridViewColumn Header="Жиры" Width="80">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBox Text="{Binding FatG, UpdateSourceTrigger=PropertyChanged}" Width="60"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
-                    <GridViewColumn Header="Углеводы" Width="90">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBox Text="{Binding CarbsG, UpdateSourceTrigger=PropertyChanged}" Width="70"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
-                    <GridViewColumn Header="Клетчатка" Width="90">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBox Text="{Binding FiberG, UpdateSourceTrigger=PropertyChanged}" Width="70"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
-                    <GridViewColumn Header="Категория" Width="160">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <ComboBox ItemsSource="{StaticResource CategoriesArray}"
-                                         SelectedIndex="{Binding CategoryId, UpdateSourceTrigger=PropertyChanged}"
-                                         Width="140"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
-                    <GridViewColumn Header="Активен" Width="90">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <CheckBox IsChecked="{Binding IsActive, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Center"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
-                </GridView>
-            </ListView.View>
-        </ListView>
+        <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1,0,0,0" Padding="10">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="EditPanel">
+                    <TextBlock Text="Редактирование товара" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Название:"/>
+                    <TextBox x:Name="TxtName" Margin="0,0,0,5"/>
+
+                    <TextBlock Text="Описание:"/>
+                    <TextBox x:Name="TxtDescription" Margin="0,0,0,5" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
+
+                    <TextBlock Text="Категория:"/>
+                    <ComboBox x:Name="CmbCategory" DisplayMemberPath="Name" SelectedValuePath="Category_Product_ID" Margin="0,0,0,5"/>
+
+                    <TextBlock Text="Производитель:"/>
+                    <ComboBox x:Name="CmbManufactorer" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
+
+                    <TextBlock Text="Поставщик:"/>
+                    <ComboBox x:Name="CmbSupplier" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
+
+                    <TextBlock Text="Единица измерения:"/>
+                    <ComboBox x:Name="CmbUnit" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
+                    <TextBlock Text="Цена:"/>
+                    <TextBox x:Name="TxtPrice" Margin="0,0,0,5"/>
+                    <TextBlock Text="Количество:"/>
+                    <TextBox x:Name="TxtQuantity" Margin="0,0,0,5"/>
+                    <TextBlock Text="Скидка (%):"/>
+                    <TextBox x:Name="TxtDiscount" Margin="0,0,0,5"/>
+                   <TextBlock Text="Путь к фото:"/>
+                    <TextBox x:Name="TxtPhoto" Margin="0,0,0,5"/>
+                    <CheckBox x:Name="ChkIsActive" Content="Активен" Margin="0,10,0,10"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Button x:Name="BtnAdd" Content="Добавить" Width="90" Height="30" Margin="0,0,10,0" Click="BtnAdd_Click"/>
+                        <Button x:Name="BtnSave" Content="Сохранить" Width="90" Height="30" Margin="0,0,10,0" Click="BtnSave_Click"/>
+                        <Button x:Name="BtnDelete" Content="Удалить" Width="90" Height="30" Click="BtnDelete_Click"/>
+                    </StackPanel>
+                    <Button x:Name="BtnClear" Content="Очистить форму" Width="290" Height="30" Margin="0,10,0,0" Click="BtnClear_Click"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
     </Grid>
 </Page>

@@ -20,7 +20,7 @@ namespace UP_02_01
         }
     
         public int Category_Product_ID { get; set; }
-        public string Name_Category_Product { get; set; }
+        public string Name { get; set; }
     
         public virtual ICollection<Products> Products { get; set; }
     }

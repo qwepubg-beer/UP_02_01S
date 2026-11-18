@@ -24,9 +24,9 @@
             <RowDefinition Height="2*"/>
         </Grid.RowDefinitions>
         <Label Content="Логин" Grid.Column="1" Grid.Row="1"/>
-        <TextBox Grid.Column="1" Grid.Row="2"/>
+        <TextBox Name="loginText" Grid.Column="1" Grid.Row="2"/>
         <Label Content="Пароль" Grid.Column="1" Grid.Row="3"/>
-        <TextBox Grid.Column="1" Grid.Row="4"/>
-        <Button Content="Вход" Grid.Column="1" Grid.Row="5"></Button>
+        <PasswordBox Name="passwordText" Grid.Column="1" Grid.Row="4"/>
+        <Button Name="EnterBtn" Content="Вход" Grid.Column="1" Grid.Row="5" Click="EnterBtn_Click"></Button>
     </Grid>
 </Page>

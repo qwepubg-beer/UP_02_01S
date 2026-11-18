@@ -15,6 +15,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Xml.Linq;
 
 namespace UP_02_01.Pages
 {
@@ -23,8 +24,7 @@ namespace UP_02_01.Pages
     /// </summary>
     public partial class EditProductPage : Page
     {
-        public ObservableCollection<Foods> FoodList { get; set; }
-        public List<FoodCategories> TypeFoodList { get; set; }
+        private Products _selectedProduct = null;
         private bool _isDirty = false;
         public EditProductPage()
         {
@@ -32,138 +32,168 @@ namespace UP_02_01.Pages
         }
         private void LoadData()
         {
-            TypeFoodList = Core.kursEntities.FoodCategories.ToList();
-            var dbFoods = Core.kursEntities.Foods.ToList();
-            foreach (var food in dbFoods)
-            {
-                food.CategoryId = ConvertDbIdToComboIndex(food.CategoryId);
-                if (food is INotifyPropertyChanged npc)
-                {
-                    npc.PropertyChanged -= Food_PropertyChanged;
-                    npc.PropertyChanged += Food_PropertyChanged;
-                }
-            }
-            FoodList = new ObservableCollection<Foods>(dbFoods);
-            FoodList.CollectionChanged += FoodList_CollectionChanged;
-            this.DataContext = this;
-            ProductDataGrid.ItemsSource = FoodList;
-            _isDirty = false;
-        }
-        public bool HasUnsavedChanges()
-        {
-            return _isDirty;
+            // Загрузка товаров с подгрузкой связанных таблиц
+            ProductsListView.ItemsSource = Core.BicycleEntities.Products
+                .Include("Product_Category")
+                .Include("Manufactorer")
+                .Include("Suppliers")
+                .ToList();
+
+            // Заполнение ComboBox для фильтров и редактирования
+            var categories = Core.BicycleEntities.Product_Category.ToList();
+            var manufacturers = Core.BicycleEntities.Manufactorer.ToList();
+            var suppliers = Core.BicycleEntities.Suppliers.ToList();
+
+            TypeProductComboBox.ItemsSource = categories;
+
+            CmbCategory.ItemsSource = categories;
+            CmbManufactorer.ItemsSource = manufacturers;
+            CmbSupplier.ItemsSource = suppliers;
+            // Если есть таблица Units, раскомментируйте:
+            // CmbUnit.ItemsSource = _db.Units.ToList();
         }
 
-        private void FoodList_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        // Выбор строки в таблице
+        private void ProductsListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            _isDirty = true;
-            if (e.NewItems != null)
+            if (ProductsListView.SelectedItem is Products product)
             {
-                foreach (Foods newFood in e.NewItems)
+                _selectedProduct = product;
+
+                // Заполняем поля формы
+                TxtName.Text = product.Name;
+                TxtDescription.Text = product.Description;
+                CmbCategory.SelectedValue = product.CategoryID;
+                CmbManufactorer.SelectedValue = product.ManufactorerID;
+                CmbSupplier.SelectedValue = product.SupplierID;
+                // CmbUnit.SelectedValue = product.UnitID;
+                TxtPrice.Text = product.Price?.ToString();
+                TxtQuantity.Text = product.Quantity?.ToString();
+                TxtDiscount.Text = product.Discount?.ToString();
+                TxtPhoto.Text = product.Photo;
+                ChkIsActive.IsChecked = product.IsActive;
+            }
+        }
+
+        // Кнопка "Добавить" (подготовка формы для новой записи)
+        private void BtnAdd_Click(object sender, RoutedEventArgs e)
+        {
+            _selectedProduct = null;
+            ClearForm();
+            TxtName.Focus();
+        }
+
+        // Кнопка "Сохранить" (Add или Update)
+        private void BtnSave_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(TxtName.Text))
                 {
-                    if (newFood is INotifyPropertyChanged npc)
+                    MessageBox.Show("Введите название товара!");
+                    return;
+                }
+
+                if (_selectedProduct == null) // Добавление нового
+                {
+                    var newProduct = new Products
                     {
-                        npc.PropertyChanged += Food_PropertyChanged;
+                        // Генерация ID (лучше делать в БД через автоинкремент, но если ID строка - генерируем GUID)
+                        ProductID = Guid.NewGuid().ToString().Substring(0, 8),
+                        Name = TxtName.Text,
+                        Description = TxtDescription.Text,
+                        CategoryID = (int?)CmbCategory.SelectedValue,
+                        ManufactorerID = (int)CmbManufactorer.SelectedValue,
+                        SupplierID = (int)CmbSupplier.SelectedValue,
+                        // UnitID = (int)CmbUnit.SelectedValue,
+                        Price = string.IsNullOrEmpty(TxtPrice.Text) ? (double?)null : double.Parse(TxtPrice.Text),
+                        Quantity = string.IsNullOrEmpty(TxtQuantity.Text) ? (int?)null : int.Parse(TxtQuantity.Text),
+                        Discount = string.IsNullOrEmpty(TxtDiscount.Text) ? (double?)null : double.Parse(TxtDiscount.Text),
+                        Photo = TxtPhoto.Text,
+                        IsActive = ChkIsActive.IsChecked ?? false
+                    };
+                    Core.BicycleEntities.Products.Add(newProduct);
+                }
+                else // Редактирование существующего
+                {
+                    var prodToUpdate = Core.BicycleEntities.Products.Find(_selectedProduct.ProductID);
+                    if (prodToUpdate != null)
+                    {
+                        prodToUpdate.Name = TxtName.Text;
+                        prodToUpdate.Description = TxtDescription.Text;
+                        prodToUpdate.CategoryID = (int?)CmbCategory.SelectedValue;
+                        prodToUpdate.ManufactorerID = (int)CmbManufactorer.SelectedValue;
+                        prodToUpdate.SupplierID = (int)CmbSupplier.SelectedValue;
+                        // prodToUpdate.UnitID = (int)CmbUnit.SelectedValue;
+                        prodToUpdate.Price = string.IsNullOrEmpty(TxtPrice.Text) ? (double?)null : double.Parse(TxtPrice.Text);
+                        prodToUpdate.Quantity = string.IsNullOrEmpty(TxtQuantity.Text) ? (int?)null : int.Parse(TxtQuantity.Text);
+                        prodToUpdate.Discount = string.IsNullOrEmpty(TxtDiscount.Text) ? (double?)null : double.Parse(TxtDiscount.Text);
+                        prodToUpdate.Photo = TxtPhoto.Text;
+                        prodToUpdate.IsActive = ChkIsActive.IsChecked ?? false;
+                    }
+                }
+
+                Core.BicycleEntities.SaveChanges();
+                LoadData(); // Обновляем таблицу
+                ClearForm();
+                MessageBox.Show("Данные сохранены!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Ошибка при сохранении: " + ex.Message);
+            }
+        }
+
+        // Кнопка "Удалить"
+        private void BtnDelete_Click(object sender, RoutedEventArgs e)
+        {
+            if (_selectedProduct != null)
+            {
+                if (MessageBox.Show("Удалить выбранный товар?", "Подтверждение", MessageBoxButton.YesNo) == MessageBoxResult.Yes)
+                {
+                    try
+                    {
+                        var prod = _db.Products.Find(_selectedProduct.ProductID);
+                        if (prod != null)
+                        {
+                            _db.Products.Remove(prod);
+                            _db.SaveChanges();
+                            LoadData();
+                            ClearForm();
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("Ошибка удаления (возможно, товар есть в заказах): " + ex.Message);
                     }
                 }
             }
         }
-        private void Food_PropertyChanged(object sender, PropertyChangedEventArgs e)
-        {
-            _isDirty = true;
-        }
-        private void Save_Click(object sender, RoutedEventArgs e)
-        {
-            var result = MessageBox.Show("Сохранить все изменения?", "Подтверждение",
-                MessageBoxButton.YesNo, MessageBoxImage.Question);
 
-            if (result == MessageBoxResult.Yes)
-            {
-                try
-                {
-                    foreach (var food in FoodList)
-                    {
-                        int dbCategoryId = ReturnCategoryID(food.CategoryId);
+        // Кнопка очистки формы
+        private void BtnClear_Click(object sender, RoutedEventArgs e)
+        {
+            ClearForm();
+        }
 
-                        if (food.FoodId == 0)
-                        {
-                            var newFood = new Foods
-                            {
-                                Name = food.Name,
-                                Calories = food.Calories,
-                                ProteinG = food.ProteinG,
-                                FatG = food.FatG,
-                                CarbsG = food.CarbsG,
-                                FiberG = food.FiberG,
-                                IsActive = food.IsActive,
-                                CategoryId = dbCategoryId
-                            };
-                            Core.kursEntities.Foods.Add(newFood);
-                        }
-                        else
-                        {
-                            var existingFood = Core.kursEntities.Foods.Find(food.FoodId);
-                            if (existingFood != null)
-                            {
-                                existingFood.Name = food.Name;
-                                existingFood.Calories = food.Calories;
-                                existingFood.ProteinG = food.ProteinG;
-                                existingFood.FatG = food.FatG;
-                                existingFood.CarbsG = food.CarbsG;
-                                existingFood.FiberG = food.FiberG;
-                                existingFood.IsActive = food.IsActive;
-                                existingFood.CategoryId = dbCategoryId;
-                            }
-                        }
-                    }
-                    Core.kursEntities.SaveChanges();
-                    LoadData();
-                    MessageBox.Show("Сохранено успешно!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Ошибка: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-            }
-        }
-        private void Add_Click(object sender, RoutedEventArgs e)
+        private void ClearForm()
         {
-            var newFood = new Foods
-            {
-                Name = "Новый продукт",
-                Calories = 0,
-                ProteinG = 0,
-                FatG = 0,
-                CarbsG = 0,
-                FiberG = 0,
-                IsActive = true,
-                CategoryId = 0
-            };
-            FoodList.Add(newFood);
-            ProductDataGrid.SelectedItem = newFood;
-            ProductDataGrid.ScrollIntoView(newFood);
+            TxtName.Text = "";
+            TxtDescription.Text = "";
+            TxtPrice.Text = "";
+            TxtQuantity.Text = "";
+            TxtDiscount.Text = "";
+            TxtPhoto.Text = "";
+            CmbCategory.SelectedIndex = -1;
+            CmbManufactorer.SelectedIndex = -1;
+            CmbSupplier.SelectedIndex = -1;
+            // CmbUnit.SelectedIndex = -1;
+            ChkIsActive.IsChecked = false;
+            ProductsListView.SelectedItem = null;
+            _selectedProduct = null;
         }
-        private int ReturnCategoryID(int comboIndex)
-        {
-            switch (comboIndex)
-            {
-                case 0: return 1;
-                case 1: return 2;
-                case 2: return 3;
-                case 3: return 4;
-                default: return 1;
-            }
-        }
-        private int ConvertDbIdToComboIndex(int dbCategoryId)
-        {
-            switch (dbCategoryId)
-            {
-                case 1: return 0;
-                case 2: return 1;
-                case 3: return 2;
-                case 4: return 3;
-                default: return 0;
-            }
-        }
+        private void Search_SelectionChanged(object sender, RoutedEventArgs e) { /* Ваша логика поиска */ }
+        private void TypeProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e) { /* Ваша логика фильтрации */ }
     }
 }
+

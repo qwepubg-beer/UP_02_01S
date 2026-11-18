@@ -26,7 +26,7 @@ namespace UP_02_01
             InitializeComponent();
             showMenu();
         }
-        private void showMenu()
+        public void showMenu()
         {
             if (!(Core.AuthUsers is null))
             {
@@ -39,13 +39,16 @@ namespace UP_02_01
                         Order.Visibility = Visibility.Visible;
                         EditOrder.Visibility = Visibility.Visible;
                         EditProduct.Visibility = Visibility.Visible;
+                        MainFrame.NavigationService.Navigate(new ProductPage());
                         break;
                     case 2:
                         Product.Visibility = Visibility.Visible; 
                         Order.Visibility = Visibility.Visible;
+                        MainFrame.NavigationService.Navigate(new ProductPage());
                         break;
                     case 3:
                         Product.Visibility = Visibility.Visible;
+                        MainFrame.NavigationService.Navigate(new ProductPage());
                         break;
                 }
             }

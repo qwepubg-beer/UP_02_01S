@@ -8,7 +8,7 @@ namespace UP_02_01
 {
     internal class Core
     {
-        public static Var1Entities Var1Entities = new Var1Entities();
+        public static PR2_demkaEntities BicycleEntities = new PR2_demkaEntities();
         public static Users AuthUsers = null;
     }
 }

@@ -13,10 +13,10 @@ namespace UP_02_01
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class Var1Entities : DbContext
+    public partial class PR2_demkaEntities : DbContext
     {
-        public Var1Entities()
-            : base("name=Var1Entities")
+        public PR2_demkaEntities()
+            : base("name=PR2_demkaEntities")
         {
         }
     
@@ -25,13 +25,13 @@ namespace UP_02_01
             throw new UnintentionalCodeFirstException();
         }
     
+        public DbSet<DeliveryPoint> DeliveryPoint { get; set; }
         public DbSet<Manufactorer> Manufactorer { get; set; }
         public DbSet<Order_items> Order_items { get; set; }
         public DbSet<Order_Status> Order_Status { get; set; }
         public DbSet<Orders> Orders { get; set; }
         public DbSet<Product_Category> Product_Category { get; set; }
         public DbSet<Products> Products { get; set; }
-        public DbSet<PVZs> PVZs { get; set; }
         public DbSet<Suppliers> Suppliers { get; set; }
         public DbSet<sysdiagrams> sysdiagrams { get; set; }
         public DbSet<Units> Units { get; set; }

@@ -12,9 +12,9 @@ namespace UP_02_01
     using System;
     using System.Collections.Generic;
     
-    public partial class PVZs
+    public partial class DeliveryPoint
     {
-        public PVZs()
+        public DeliveryPoint()
         {
             this.Orders = new HashSet<Orders>();
         }

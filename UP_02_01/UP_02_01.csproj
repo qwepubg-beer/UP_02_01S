@@ -67,6 +67,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>bd.tt</DependentUpon>
     </Compile>
+    <Compile Include="DeliveryPoint.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
     <Compile Include="Manufactorer.cs">
       <DependentUpon>bd.tt</DependentUpon>
     </Compile>
@@ -83,9 +86,6 @@
       <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Compile Include="Product_Category.cs">
-      <DependentUpon>bd.tt</DependentUpon>
-    </Compile>
-    <Compile Include="PVZs.cs">
       <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Compile Include="Suppliers.cs">
@@ -204,8 +204,8 @@
   <ItemGroup>
     <Content Include="bd.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>bd.Context.cs</LastGenOutput>
       <DependentUpon>bd.edmx</DependentUpon>
+      <LastGenOutput>bd.Context.cs</LastGenOutput>
     </Content>
     <Content Include="bd.tt">
       <Generator>TextTemplatingFileGenerator</Generator>

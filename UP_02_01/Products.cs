@@ -21,14 +21,14 @@ namespace UP_02_01
     
         public string ProductID { get; set; }
         public int SupplierID { get; set; }
-        public string name { get; set; }
-        public string opisanie { get; set; }
-        public Nullable<decimal> cost { get; set; }
+        public string Name { get; set; }
+        public string Description { get; set; }
+        public Nullable<double> Price { get; set; }
         public int UnitID { get; set; }
         public int ManufactorerID { get; set; }
         public Nullable<int> CategoryID { get; set; }
         public Nullable<double> Discount { get; set; }
-        public Nullable<double> quantity { get; set; }
+        public Nullable<double> Quantity { get; set; }
         public string Photo { get; set; }
         public bool IsActive { get; set; }
     

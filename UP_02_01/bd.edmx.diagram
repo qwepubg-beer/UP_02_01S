@@ -4,29 +4,29 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="a3aadc5279bc4d689287fbbcd716d375" Name="Diagram1">
-        <EntityTypeShape EntityType="PR2_demkaModel.Manufactorer" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="PR2_demkaModel.Order_items" Width="1.5" PointX="5.25" PointY="2.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="PR2_demkaModel.Order_Status" Width="1.5" PointX="0.75" PointY="13.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="PR2_demkaModel.Orders" Width="1.5" PointX="3" PointY="15" IsExpanded="true" />
-        <EntityTypeShape EntityType="PR2_demkaModel.Product_Category" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="PR2_demkaModel.Products" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
-        <EntityTypeShape EntityType="PR2_demkaModel.PVZs" Width="1.5" PointX="0.75" PointY="15.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="PR2_demkaModel.Suppliers" Width="1.5" PointX="0.75" PointY="7.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="PR2_demkaModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="PR2_demkaModel.Units" Width="1.5" PointX="0.75" PointY="10.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="PR2_demkaModel.User_Roles" Width="1.5" PointX="1.5" PointY="21.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="PR2_demkaModel.Users" Width="1.5" PointX="0.75" PointY="17.75" IsExpanded="true" />
-        <AssociationConnector Association="PR2_demkaModel.FK_Products__Proizvoditeli_" ManuallyRouted="false" />
-        <AssociationConnector Association="PR2_demkaModel.FK_Order_items__Orders_" ManuallyRouted="false" />
-        <AssociationConnector Association="PR2_demkaModel.FK_Order_items__Products_" ManuallyRouted="false" />
-        <AssociationConnector Association="PR2_demkaModel.FK_Orders__Order_Status_" ManuallyRouted="false" />
-        <AssociationConnector Association="PR2_demkaModel.FK_Orders__PVZs_" ManuallyRouted="false" />
-        <AssociationConnector Association="PR2_demkaModel.FK_Orders__Users_" ManuallyRouted="false" />
-        <AssociationConnector Association="PR2_demkaModel.FK_Products__Product_Category_" ManuallyRouted="false" />
-        <AssociationConnector Association="PR2_demkaModel.FK_Products__Suppliers_" ManuallyRouted="false" />
-        <AssociationConnector Association="PR2_demkaModel.FK_Products__Units_" ManuallyRouted="false" />
-        <AssociationConnector Association="PR2_demkaModel.FK_Users__User_Roles_" ManuallyRouted="false" />
+      <Diagram DiagramId="422c2aa342f0470386ec34113c94dde3" Name="Diagram1">
+        <EntityTypeShape EntityType="BicycleDB.DeliveryPoint" Width="1.5" PointX="0.75" PointY="13.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BicycleDB.Manufactorer" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BicycleDB.Order_items" Width="1.5" PointX="5.25" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BicycleDB.Order_Status" Width="1.5" PointX="0.75" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BicycleDB.Orders" Width="1.5" PointX="3" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="BicycleDB.Product_Category" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BicycleDB.Products" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="BicycleDB.Suppliers" Width="1.5" PointX="0.75" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BicycleDB.sysdiagrams" Width="1.5" PointX="5.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BicycleDB.Units" Width="1.5" PointX="0.75" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BicycleDB.User_Roles" Width="1.5" PointX="1.5" PointY="21.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BicycleDB.Users" Width="1.5" PointX="0.75" PointY="17.75" IsExpanded="true" />
+        <AssociationConnector Association="BicycleDB.FK_Orders__PVZs_" ManuallyRouted="false" />
+        <AssociationConnector Association="BicycleDB.FK_Products__Proizvoditeli_" ManuallyRouted="false" />
+        <AssociationConnector Association="BicycleDB.FK_Order_items__Orders_" ManuallyRouted="false" />
+        <AssociationConnector Association="BicycleDB.FK_Order_items__Products_" ManuallyRouted="false" />
+        <AssociationConnector Association="BicycleDB.FK_Orders__Order_Status_" ManuallyRouted="false" />
+        <AssociationConnector Association="BicycleDB.FK_Orders__Users_" ManuallyRouted="false" />
+        <AssociationConnector Association="BicycleDB.FK_Products__Product_Category_" ManuallyRouted="false" />
+        <AssociationConnector Association="BicycleDB.FK_Products__Suppliers_" ManuallyRouted="false" />
+        <AssociationConnector Association="BicycleDB.FK_Products__Units_" ManuallyRouted="false" />
+        <AssociationConnector Association="BicycleDB.FK_Users__User_Roles_" ManuallyRouted="false" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

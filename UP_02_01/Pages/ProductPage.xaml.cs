@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,14 +21,25 @@ namespace UP_02_01.Pages
     /// </summary>
     public partial class ProductPage : Page
     {
+        public ObservableCollection<Products> Products { get; set; }
         public ProductPage()
         {
             InitializeComponent();
         }
-
+        private void load()
+        {
+            Products = new ObservableCollection<Products>(Core.BicycleEntities.Products.Where(a=>a.IsActive).ToList());
+            ProductsListView.ItemsSource = Products;    
+        }
         private void TypeProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-           
+            var item = TypeProductComboBox.SelectedItem as Product_Category;
+            ProductsListView.ItemsSource = Products.Where(a=>a.CategoryID==item.Category_Product_ID).ToList();  
+        }
+
+        private void Search_SelectionChanged(object sender, RoutedEventArgs e)
+        {
+            ProductsListView.ItemsSource = Products.Where(a => a.Name.Contains(Search.Text)).ToList();
         }
     }
 }
