@@ -62,10 +62,20 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="bd.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>bd.Context.tt</DependentUpon>
+    </Compile>
     <Compile Include="bd.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="bd.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>bd.edmx</DependentUpon>
     </Compile>
     <Compile Include="DeliveryPoint.cs">
       <DependentUpon>bd.tt</DependentUpon>
@@ -76,11 +86,14 @@
     <Compile Include="Orders.cs">
       <DependentUpon>bd.tt</DependentUpon>
     </Compile>
-    <Compile Include="Order_items.cs">
-      <DependentUpon>bd.tt</DependentUpon>
-    </Compile>
     <Compile Include="Order_Status.cs">
       <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\AddOrderPage.xaml.cs">
+      <DependentUpon>AddOrderPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\AddProductPage.xaml.cs">
+      <DependentUpon>AddProductPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Products.cs">
       <DependentUpon>bd.tt</DependentUpon>
@@ -103,9 +116,6 @@
     <Compile Include="User_Roles.cs">
       <DependentUpon>bd.tt</DependentUpon>
     </Compile>
-    <Compile Include="Windows\EditAddProduct.xaml.cs">
-      <DependentUpon>EditAddProduct.xaml</DependentUpon>
-    </Compile>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -114,22 +124,20 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Compile Include="bd.Context.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>bd.Context.tt</DependentUpon>
-    </Compile>
-    <Compile Include="bd.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>bd.edmx</DependentUpon>
-    </Compile>
     <Compile Include="Core.cs" />
     <Compile Include="ITrackChanges.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Pages\AddOrderPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\AddProductPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Pages\AuthPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -143,10 +151,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Dictionaries\Dictionary.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Windows\EditAddProduct.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

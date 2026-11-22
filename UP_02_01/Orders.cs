@@ -14,21 +14,16 @@ namespace UP_02_01
     
     public partial class Orders
     {
-        public Orders()
-        {
-            this.Order_items = new HashSet<Order_items>();
-        }
-    
-        public string ID { get; set; }
+        public int ID { get; set; }
         public int UserID { get; set; }
         public int DeliveryPointID { get; set; }
         public int OrderStatusID { get; set; }
         public Nullable<int> ReceiptCode { get; set; }
         public Nullable<System.DateTime> OrderDate { get; set; }
         public Nullable<System.DateTime> DeliveryDate { get; set; }
+        public string article { get; set; }
     
         public virtual DeliveryPoint DeliveryPoint { get; set; }
-        public virtual ICollection<Order_items> Order_items { get; set; }
         public virtual Order_Status Order_Status { get; set; }
         public virtual Users Users { get; set; }
     }

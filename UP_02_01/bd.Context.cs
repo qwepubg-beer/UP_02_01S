@@ -27,7 +27,6 @@ namespace UP_02_01
     
         public DbSet<DeliveryPoint> DeliveryPoint { get; set; }
         public DbSet<Manufactorer> Manufactorer { get; set; }
-        public DbSet<Order_items> Order_items { get; set; }
         public DbSet<Order_Status> Order_Status { get; set; }
         public DbSet<Orders> Orders { get; set; }
         public DbSet<Product_Category> Product_Category { get; set; }

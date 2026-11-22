@@ -1,42 +1,32 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Media;
+using System.Windows.Controls;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.IO;
 using Microsoft.Win32;
-
-namespace UP_02_01.Windows
+namespace UP_02_01.Pages
 {
     /// <summary>
-    /// Логика взаимодействия для EditAddProduct.xaml
+    /// Логика взаимодействия для AddProductPage.xaml
     /// </summary>
-    public partial class EditAddProduct : Window
+    public partial class AddProductPage : Page
     {
         private Products _currentProduct;
-        private bool _isEditMode = false;
         private string _oldImagePath = null;
         private string _tempNewImagePath = null;
-        public static bool _isWindowOpen = false;
-        public EditAddProduct(Products product = null)
+        public AddProductPage(Products product = null)
         {
             InitializeComponent();
             _currentProduct = product;
-            // Защита от открытия нескольких окон
-            if (_isWindowOpen)
-            {
-                MessageBox.Show("Окно редактирования уже открыто!", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
-                this.Close();
-                return;
-            }
-            _isWindowOpen = true;
-            this.Closed += (s, e) => { _isWindowOpen = false; };
             LoadComboBoxes();
 
             if (_currentProduct != null)
             {
-                _isEditMode = true;
                 LoadProductData();
                 BtnAdd.Visibility = Visibility.Collapsed;
                 BtnSave.Visibility = Visibility.Visible;
@@ -44,7 +34,6 @@ namespace UP_02_01.Windows
             }
             else
             {
-                _isEditMode = false;
                 BtnAdd.Visibility = Visibility.Visible;
                 BtnSave.Visibility = Visibility.Collapsed;
                 BtnDelete.Visibility = Visibility.Collapsed;
@@ -79,16 +68,6 @@ namespace UP_02_01.Windows
                 ProductImage.Source = new BitmapImage(new Uri("pack://application:,,,/Images/picture.png"));
             }
         }
-        private string GetNextProductId()
-        {
-            // Предполагаем, что ID - это строка, представляющая число.
-            var maxId = Core.BicycleEntities.Products.AsEnumerable()
-                .Select(p => int.TryParse(p.ProductID, out int id) ? id : 0)
-                .DefaultIfEmpty(0)
-                .Max();
-            return (maxId + 1).ToString();
-        }
-
         private bool ValidateForm()
         {
             if (string.IsNullOrWhiteSpace(TxtName.Text))
@@ -117,7 +96,6 @@ namespace UP_02_01.Windows
 
             return true;
         }
-
         private void BtnChangeImage_Click(object sender, RoutedEventArgs e)
         {
             OpenFileDialog openFileDialog = new OpenFileDialog
@@ -129,36 +107,26 @@ namespace UP_02_01.Windows
             {
                 try
                 {
-                    // 1. Проверяем размеры изображения
-                    BitmapDecoder decoder = BitmapDecoder.Create(
-                        new Uri(openFileDialog.FileName),
-                        BitmapCreateOptions.DelayCreation,
-                        BitmapCacheOption.None);
-
-                    if (decoder.Frames[0].PixelWidth > 300 || decoder.Frames[0].PixelHeight > 200)
-                    {
-                        MessageBox.Show("Размер изображения не должен превышать 300x200 пикселей. Пожалуйста, выберите другое фото.",
-                                        "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
-                        return;
-                    }
-
-                    // 2. Создаем папку Images, если её нет
                     string imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
                     if (!Directory.Exists(imagesFolder))
                         Directory.CreateDirectory(imagesFolder);
 
-                    // 3. Генерируем уникальное имя файла (сохраняем оригинальное расширение)
-                    string extension = Path.GetExtension(openFileDialog.FileName);
-                    string fileName = $"{Guid.NewGuid()}{extension}";
+                    string fileName = $"{Guid.NewGuid()}.png";
                     string newFilePath = Path.Combine(imagesFolder, fileName);
-
-                    // 4. Просто копируем файл
-                    File.Copy(openFileDialog.FileName, newFilePath, true);
-
-                    // 5. Отображаем новое фото
+                    BitmapImage bitmap = new BitmapImage();
+                    bitmap.BeginInit();
+                    bitmap.UriSource = new Uri(openFileDialog.FileName);
+                    bitmap.DecodePixelWidth = 300;
+                    bitmap.DecodePixelHeight = 200;
+                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                    bitmap.EndInit();
+                    PngBitmapEncoder encoder = new PngBitmapEncoder();
+                    encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                    using (FileStream stream = new FileStream(newFilePath, FileMode.Create))
+                    {
+                        encoder.Save(stream);
+                    }
                     ProductImage.Source = new BitmapImage(new Uri(newFilePath, UriKind.Absolute));
-
-                    // Запоминаем временный путь для сохранения в БД
                     _tempNewImagePath = Path.Combine("Images", fileName);
                 }
                 catch (Exception ex)
@@ -170,15 +138,11 @@ namespace UP_02_01.Windows
         private void SaveProductToDb(bool isAdding)
         {
             if (!ValidateForm()) return;
-
-            // Если добавляем - создаем новый объект
             if (isAdding)
             {
                 _currentProduct = new Products();
                 Core.BicycleEntities.Products.Add(_currentProduct);
             }
-
-            // Заполняем / Обновляем поля
             _currentProduct.Name = TxtName.Text;
             _currentProduct.Description = TxtDescription.Text;
             _currentProduct.CategoryID = CmbCategory.SelectedValue as int?;
@@ -189,11 +153,8 @@ namespace UP_02_01.Windows
             _currentProduct.UnitID = CmbUnit.SelectedValue as int? ?? 0;
             _currentProduct.Discount = string.IsNullOrWhiteSpace(TxtDiscount.Text) ? (double?)null : double.Parse(TxtDiscount.Text.Replace(".", ","));
             _currentProduct.IsActive = ChkIsActive.IsChecked ?? false;
-
-            // Логика работы с изображением
             if (_tempNewImagePath != null)
             {
-                // Если было старое фото - удаляем его
                 if (!string.IsNullOrEmpty(_oldImagePath))
                 {
                     string oldFullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, _oldImagePath);
@@ -204,13 +165,10 @@ namespace UP_02_01.Windows
                 }
                 _currentProduct.Photo = _tempNewImagePath;
             }
-
             try
             {
                 Core.BicycleEntities.SaveChanges();
                 MessageBox.Show("Данные успешно сохранены!");
-                this.DialogResult = true;
-                this.Close();
             }
             catch (Exception ex)
             {
@@ -231,31 +189,18 @@ namespace UP_02_01.Windows
         private void BtnDelete_Click(object sender, RoutedEventArgs e)
         {
             if (_currentProduct == null) return;
-
-            // Проверка: есть ли товар в заказах
-            bool isInOrders = Core.BicycleEntities.Order_items.Any(oi => oi.ProductID == _currentProduct.ProductID);
-            if (isInOrders)
-            {
-                MessageBox.Show("Невозможно удалить товар, так как он присутствует в заказах.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-
             if (MessageBox.Show("Вы уверены, что хотите удалить товар?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
                 try
                 {
-                    // Удаление изображения
                     if (!string.IsNullOrEmpty(_currentProduct.Photo))
                     {
                         string imgPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, _currentProduct.Photo);
                         if (File.Exists(imgPath)) File.Delete(imgPath);
                     }
-
                     Core.BicycleEntities.Products.Remove(_currentProduct);
                     Core.BicycleEntities.SaveChanges();
                     MessageBox.Show("Товар удален.");
-                    this.DialogResult = true;
-                    this.Close();
                 }
                 catch (Exception ex)
                 {
@@ -280,5 +225,4 @@ namespace UP_02_01.Windows
             _tempNewImagePath = null;
         }
     }
-}
-
+    }

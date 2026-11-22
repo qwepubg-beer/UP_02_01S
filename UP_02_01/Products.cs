@@ -14,12 +14,7 @@ namespace UP_02_01
     
     public partial class Products
     {
-        public Products()
-        {
-            this.Order_items = new HashSet<Order_items>();
-        }
-    
-        public string ProductID { get; set; }
+        public int Id { get; set; }
         public int SupplierID { get; set; }
         public string Name { get; set; }
         public string Description { get; set; }
@@ -33,7 +28,6 @@ namespace UP_02_01
         public bool IsActive { get; set; }
     
         public virtual Manufactorer Manufactorer { get; set; }
-        public virtual ICollection<Order_items> Order_items { get; set; }
         public virtual Product_Category Product_Category { get; set; }
         public virtual Suppliers Suppliers { get; set; }
         public virtual Units Units { get; set; }

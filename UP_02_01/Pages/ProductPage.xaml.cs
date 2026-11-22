@@ -13,7 +13,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using UP_02_01.Windows;
 
 namespace UP_02_01.Pages
 {
@@ -23,6 +22,7 @@ namespace UP_02_01.Pages
     public partial class ProductPage : Page
     {
         public ObservableCollection<Products> Products { get; set; }
+        MainWindow mainWindow = Application.Current.MainWindow as MainWindow;
         public ProductPage()
         {
             InitializeComponent();
@@ -65,30 +65,14 @@ namespace UP_02_01.Pages
 
         private void GoToEditPage_Click(object sender, RoutedEventArgs e)
         {
-            if (EditAddProduct._isWindowOpen)
-            {
-                MessageBox.Show("Окно редактирования уже открыто. Закройте его, чтобы продолжить.",
-                                "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-            Products selectedProduct = ProductsListView.SelectedItem as Products;
-            if (selectedProduct != null)
-            {
-                var editWindow = new EditAddProduct(selectedProduct);
-                editWindow.ShowDialog();
+            if (ProductsListView.SelectedItem != null) {
+                mainWindow.MainFrame.NavigationService.Navigate(new AddProductPage(ProductsListView.SelectedItem as Products));
             }
         }
 
         private void GoToAddWindow_Click(object sender, RoutedEventArgs e)
         {
-            if (EditAddProduct._isWindowOpen)
-            {
-                MessageBox.Show("Окно редактирования уже открыто. Закройте его, чтобы продолжить.",
-                                "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-            var editWindow = new EditAddProduct(null);
-            editWindow.ShowDialog();
+            mainWindow.MainFrame.NavigationService.Navigate(new AddProductPage(null));
         }
     }
 }
