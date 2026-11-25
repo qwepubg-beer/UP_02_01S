@@ -6,7 +6,7 @@
 //    Изменения, вносимые в этот файл вручную, будут перезаписаны при повторном создании кода.
 // </auto-generated>
 //------------------------------------------------------------------------------
-
+using System.Windows.Media;
 namespace UP_02_01
 {
     using System;
@@ -26,7 +26,33 @@ namespace UP_02_01
         public Nullable<double> Quantity { get; set; }
         public string Photo { get; set; }
         public bool IsActive { get; set; }
-    
+        private static readonly Brush HighDiscountBrush = new SolidColorBrush(Color.FromRgb(0x48, 0x3D, 0x8B));
+        private static readonly Brush OutOfStockBrush = Brushes.LightGray;
+        public bool IsOutOfStock => !Quantity.HasValue || Quantity.Value <= 0;
+        public bool HasDiscount => Discount.HasValue && Discount.Value > 0;
+        public bool HasHighDiscount => Discount.HasValue && Discount.Value > 15;
+        public Nullable<double> FinalPrice
+        {
+            get
+            {
+                if (!Price.HasValue) return null;
+                if (!HasDiscount) return Price;
+                return Price.Value * (1.0 - Discount.Value / 100.0);
+            }
+        }
+        public Brush RowBackground
+        {
+            get
+            {
+                if (IsOutOfStock) return OutOfStockBrush;
+                if (HasHighDiscount) return HighDiscountBrush;
+                return Brushes.Transparent;
+            }
+        }
+        static Products()
+        {
+            HighDiscountBrush.Freeze();
+        }
         public virtual Manufactorer Manufactorer { get; set; }
         public virtual Product_Category Product_Category { get; set; }
         public virtual Suppliers Suppliers { get; set; }

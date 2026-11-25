@@ -28,6 +28,8 @@
         <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1,0,0,0" Padding="10">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel x:Name="EditPanel">
+                    <TextBlock Text="Номер:"/>
+                    <TextBox x:Name="TxtId" Margin="0,0,0,5" IsReadOnly="True"/>
                     <TextBlock Text="Название:"/>
                     <TextBox x:Name="TxtName" Margin="0,0,0,5"/>
 

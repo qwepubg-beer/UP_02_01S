@@ -21,12 +21,12 @@ namespace UP_02_01.Pages
     /// </summary>
     public partial class AddOrderPage : Page
     {
-        private Orders _currentOrder;
+        private Orders CurrentOrder;
         public AddOrderPage(Orders order = null)
         {
             InitializeComponent();
-            _currentOrder = order;
-            if (_currentOrder != null)
+            CurrentOrder = order;
+            if (CurrentOrder != null)
             {
                 LoadProductData();
                 BtnAdd.Visibility = Visibility.Collapsed;
@@ -47,11 +47,11 @@ namespace UP_02_01.Pages
         }
         private void LoadProductData()
         {
-            Article.Text = _currentOrder.article;
-            CmbStatatus.SelectedValue = _currentOrder.OrderStatusID;
-            CmbDeviveryPoint.SelectedValue = _currentOrder.DeliveryPoint;
-            OrderDatePicker.SelectedDate = _currentOrder.OrderDate;
-            DiliveryDatePicker.SelectedDate = _currentOrder.DeliveryDate;
+            Article.Text = CurrentOrder.article;
+            CmbStatatus.SelectedValue = CurrentOrder.OrderStatusID;
+            CmbDeviveryPoint.SelectedValue = CurrentOrder.DeliveryPoint;
+            OrderDatePicker.SelectedDate = CurrentOrder.OrderDate;
+            DiliveryDatePicker.SelectedDate = CurrentOrder.DeliveryDate;
         }
         private bool ValidateForm()
         {
@@ -67,14 +67,14 @@ namespace UP_02_01.Pages
             if (!ValidateForm()) return;
             if (isAdding)
             {
-                _currentOrder = new Orders();
-                Core.BicycleEntities.Orders.Add(_currentOrder);
+                CurrentOrder = new Orders();
+                Core.BicycleEntities.Orders.Add(CurrentOrder);
             }
-            _currentOrder.article = Article.Text;
-            _currentOrder.OrderDate = OrderDatePicker.SelectedDate;
-            _currentOrder.DeliveryDate = DiliveryDatePicker.SelectedDate;
-            _currentOrder.OrderStatusID = CmbStatatus.SelectedValue as int? ?? 0;
-            _currentOrder.DeliveryPointID = CmbDeviveryPoint.SelectedValue as int? ?? 0;
+            CurrentOrder.article = Article.Text;
+            CurrentOrder.OrderDate = OrderDatePicker.SelectedDate;
+            CurrentOrder.DeliveryDate = DiliveryDatePicker.SelectedDate;
+            CurrentOrder.OrderStatusID = CmbStatatus.SelectedValue as int? ?? 0;
+            CurrentOrder.DeliveryPointID = CmbDeviveryPoint.SelectedValue as int? ?? 0;
         }
         private void BtnAdd_Click(object sender, RoutedEventArgs e)
         {
@@ -88,12 +88,12 @@ namespace UP_02_01.Pages
 
         private void BtnDelete_Click(object sender, RoutedEventArgs e)
         {
-            if (_currentOrder == null) return;
+            if (CurrentOrder == null) return;
             if (MessageBox.Show("Вы уверены, что хотите удалить заказ?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
                 try
                 {
-                    Core.BicycleEntities.Orders.Remove(_currentOrder);
+                    Core.BicycleEntities.Orders.Remove(CurrentOrder);
                     Core.BicycleEntities.SaveChanges();
                     MessageBox.Show("Товар удален.");
                 }

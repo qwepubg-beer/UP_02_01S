@@ -20,7 +20,7 @@ namespace UP_02_01.Pages
     /// </summary>
     public partial class AuthPage : Page
     {
-        MainWindow mainWindow = Application.Current.MainWindow as MainWindow;
+        MainWindow MainWindow = Application.Current.MainWindow as MainWindow;
         public AuthPage()
         {
             InitializeComponent();
@@ -49,7 +49,7 @@ namespace UP_02_01.Pages
         {
             if(Enter(loginText.Text, passwordText.Password))
             {
-                mainWindow.showMenu();
+                MainWindow.showMenu();
             }          
         }
     }

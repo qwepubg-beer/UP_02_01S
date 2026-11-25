@@ -22,7 +22,7 @@ namespace UP_02_01.Pages
     public partial class ProductPage : Page
     {
         public ObservableCollection<Products> Products { get; set; }
-        MainWindow mainWindow = Application.Current.MainWindow as MainWindow;
+        MainWindow MainWindow = Application.Current.MainWindow as MainWindow;
         public ProductPage()
         {
             InitializeComponent();
@@ -36,14 +36,21 @@ namespace UP_02_01.Pages
         }
         private void load()
         {
-            Products = new ObservableCollection<Products>(Core.BicycleEntities.Products.Where(a => a.IsActive).ToList());
-            TypeProductComboBox.ItemsSource = Core.BicycleEntities.Product_Category.ToList();   
+            Products = new ObservableCollection<Products>(Core.BicycleEntities.Products.Where(a => a.IsActive).ToList());   
             ProductsListView.ItemsSource = Products;
         }
-        private void TypeProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void DiscountProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            var item = TypeProductComboBox.SelectedItem as Product_Category;
-            ProductsListView.ItemsSource = Products.Where(a => a.CategoryID == item.Category_Product_ID).ToList();
+            if (SortComboBox.SelectedItem != null)
+            {
+                switch (SortComboBox.SelectedIndex)
+                {
+                    case 0: ProductsListView.ItemsSource = Products; break;
+                    case 1: ProductsListView.ItemsSource = Products.Where(a => a.Discount < 12).ToList(); break;
+                    case 2: ProductsListView.ItemsSource = Products.Where(a => a.Discount < 19 && a.Discount >= 12).ToList(); break;
+                    case 3: ProductsListView.ItemsSource = Products.Where(a => a.Discount > 19).ToList(); break;
+                }
+            }
         }
 
         private void Search_SelectionChanged(object sender, RoutedEventArgs e)
@@ -59,20 +66,22 @@ namespace UP_02_01.Pages
                 {
                     case 0: ProductsListView.ItemsSource = Products.OrderByDescending(a => a.Price).ToList(); break;
                     case 1: ProductsListView.ItemsSource = Products.OrderBy(a => a.Price).ToList(); break;
+                    case 2: ProductsListView.ItemsSource = Products.OrderByDescending(a => a.Quantity).ToList(); break;
+                    case 3: ProductsListView.ItemsSource = Products.OrderBy(a => a.Quantity).ToList(); break;
+                    case 4: ProductsListView.ItemsSource = Products.OrderByDescending(a => a.Discount).ToList(); break;
+                    case 5: ProductsListView.ItemsSource = Products.OrderBy(a => a.Discount).ToList(); break;
                 }
             }
         }
-
         private void GoToEditPage_Click(object sender, RoutedEventArgs e)
         {
             if (ProductsListView.SelectedItem != null) {
-                mainWindow.MainFrame.NavigationService.Navigate(new AddProductPage(ProductsListView.SelectedItem as Products));
+                MainWindow.MainFrame.NavigationService.Navigate(new AddProductPage(ProductsListView.SelectedItem as Products));
             }
         }
-
         private void GoToAddWindow_Click(object sender, RoutedEventArgs e)
         {
-            mainWindow.MainFrame.NavigationService.Navigate(new AddProductPage(null));
+            MainWindow.MainFrame.NavigationService.Navigate(new AddProductPage(null));
         }
     }
 }

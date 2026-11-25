@@ -35,19 +35,19 @@ namespace UP_02_01
                     case 1:
                         Product.Visibility= Visibility.Visible;
                         Order.Visibility = Visibility.Visible;
-                        EditOrder.Visibility = Visibility.Visible;
-                        EditProduct.Visibility = Visibility.Visible;
                         addMenu();
+                        MainFrame.NavigationService.Navigate(new ProductPage());
                         break;
                     case 2:
                         Product.Visibility = Visibility.Visible; 
                         Order.Visibility = Visibility.Visible;
                         addMenu();
+                        MainFrame.NavigationService.Navigate(new ProductPage());
                         break;
                     case 3:
                         Product.Visibility = Visibility.Visible;
                         addMenu();
-
+                        MainFrame.NavigationService.Navigate(new ProductPage());
                         break;
                 }
             }
@@ -60,14 +60,11 @@ namespace UP_02_01
             TB_UserName.Text = Core.AuthUsers.FIO;
             TB_UserName.Visibility = Visibility.Visible;
             Exit.Visibility = Visibility.Visible;
-            MainFrame.NavigationService.Navigate(new ProductPage());
         }
         private void putAwayMenu()
         {
             Product.Visibility = Visibility.Collapsed;
             Order.Visibility = Visibility.Collapsed;
-            EditOrder.Visibility = Visibility.Collapsed;
-            EditProduct.Visibility = Visibility.Collapsed;
         }
 
         private void Exit_Click(object sender, RoutedEventArgs e)
@@ -84,24 +81,11 @@ namespace UP_02_01
                 Exit.Visibility = Visibility.Collapsed;
                 MainFrame.NavigationService.Navigate(new AuthPage());
             }
-
         }
-
         private void Back_Click(object sender, RoutedEventArgs e)
         {
             if (MainFrame.NavigationService.CanGoBack) { MainFrame.NavigationService.GoBack(); }
         }
-
-        private void EditOrder_Click(object sender, RoutedEventArgs e)
-        {
-            
-        }
-
-        private void EditProduct_Click(object sender, RoutedEventArgs e)
-        {
-            MainFrame.NavigationService.Navigate(new EditProductPage());
-        }
-
         private void Order_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.NavigationService.Navigate(new OrderPage());

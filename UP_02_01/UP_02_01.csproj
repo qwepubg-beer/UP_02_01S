@@ -107,6 +107,11 @@
     <Compile Include="sysdiagrams.cs">
       <DependentUpon>bd.tt</DependentUpon>
     </Compile>
+    <Compile Include="todo.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>todo.tt</DependentUpon>
+    </Compile>
     <Compile Include="Units.cs">
       <DependentUpon>bd.tt</DependentUpon>
     </Compile>
@@ -198,10 +203,7 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="docs\" />
-    <Folder Include="Images\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
@@ -216,6 +218,23 @@
       <DependentUpon>bd.edmx</DependentUpon>
       <LastGenOutput>bd.cs</LastGenOutput>
     </Content>
+    <Content Include="docs\scriptV1.sql" />
+    <Resource Include="Images\1.JPG" />
+    <Resource Include="Images\10.JPG" />
+    <Resource Include="Images\2.JPG" />
+    <Resource Include="Images\3.JPG" />
+    <Resource Include="Images\4.JPG" />
+    <Resource Include="Images\5.JPG" />
+    <Resource Include="Images\6.JPG" />
+    <Resource Include="Images\7.JPG" />
+    <Resource Include="Images\8.JPG" />
+    <Resource Include="Images\9.JPG" />
+    <Resource Include="Images\picture.png" />
+    <Content Include="todo.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>todo.cs</LastGenOutput>
+    </Content>
+    <Resource Include="docs\ERD_велосипеды.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

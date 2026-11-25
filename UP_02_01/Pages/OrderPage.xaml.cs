@@ -22,9 +22,11 @@ namespace UP_02_01.Pages
     public partial class OrderPage : Page
     {
         public ObservableCollection<Orders> Orders { get; set; }
+        MainWindow MainWindow = Application.Current.MainWindow as MainWindow;
         public OrderPage()
         {
             InitializeComponent();
+            load();
         }
         private void load()
         {
@@ -37,12 +39,14 @@ namespace UP_02_01.Pages
         }
         private void GoToEditWindow_Click(object sender, RoutedEventArgs e)
         {
-
+            if (OrdersListView.SelectedItem != null)
+            {
+                MainWindow.MainFrame.NavigationService.Navigate(new AddProductPage(OrdersListView.SelectedItem as Products));
+            }
         }
-
         private void GoToAddWindow_Click(object sender, RoutedEventArgs e)
         {
-
+            MainWindow.MainFrame.NavigationService.Navigate(new AddOrderPage(null));
         }
     }
 }

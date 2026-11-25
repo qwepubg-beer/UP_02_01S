@@ -8,8 +8,8 @@
         Title="MainWindow" Height="450" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="7*"/>
-            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="6*"/>
+            <ColumnDefinition Width="2*"/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="1*"/>
@@ -29,8 +29,6 @@
             <Button Name="Back" Content="Назад" Click="Back_Click" Grid.Column="0"></Button>
             <Button Name="Product" Content="Продукты" Click="Product_Click" Grid.Column="1" Visibility="Collapsed"></Button>
             <Button Name="Order" Content="Заказы" Click="Order_Click" Grid.Column="2" Visibility="Collapsed"></Button>
-            <Button Name="EditProduct" Content="Изменить продуты" Click="EditProduct_Click" Grid.Column="3" Visibility="Collapsed"></Button>
-            <Button Name="EditOrder" Content="Изменить заказы" Click="EditOrder_Click" Grid.Column="4" Visibility="Collapsed"></Button>
         </Grid>
         <Frame Name="MainFrame" NavigationUIVisibility="Hidden" Grid.Row="1" Grid.ColumnSpan="2"></Frame>
     </Grid>
