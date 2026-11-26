@@ -40,6 +40,15 @@ namespace UP_02_01
                 return Price.Value * (1.0 - Discount.Value / 100.0);
             }
         }
+        public string ProductImagePath
+        {
+            get
+            {
+                if (string.IsNullOrWhiteSpace(Photo))
+                    return $"/Images/picture.png";
+                return $"/Images/{Photo}";
+            }
+        }
         public Brush RowBackground
         {
             get

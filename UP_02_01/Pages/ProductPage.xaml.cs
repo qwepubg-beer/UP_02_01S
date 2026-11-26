@@ -41,9 +41,9 @@ namespace UP_02_01.Pages
         }
         private void DiscountProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (SortComboBox.SelectedItem != null)
+            if (DiscountProductComboBox.SelectedItem != null)
             {
-                switch (SortComboBox.SelectedIndex)
+                switch (DiscountProductComboBox.SelectedIndex)
                 {
                     case 0: ProductsListView.ItemsSource = Products; break;
                     case 1: ProductsListView.ItemsSource = Products.Where(a => a.Discount < 12).ToList(); break;

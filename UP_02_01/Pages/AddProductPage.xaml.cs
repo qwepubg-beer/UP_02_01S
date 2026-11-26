@@ -19,6 +19,7 @@ namespace UP_02_01.Pages
         private Products CurrentProduct;
         private string OldImagePath = null;
         private string TempNewImagePath = null;
+        private bool isDirty = false;
         public AddProductPage(Products product = null)
         {
             InitializeComponent();
@@ -38,6 +39,10 @@ namespace UP_02_01.Pages
                 BtnSave.Visibility = Visibility.Collapsed;
                 BtnDelete.Visibility = Visibility.Collapsed;
             }
+        }
+        public bool HasUnsavedChanges()
+        {
+            return isDirty;
         }
         private void LoadComboBoxes()
         {
@@ -97,6 +102,11 @@ namespace UP_02_01.Pages
 
             return true;
         }
+        /// <summary>
+        /// Изменение изображения. Открытие проводника, выбор файла изображения, сохранение в папку Images в корне проекта.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void BtnChangeImage_Click(object sender, RoutedEventArgs e)
         {
             OpenFileDialog openFileDialog = new OpenFileDialog
@@ -108,33 +118,32 @@ namespace UP_02_01.Pages
             {
                 try
                 {
-                    string ImagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
-                    if (!Directory.Exists(ImagesFolder))
-                        Directory.CreateDirectory(ImagesFolder);
-
+                    string imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
+                    if (!Directory.Exists(imagesFolder))
+                        Directory.CreateDirectory(imagesFolder);
                     string fileName = $"{Guid.NewGuid()}.png";
-                    string newFilePath = Path.Combine(ImagesFolder, fileName);
-                    BitmapImage Bitmap = new BitmapImage();
-                    Bitmap.BeginInit();
-                    Bitmap.UriSource = new Uri(openFileDialog.FileName);
-                    Bitmap.DecodePixelWidth = 300;
-                    Bitmap.DecodePixelHeight = 200;
-                    Bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                    Bitmap.EndInit();
+                    string newFilePath = Path.Combine(imagesFolder, fileName);
+                    BitmapImage bitmap = new BitmapImage();
+                    bitmap.BeginInit();
+                    bitmap.UriSource = new Uri(openFileDialog.FileName);
+                    bitmap.DecodePixelWidth = 300;
+                    bitmap.DecodePixelHeight = 200;
+                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                    bitmap.EndInit();
                     PngBitmapEncoder encoder = new PngBitmapEncoder();
-                    encoder.Frames.Add(BitmapFrame.Create(Bitmap));
+                    encoder.Frames.Add(BitmapFrame.Create(bitmap));
                     using (FileStream stream = new FileStream(newFilePath, FileMode.Create))
                     {
                         encoder.Save(stream);
                     }
                     ProductImage.Source = new BitmapImage(new Uri(newFilePath, UriKind.Absolute));
-                    TempNewImagePath = Path.Combine("Images", fileName);
+                    TempNewImagePath = fileName;
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show($"Ошибка при загрузке изображения: {ex.Message}");
                 }
-            }
+            } 
         }
         private void SaveProductToDb(bool isAdding)
         {
@@ -156,16 +165,23 @@ namespace UP_02_01.Pages
             CurrentProduct.IsActive = ChkIsActive.IsChecked ?? false;
             if (TempNewImagePath != null)
             {
-                if (!string.IsNullOrEmpty(OldImagePath))
+                if (!string.IsNullOrEmpty(OldImagePath) && OldImagePath != "picture.png")
                 {
-                    string oldFullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, OldImagePath);
+                    string oldFullPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images", OldImagePath);
                     if (File.Exists(oldFullPath))
                     {
-                        try { File.Delete(oldFullPath); } catch { /* Игнорируем ошибки блокировки */ }
+                        try
+                        {
+                            File.Delete(oldFullPath);
+                        }
+                        catch (IOException)
+                        {
+                        }
                     }
                 }
                 CurrentProduct.Photo = TempNewImagePath;
             }
+
             try
             {
                 Core.BicycleEntities.SaveChanges();
@@ -180,11 +196,13 @@ namespace UP_02_01.Pages
         private void BtnAdd_Click(object sender, RoutedEventArgs e)
         {
             SaveProductToDb(true);
+            isDirty = true;
         }
 
         private void BtnSave_Click(object sender, RoutedEventArgs e)
         {
             SaveProductToDb(false);
+            isDirty = true;
         }
 
         private void BtnDelete_Click(object sender, RoutedEventArgs e)

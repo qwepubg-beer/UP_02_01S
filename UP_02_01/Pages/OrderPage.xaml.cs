@@ -27,6 +27,7 @@ namespace UP_02_01.Pages
         {
             InitializeComponent();
             load();
+            loadMenu();
         }
         private void load()
         {
@@ -41,7 +42,7 @@ namespace UP_02_01.Pages
         {
             if (OrdersListView.SelectedItem != null)
             {
-                MainWindow.MainFrame.NavigationService.Navigate(new AddProductPage(OrdersListView.SelectedItem as Products));
+                MainWindow.MainFrame.NavigationService.Navigate(new AddOrderPage(OrdersListView.SelectedItem as Orders));
             }
         }
         private void GoToAddWindow_Click(object sender, RoutedEventArgs e)

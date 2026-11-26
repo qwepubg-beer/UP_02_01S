@@ -41,7 +41,6 @@
         <ListView Name="ProductsListView" HorizontalContentAlignment="Stretch" Grid.Row="1" Margin="0,5">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <!-- Фон на весь ряд -->
                     <Border BorderBrush="Black" BorderThickness="1" Margin="5" Padding="5"
                     Background="{Binding RowBackground}">
                         <Grid>
@@ -50,33 +49,19 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="100"/>
                             </Grid.ColumnDefinitions>
-
                             <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1"
                             Width="130" Height="100"
                             HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <Grid>
-                                    <Image Stretch="Uniform" MaxHeight="200" MaxWidth="300">
-                                        <Image.Style>
-                                            <Style TargetType="Image">
-                                                <Setter Property="Source" Value="{Binding ProductImagePath}"/>
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding ProductImagePath}" Value="{x:Null}">
-                                                        <Setter Property="Source" Value="/Images/picture.png"/>
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Image.Style>
-                                    </Image>
+                                    <Image Stretch="Uniform" MaxHeight="200" MaxWidth="300" Source="{Binding ProductImagePath, TargetNullValue='/Images/picture.png'}" />
                                 </Grid>
                             </Border>
-
                             <StackPanel Grid.Column="1" Margin="15,0,15,0" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                                     <TextBlock Text="{Binding Product_Category.Name}" FontWeight="Bold" FontSize="14"/>
                                     <TextBlock Text=" | " FontWeight="Bold" FontSize="14"/>
                                     <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="14"/>
                                 </StackPanel>
-
                                 <TextBlock Margin="0,2">
                             <Run Text="Описание товара: "/>
                             <Run Text="{Binding Description}"/>

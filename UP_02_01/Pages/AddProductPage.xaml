@@ -12,19 +12,14 @@
             <ColumnDefinition Width="4*" />
             <ColumnDefinition Width="4*" />
         </Grid.ColumnDefinitions>
-
-        <!-- Левая часть: Изображение -->
         <Grid Grid.Column="0" Margin="10">
             <Grid.RowDefinitions>
                 <RowDefinition Height="8*"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <!-- Заглушка по умолчанию, если пути нет -->
-            <Image x:Name="ProductImage" MaxHeight="300" MaxWidth="200" VerticalAlignment="Center" Stretch="Uniform" Source="/Images/picture.png"/>
+            <Image Name="ProductImage" Stretch="Uniform" MaxHeight="200" MaxWidth="300" Source="{Binding ProductImagePath, TargetNullValue='/Images/picture.png'}" />
             <Button Name="EditPath" Content="Изменить фото" Grid.Row="1" MaxHeight="40" MaxWidth="200" Click="BtnChangeImage_Click"/>
         </Grid>
-
-        <!-- Правая часть: Форма редактирования -->
         <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1,0,0,0" Padding="10">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel x:Name="EditPanel">
