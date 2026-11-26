@@ -12,7 +12,7 @@
             <RowDefinition Height="auto"/>
             <RowDefinition Height="10*"/>
         </Grid.RowDefinitions>
-        <Grid Visibility="Collapsed">
+        <Grid Name="AdminMenu" Visibility="Collapsed">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="1*"/>
                 <ColumnDefinition Width="1*"/>
@@ -20,46 +20,105 @@
                 <ColumnDefinition Width="1*"/>
                 <ColumnDefinition Width="1*"/>
             </Grid.ColumnDefinitions>
-            <TextBox Name="Search" Height="40"></TextBox>
-            <ComboBox x:Name="TypeProductComboBox" Grid.Column="3" IsEditable="True" DisplayMemberPath="Name" SelectedValuePath="Id" SelectionChanged="TypeProductComboBox_SelectionChanged" Height="40"></ComboBox>  
+            <TextBox Name="Search" Height="40" SelectionChanged="Search_SelectionChanged"></TextBox>
+            <ComboBox x:Name="DiscountProductComboBox" Grid.Column="1" IsEditable="True" SelectionChanged="DiscountProductComboBox_SelectionChanged" Height="40">
+                <ComboBoxItem Content="Все диапазоны"></ComboBoxItem>
+                <ComboBoxItem Content="0-11,99%"></ComboBoxItem>
+                <ComboBoxItem Content="12-18,99%"></ComboBoxItem>
+                <ComboBoxItem Content="19% и более"></ComboBoxItem>
+            </ComboBox>
+            <ComboBox x:Name="SortComboBox" Grid.Column="2" IsEditable="True" SelectionChanged="SortComboBox_SelectionChanged" Height="40">
+                <ComboBoxItem Content="Цена убывание"></ComboBoxItem>
+                <ComboBoxItem Content="Цена возрастание"></ComboBoxItem>
+                <ComboBoxItem Content="Количество убывание"></ComboBoxItem>
+                <ComboBoxItem Content="Количество возрастание"></ComboBoxItem>
+                <ComboBoxItem Content="Скидка убывание"></ComboBoxItem>
+                <ComboBoxItem Content="Скидка возрастание"></ComboBoxItem>
+            </ComboBox>
+            <Button Name="GoToEditWindow" Click="GoToEditPage_Click" Grid.Column="3" Content="Изменить" Visibility="Collapsed"/>
+            <Button Name="GoToAddWindow" Click="GoToAddWindow_Click" Grid.Column="4" Content="Добавить" Visibility="Collapsed"/>
         </Grid>
         <ListView Name="ProductsListView" HorizontalContentAlignment="Stretch" Grid.Row="1" Margin="0,5">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Border BorderBrush="Black" BorderThickness="1" Margin="5" Padding="5">
+                    <Border BorderBrush="Black" BorderThickness="1" Margin="5" Padding="5"
+                    Background="{Binding RowBackground}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="200" />
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="100"/>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Width="130" Height="100" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1"
+                            Width="130" Height="100"
+                            HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <Grid>
-                                    <Image Source="{Binding ProductImagePath}" Stretch="Uniform" MaxHeight="200" MaxWidth="300"/>
+                                    <Image Stretch="Uniform" MaxHeight="200" MaxWidth="300" Source="{Binding ProductImagePath, TargetNullValue='/Images/picture.png'}" />
                                 </Grid>
                             </Border>
                             <StackPanel Grid.Column="1" Margin="15,0,15,0" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                    <TextBlock Text="{Binding CategoryName}" FontWeight="Bold" FontSize="14"/>
+                                    <TextBlock Text="{Binding Product_Category.Name}" FontWeight="Bold" FontSize="14"/>
                                     <TextBlock Text=" | " FontWeight="Bold" FontSize="14"/>
-                                    <TextBlock Text="{Binding ProductName}" FontWeight="Bold" FontSize="14"/>
+                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="14"/>
                                 </StackPanel>
-                                <TextBlock Margin="0,2"><Run Text="Описание товара: "/><Run Text="{Binding Description}"/></TextBlock>
-                                <TextBlock Margin="0,2"><Run Text="Производитель: "/><Run Text="{Binding Manufacturer}"/>
+                                <TextBlock Margin="0,2">
+                            <Run Text="Описание товара: "/>
+                            <Run Text="{Binding Description}"/>
                                 </TextBlock>
-                                <TextBlock Margin="0,2"><Run Text="Поставщик: "/><Run Text="{Binding Supplier}"/></TextBlock>
-                                <TextBlock Margin="0,2"><Run Text="Цена: "/><Run Text="{Binding Price, StringFormat={}{0:C}}"/>
+                                <TextBlock Margin="0,2">
+                            <Run Text="Производитель: "/>
+                            <Run Text="{Binding Manufactorer.Name}"/>
                                 </TextBlock>
-                                <TextBlock Margin="0,2"><Run Text="Единица измерения: "/><Run Text="{Binding Unit}"/>
+                                <TextBlock Margin="0,2">
+                            <Run Text="Поставщик: "/>
+                            <Run Text="{Binding Suppliers.Name}"/>
                                 </TextBlock>
-                                <TextBlock Margin="0,2"><Run Text="Количество на складе: "/><Run Text="{Binding InStockCount}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,2">
+                                    <TextBlock>
+                                <Run Text="Цена: "/>
+                                <Run Text="{Binding Price, StringFormat={}{0:C}}">
+                                    <Run.Style>
+                                        <Style TargetType="Run">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding HasDiscount}" Value="True">
+                                                    <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                                    <Setter Property="Foreground" Value="Red"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Run.Style>
+                                </Run>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding FinalPrice, StringFormat={}{0:C}}"
+                                       Foreground="Black" Margin="6,0,0,0">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasDiscount}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                                <TextBlock Margin="0,2">
+                            <Run Text="Единица измерения: "/>
+                            <Run Text="{Binding Units.Name}"/>
+                                </TextBlock>
+                                <TextBlock Margin="0,2">
+                            <Run Text="Количество: "/>
+                            <Run Text="{Binding Quantity}"/>
                                 </TextBlock>
                             </StackPanel>
-                            <Border Grid.Column="2" BorderBrush="Gray" BorderThickness="1,0,0,0" Padding="10,0,0,0">
-                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                           <Border Grid.Column="2" BorderBrush="Gray" BorderThickness="1,0,0,0" Padding="10,0,0,0">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Background="{Binding RowBackground}">
                                     <TextBlock Text="Действующая" HorizontalAlignment="Center" FontSize="11" TextWrapping="Wrap"/>
                                     <TextBlock Text="скидка" HorizontalAlignment="Center" FontSize="11" Margin="0,0,0,5"/>
-                                    <TextBlock Text="{Binding Discount, StringFormat={}{0}%}" HorizontalAlignment="Center" FontSize="16" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding Discount, StringFormat={}{0}%}"
+                                       HorizontalAlignment="Center" FontSize="16" FontWeight="Bold"/>
                                 </StackPanel>
                             </Border>
                         </Grid>
@@ -67,6 +126,5 @@
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>
-
     </Grid>
 </Page>

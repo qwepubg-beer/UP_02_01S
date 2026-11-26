@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="a2cf63c5f2124b2e8d573295e3c7b50c" Name="Diagram1">
+        <EntityTypeShape EntityType="PR2_demkaModel.DeliveryPoint" Width="1.5" PointX="8" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_demkaModel.Manufactorer" Width="1.5" PointX="0.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_demkaModel.Order_Status" Width="1.5" PointX="8" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_demkaModel.Orders" Width="1.5" PointX="10.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_demkaModel.Product_Category" Width="1.5" PointX="0.75" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_demkaModel.Products" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_demkaModel.Suppliers" Width="1.5" PointX="0.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_demkaModel.sysdiagrams" Width="1.5" PointX="2.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_demkaModel.Units" Width="1.5" PointX="0.75" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_demkaModel.User_Roles" Width="1.5" PointX="5.75" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="PR2_demkaModel.Users" Width="1.5" PointX="8" PointY="1.375" IsExpanded="true" />
+        <AssociationConnector Association="PR2_demkaModel.FK_Orders_DeliveryPoint" ManuallyRouted="false" />
+        <AssociationConnector Association="PR2_demkaModel.FK_Products__Proizvoditeli_" ManuallyRouted="false" />
+        <AssociationConnector Association="PR2_demkaModel.FK_Orders_Order_Status" ManuallyRouted="false" />
+        <AssociationConnector Association="PR2_demkaModel.FK_Orders_Users" ManuallyRouted="false" />
+        <AssociationConnector Association="PR2_demkaModel.FK_Products__Product_Category_" ManuallyRouted="false" />
+        <AssociationConnector Association="PR2_demkaModel.FK_Products__Suppliers_" ManuallyRouted="false" />
+        <AssociationConnector Association="PR2_demkaModel.FK_Products__Units_" ManuallyRouted="false" />
+        <AssociationConnector Association="PR2_demkaModel.FK_Users__User_Roles_" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
