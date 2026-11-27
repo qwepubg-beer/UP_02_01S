@@ -16,16 +16,16 @@ namespace UP_02_01
     {
         public Users()
         {
-            this.Orders = new HashSet<Orders>();
+            this.Order = new HashSet<Order>();
         }
     
-        public int UserID { get; set; }
-        public int RoleID { get; set; }
+        public string UserId { get; set; }
+        public string RoleId { get; set; }
         public string FIO { get; set; }
         public string Login { get; set; }
         public string Password { get; set; }
     
-        public virtual ICollection<Orders> Orders { get; set; }
-        public virtual User_Roles User_Roles { get; set; }
+        public virtual ICollection<Order> Order { get; set; }
+        public virtual Roles Roles { get; set; }
     }
 }

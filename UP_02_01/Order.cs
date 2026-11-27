@@ -12,16 +12,24 @@ namespace UP_02_01
     using System;
     using System.Collections.Generic;
     
-    public partial class Manufactorer
+    public partial class Order
     {
-        public Manufactorer()
+        public Order()
         {
-            this.Products = new HashSet<Products>();
+            this.ProductOrder = new HashSet<ProductOrder>();
         }
     
-        public int ID { get; set; }
-        public string Name { get; set; }
+        public int Id { get; set; }
+        public System.DateTime OrderDate { get; set; }
+        public System.DateTime DelieveryDate { get; set; }
+        public string DeliveryPointId { get; set; }
+        public string UserId { get; set; }
+        public int ReceivingCode { get; set; }
+        public string StatusId { get; set; }
     
-        public virtual ICollection<Products> Products { get; set; }
+        public virtual DeliveryPoint DeliveryPoint { get; set; }
+        public virtual OrderStatus OrderStatus { get; set; }
+        public virtual Users Users { get; set; }
+        public virtual ICollection<ProductOrder> ProductOrder { get; set; }
     }
 }

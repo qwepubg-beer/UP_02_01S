@@ -13,10 +13,10 @@ namespace UP_02_01
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class PR2_demkaEntities : DbContext
+    public partial class n3Entities : DbContext
     {
-        public PR2_demkaEntities()
-            : base("name=PR2_demkaEntities")
+        public n3Entities()
+            : base("name=n3Entities")
         {
         }
     
@@ -25,16 +25,17 @@ namespace UP_02_01
             throw new UnintentionalCodeFirstException();
         }
     
+        public DbSet<Category> Category { get; set; }
         public DbSet<DeliveryPoint> DeliveryPoint { get; set; }
-        public DbSet<Manufactorer> Manufactorer { get; set; }
-        public DbSet<Order_Status> Order_Status { get; set; }
-        public DbSet<Orders> Orders { get; set; }
-        public DbSet<Product_Category> Product_Category { get; set; }
-        public DbSet<Products> Products { get; set; }
-        public DbSet<Suppliers> Suppliers { get; set; }
+        public DbSet<Manufacturer> Manufacturer { get; set; }
+        public DbSet<MeasuringUnit> MeasuringUnit { get; set; }
+        public DbSet<Order> Order { get; set; }
+        public DbSet<OrderStatus> OrderStatus { get; set; }
+        public DbSet<Product> Product { get; set; }
+        public DbSet<ProductOrder> ProductOrder { get; set; }
+        public DbSet<Roles> Roles { get; set; }
+        public DbSet<Supplier> Supplier { get; set; }
         public DbSet<sysdiagrams> sysdiagrams { get; set; }
-        public DbSet<Units> Units { get; set; }
-        public DbSet<User_Roles> User_Roles { get; set; }
         public DbSet<Users> Users { get; set; }
     }
 }
