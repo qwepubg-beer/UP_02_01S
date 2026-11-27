@@ -32,7 +32,7 @@ namespace UP_02_01.Pages
                 MessageBox.Show("Введите логин или пароль");
                 return false;
             }
-            var user = Core.BicycleEntities.Users.AsNoTracking().FirstOrDefault(u => u.Login == login && u.Password == password);
+            var user = Core.ToyEntities.Users.AsNoTracking().FirstOrDefault(u => u.Login == login && u.Password == password);
             if (user == null)
             {
                 MessageBox.Show("Пользователь с такими данными не найден!");

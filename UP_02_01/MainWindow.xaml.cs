@@ -30,20 +30,17 @@ namespace UP_02_01
         {
             if (Core.AuthUsers !=null)
             {       
-                switch (Core.AuthUsers.RoleID)
+                switch (Core.AuthUsers.RoleId)
                 {
                     case 1:
-                        Product.Visibility= Visibility.Visible;
                         Order.Visibility = Visibility.Visible;
                         addMenu();
                         break;
                     case 2:
-                        Product.Visibility = Visibility.Visible; 
                         Order.Visibility = Visibility.Visible;
                         addMenu();
                         break;
                     case 3:
-                        Product.Visibility = Visibility.Visible;
                         addMenu();
                         break;
                 }

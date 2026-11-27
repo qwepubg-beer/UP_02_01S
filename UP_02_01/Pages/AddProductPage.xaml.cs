@@ -46,10 +46,10 @@ namespace UP_02_01.Pages
         }
         private void LoadComboBoxes()
         {
-            CmbCategory.ItemsSource = Core.BicycleEntities.Product_Category.ToList();
-            CmbManufactorer.ItemsSource = Core.BicycleEntities.Manufactorer.ToList();
-            CmbSupplier.ItemsSource = Core.BicycleEntities.Suppliers.ToList();
-            CmbUnit.ItemsSource = Core.BicycleEntities.Units.ToList();
+            CmbCategory.ItemsSource = Core.ToyEntities.Product_Category.ToList();
+            CmbManufactorer.ItemsSource = Core.ToyEntities.Manufactorer.ToList();
+            CmbSupplier.ItemsSource = Core.ToyEntities.Suppliers.ToList();
+            CmbUnit.ItemsSource = Core.ToyEntities.Units.ToList();
         }
         private void LoadProductData()
         {
@@ -151,7 +151,7 @@ namespace UP_02_01.Pages
             if (isAdding)
             {
                 CurrentProduct = new Products();
-                Core.BicycleEntities.Products.Add(CurrentProduct);
+                Core.ToyEntities.Products.Add(CurrentProduct);
             }
             CurrentProduct.Name = TxtName.Text;
             CurrentProduct.Description = TxtDescription.Text;
@@ -184,7 +184,7 @@ namespace UP_02_01.Pages
 
             try
             {
-                Core.BicycleEntities.SaveChanges();
+                Core.ToyEntities.SaveChanges();
                 MessageBox.Show("Данные успешно сохранены!");
             }
             catch (Exception ex)
@@ -217,8 +217,8 @@ namespace UP_02_01.Pages
                         string imgPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, CurrentProduct.Photo);
                         if (File.Exists(imgPath)) File.Delete(imgPath);
                     }
-                    Core.BicycleEntities.Products.Remove(CurrentProduct);
-                    Core.BicycleEntities.SaveChanges();
+                    Core.ToyEntities.Products.Remove(CurrentProduct);
+                    Core.ToyEntities.SaveChanges();
                     MessageBox.Show("Товар удален.");
                 }
                 catch (Exception ex)

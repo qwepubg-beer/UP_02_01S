@@ -21,8 +21,8 @@ namespace UP_02_01.Pages
     /// </summary>
     public partial class AddOrderPage : Page
     {
-        private Orders CurrentOrder;
-        public AddOrderPage(Orders order = null)
+        private Order CurrentOrder;
+        public AddOrderPage(Order order = null)
         {
             InitializeComponent();
             CurrentOrder = order;
@@ -42,16 +42,16 @@ namespace UP_02_01.Pages
         }
         private void LoadComboBoxes()
         {
-            CmbStatatus.ItemsSource = Core.BicycleEntities.Product_Category.ToList();
-            CmbDeviveryPoint.ItemsSource = Core.BicycleEntities.Manufactorer.ToList();
+            CmbStatatus.ItemsSource = Core.ToyEntities.Category.ToList();
+            CmbDeviveryPoint.ItemsSource = Core.ToyEntities.Manufacturer.ToList();
         }
         private void LoadProductData()
         {
             Article.Text = CurrentOrder.article;
-            CmbStatatus.SelectedValue = CurrentOrder.OrderStatusID;
+            CmbStatatus.SelectedValue = CurrentOrder.StatusId;
             CmbDeviveryPoint.SelectedValue = CurrentOrder.DeliveryPoint;
             OrderDatePicker.SelectedDate = CurrentOrder.OrderDate;
-            DiliveryDatePicker.SelectedDate = CurrentOrder.DeliveryDate;
+            DiliveryDatePicker.SelectedDate = CurrentOrder.DelieveryDate;
         }
         private bool ValidateForm()
         {
@@ -67,8 +67,8 @@ namespace UP_02_01.Pages
             if (!ValidateForm()) return;
             if (isAdding)
             {
-                CurrentOrder = new Orders();
-                Core.BicycleEntities.Orders.Add(CurrentOrder);
+                CurrentOrder = new Order();
+                Core.ToyEntities.Order.Add(CurrentOrder);
             }
             CurrentOrder.article = Article.Text;
             CurrentOrder.OrderDate = OrderDatePicker.SelectedDate;
@@ -93,8 +93,8 @@ namespace UP_02_01.Pages
             {
                 try
                 {
-                    Core.BicycleEntities.Orders.Remove(CurrentOrder);
-                    Core.BicycleEntities.SaveChanges();
+                    Core.ToyEntities.Order.Remove(CurrentOrder);
+                    Core.ToyEntities.SaveChanges();
                     MessageBox.Show("Товар удален.");
                 }
                 catch (Exception ex)

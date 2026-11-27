@@ -21,7 +21,7 @@ namespace UP_02_01.Pages
     /// </summary>
     public partial class ProductPage : Page
     {
-        public ObservableCollection<Products> Products { get; set; }
+        public ObservableCollection<Product> Products { get; set; }
         MainWindow MainWindow = Application.Current.MainWindow as MainWindow;
         public ProductPage()
         {
@@ -32,11 +32,15 @@ namespace UP_02_01.Pages
         private void loadMenu()
         {
             AdminMenu.Visibility = Visibility.Visible;
-            if(Core.AuthUsers.RoleID==1) { GoToAddWindow.Visibility = Visibility.Visible; GoToEditWindow.Visibility = Visibility.Visible; }
+            if(Core.AuthUsers!=null)
+            {
+                if(Core.AuthUsers.RoleId==1) { GoToAddWindow.Visibility = Visibility.Visible; GoToEditWindow.Visibility = Visibility.Visible; }
+            }
+           
         }
         private void load()
         {
-            Products = new ObservableCollection<Products>(Core.BicycleEntities.Products.Where(a => a.IsActive).ToList());   
+            Products = new ObservableCollection<Product>(Core.ToyEntities.Product.Where(a => a.IsActive).ToList());   
             ProductsListView.ItemsSource = Products;
         }
         private void DiscountProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -76,7 +80,7 @@ namespace UP_02_01.Pages
         private void GoToEditPage_Click(object sender, RoutedEventArgs e)
         {
             if (ProductsListView.SelectedItem != null) {
-                MainWindow.MainFrame.NavigationService.Navigate(new AddProductPage(ProductsListView.SelectedItem as Products));
+                MainWindow.MainFrame.NavigationService.Navigate(new AddProductPage(ProductsListView.SelectedItem as Product));
             }
         }
         private void GoToAddWindow_Click(object sender, RoutedEventArgs e)

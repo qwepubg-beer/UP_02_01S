@@ -8,7 +8,7 @@
 
     <Color x:Key="PrimaryBackgroundColor">#FFFFFF</Color>
     <Color x:Key="SecondaryBackgroundColor">#6A5ACD</Color>
-    <Color x:Key="AccentColor">#4B0082</Color>
+    <Color x:Key="AccentColor">#FFDEAD</Color>
     <FontFamily x:Key="AppFontFamily">Arial</FontFamily>
     <Style TargetType="TextBlock">
         <Setter Property="Margin" Value="5"/>

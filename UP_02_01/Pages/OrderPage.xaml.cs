@@ -31,7 +31,7 @@ namespace UP_02_01.Pages
         }
         private void load()
         {
-            Orders = new ObservableCollection<Orders>(Core.BicycleEntities.Orders.ToList());
+            Orders = new ObservableCollection<Orders>(Core.ToyEntities.Orders.ToList());
             OrdersListView.ItemsSource = Orders;
         }
         private void loadMenu()
