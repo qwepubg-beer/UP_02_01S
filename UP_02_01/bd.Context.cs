@@ -13,10 +13,10 @@ namespace UP_02_01
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class n3Entities : DbContext
+    public partial class DemoToysEntities : DbContext
     {
-        public n3Entities()
-            : base("name=n3Entities")
+        public DemoToysEntities()
+            : base("name=DemoToysEntities")
         {
         }
     
@@ -26,16 +26,15 @@ namespace UP_02_01
         }
     
         public DbSet<Category> Category { get; set; }
-        public DbSet<DeliveryPoint> DeliveryPoint { get; set; }
         public DbSet<Manufacturer> Manufacturer { get; set; }
-        public DbSet<MeasuringUnit> MeasuringUnit { get; set; }
         public DbSet<Order> Order { get; set; }
-        public DbSet<OrderStatus> OrderStatus { get; set; }
+        public DbSet<OrderProduct> OrderProduct { get; set; }
+        public DbSet<PickUpPoint> PickUpPoint { get; set; }
         public DbSet<Product> Product { get; set; }
-        public DbSet<ProductOrder> ProductOrder { get; set; }
-        public DbSet<Roles> Roles { get; set; }
+        public DbSet<Role> Role { get; set; }
+        public DbSet<Status> Status { get; set; }
         public DbSet<Supplier> Supplier { get; set; }
         public DbSet<sysdiagrams> sysdiagrams { get; set; }
-        public DbSet<Users> Users { get; set; }
+        public DbSet<User> User { get; set; }
     }
 }

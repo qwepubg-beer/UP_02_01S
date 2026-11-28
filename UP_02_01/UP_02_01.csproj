@@ -62,38 +62,32 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
-    <Compile Include="Bd.Context.cs">
+    <Compile Include="bd.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>Bd.Context.tt</DependentUpon>
+      <DependentUpon>bd.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="Bd.cs">
+    <Compile Include="bd.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>Bd.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
-    <Compile Include="Bd.Designer.cs">
+    <Compile Include="bd.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
-      <DependentUpon>Bd.edmx</DependentUpon>
+      <DependentUpon>bd.edmx</DependentUpon>
     </Compile>
     <Compile Include="Category.cs">
-      <DependentUpon>Bd.tt</DependentUpon>
-    </Compile>
-    <Compile Include="DeliveryPoint.cs">
-      <DependentUpon>Bd.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Compile Include="Manufacturer.cs">
-      <DependentUpon>Bd.tt</DependentUpon>
-    </Compile>
-    <Compile Include="MeasuringUnit.cs">
-      <DependentUpon>Bd.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Compile Include="Order.cs">
-      <DependentUpon>Bd.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
-    <Compile Include="OrderStatus.cs">
-      <DependentUpon>Bd.tt</DependentUpon>
+    <Compile Include="OrderProduct.cs">
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Compile Include="Pages\AddOrderPage.xaml.cs">
       <DependentUpon>AddOrderPage.xaml</DependentUpon>
@@ -101,28 +95,31 @@
     <Compile Include="Pages\AddProductPage.xaml.cs">
       <DependentUpon>AddProductPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="PickUpPoint.cs">
+      <DependentUpon>bd.tt</DependentUpon>
+    </Compile>
     <Compile Include="Product.cs">
-      <DependentUpon>Bd.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
-    <Compile Include="ProductOrder.cs">
-      <DependentUpon>Bd.tt</DependentUpon>
+    <Compile Include="Role.cs">
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
-    <Compile Include="Roles.cs">
-      <DependentUpon>Bd.tt</DependentUpon>
+    <Compile Include="Status.cs">
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Compile Include="Supplier.cs">
-      <DependentUpon>Bd.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Compile Include="sysdiagrams.cs">
-      <DependentUpon>Bd.tt</DependentUpon>
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Compile Include="todo.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>todo.tt</DependentUpon>
     </Compile>
-    <Compile Include="Users.cs">
-      <DependentUpon>Bd.tt</DependentUpon>
+    <Compile Include="User.cs">
+      <DependentUpon>bd.tt</DependentUpon>
     </Compile>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
@@ -190,12 +187,12 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EntityDeploy Include="Bd.edmx">
+    <EntityDeploy Include="bd.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>Bd.Designer.cs</LastGenOutput>
+      <LastGenOutput>bd.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <None Include="Bd.edmx.diagram">
-      <DependentUpon>Bd.edmx</DependentUpon>
+    <None Include="bd.edmx.diagram">
+      <DependentUpon>bd.edmx</DependentUpon>
     </None>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
@@ -214,15 +211,15 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="docs\ERD_игрушки.png" />
-    <Content Include="Bd.Context.tt">
+    <Content Include="bd.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>Bd.edmx</DependentUpon>
-      <LastGenOutput>Bd.Context.cs</LastGenOutput>
+      <DependentUpon>bd.edmx</DependentUpon>
+      <LastGenOutput>bd.Context.cs</LastGenOutput>
     </Content>
-    <Content Include="Bd.tt">
+    <Content Include="bd.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>Bd.edmx</DependentUpon>
-      <LastGenOutput>Bd.cs</LastGenOutput>
+      <DependentUpon>bd.edmx</DependentUpon>
+      <LastGenOutput>bd.cs</LastGenOutput>
     </Content>
     <Content Include="todo.tt">
       <Generator>TextTemplatingFileGenerator</Generator>

@@ -47,9 +47,9 @@ namespace UP_02_01.Pages
         }
         private void LoadProductData()
         {
-            Article.Text = CurrentOrder.article;
-            CmbStatatus.SelectedValue = CurrentOrder.StatusId;
-            CmbDeviveryPoint.SelectedValue = CurrentOrder.DeliveryPoint;
+            Article.Text = CurrentOrder.Article;
+            CmbStatatus.SelectedValue = CurrentOrder.StatusID;
+            CmbDeviveryPoint.SelectedValue = CurrentOrder.PickUpPoint;
             OrderDatePicker.SelectedDate = CurrentOrder.OrderDate;
             DiliveryDatePicker.SelectedDate = CurrentOrder.DelieveryDate;
         }
@@ -70,11 +70,11 @@ namespace UP_02_01.Pages
                 CurrentOrder = new Order();
                 Core.ToyEntities.Order.Add(CurrentOrder);
             }
-            CurrentOrder.article = Article.Text;
+            CurrentOrder.Article = Article.Text;
             CurrentOrder.OrderDate = OrderDatePicker.SelectedDate;
             CurrentOrder.DeliveryDate = DiliveryDatePicker.SelectedDate;
-            CurrentOrder.OrderStatusID = CmbStatatus.SelectedValue as int? ?? 0;
-            CurrentOrder.DeliveryPointID = CmbDeviveryPoint.SelectedValue as int? ?? 0;
+            CurrentOrder.StatusID = CmbStatatus.SelectedValue as int? ?? 0;
+            CurrentOrder.IDPickUpPoint = CmbDeviveryPoint.SelectedValue as int? ?? 0;
         }
         private void BtnAdd_Click(object sender, RoutedEventArgs e)
         {

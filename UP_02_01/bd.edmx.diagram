@@ -4,29 +4,27 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="4e946c1153e2413ea6165e05bc83f73e" Name="Diagram1">
-        <EntityTypeShape EntityType="n3Model.Category" Width="1.5" PointX="0.75" PointY="2.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="n3Model.DeliveryPoint" Width="1.5" PointX="0.75" PointY="13" IsExpanded="true" />
-        <EntityTypeShape EntityType="n3Model.Manufacturer" Width="1.5" PointX="0.75" PointY="5.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="n3Model.MeasuringUnit" Width="1.5" PointX="0.75" PointY="7.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="n3Model.Order" Width="1.5" PointX="3" PointY="14.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="n3Model.OrderStatus" Width="1.5" PointX="0.75" PointY="15.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="n3Model.Product" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
-        <EntityTypeShape EntityType="n3Model.ProductOrder" Width="1.5" PointX="5.25" PointY="2.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="n3Model.Roles" Width="1.5" PointX="1.5" PointY="21" IsExpanded="true" />
-        <EntityTypeShape EntityType="n3Model.Supplier" Width="1.5" PointX="0.75" PointY="10.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="n3Model.sysdiagrams" Width="1.5" PointX="5.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="n3Model.Users" Width="1.5" PointX="0.75" PointY="17.625" IsExpanded="true" />
-        <AssociationConnector Association="n3Model.FK_Product_Category" ManuallyRouted="false" />
-        <AssociationConnector Association="n3Model.FK_Order_PvZ" ManuallyRouted="false" />
-        <AssociationConnector Association="n3Model.FK_Product_Manufacturer" ManuallyRouted="false" />
-        <AssociationConnector Association="n3Model.FK_Product_MeasuringUnit" ManuallyRouted="false" />
-        <AssociationConnector Association="n3Model.FK_Order_OrderStatus" ManuallyRouted="false" />
-        <AssociationConnector Association="n3Model.FK_Order_Users" ManuallyRouted="false" />
-        <AssociationConnector Association="n3Model.FK_ProductOrder_Order" ManuallyRouted="false" />
-        <AssociationConnector Association="n3Model.FK_Product_Supplier" ManuallyRouted="false" />
-        <AssociationConnector Association="n3Model.FK_ProductOrder_Product" ManuallyRouted="false" />
-        <AssociationConnector Association="n3Model.FK_Users_Roles" ManuallyRouted="false" />
+      <Diagram DiagramId="456adeb66bc9433c911c664cf21e7391" Name="Diagram1">
+        <EntityTypeShape EntityType="DemoToysModel.Category" Width="1.5" PointX="0.75" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoToysModel.Manufacturer" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoToysModel.Order" Width="1.5" PointX="3" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoToysModel.OrderProduct" Width="1.5" PointX="5.25" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoToysModel.PickUpPoint" Width="1.5" PointX="0.75" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoToysModel.Product" Width="1.5" PointX="3" PointY="2.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoToysModel.Role" Width="1.5" PointX="1.5" PointY="18.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoToysModel.Status" Width="1.5" PointX="0.75" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoToysModel.Supplier" Width="1.5" PointX="0.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoToysModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoToysModel.User" Width="1.5" PointX="0.75" PointY="14.625" IsExpanded="true" />
+        <AssociationConnector Association="DemoToysModel.FK_Product_Category" ManuallyRouted="false" />
+        <AssociationConnector Association="DemoToysModel.FK_Product_Manufacturer" ManuallyRouted="false" />
+        <AssociationConnector Association="DemoToysModel.FK_Order_PickUpPoint" ManuallyRouted="false" />
+        <AssociationConnector Association="DemoToysModel.FK_Order_Status" ManuallyRouted="false" />
+        <AssociationConnector Association="DemoToysModel.FK_Order_User" ManuallyRouted="false" />
+        <AssociationConnector Association="DemoToysModel.FK_OrderProduct_Order" ManuallyRouted="false" />
+        <AssociationConnector Association="DemoToysModel.FK_OrderProduct_Product" ManuallyRouted="false" />
+        <AssociationConnector Association="DemoToysModel.FK_Product_Supplier" ManuallyRouted="false" />
+        <AssociationConnector Association="DemoToysModel.FK_User_Role" ManuallyRouted="false" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -11,30 +11,57 @@ namespace UP_02_01
 {
     using System;
     using System.Collections.Generic;
-    
+    using System.Windows.Media;
+
     public partial class Product
     {
         public Product()
         {
-            this.ProductOrder = new HashSet<ProductOrder>();
+            this.OrderProduct = new HashSet<OrderProduct>();
         }
     
-        public string Id { get; set; }
+        public int ID { get; set; }
+        public string Article { get; set; }
         public string Name { get; set; }
-        public string UnitId { get; set; }
-        public decimal Price { get; set; }
-        public string SupplierId { get; set; }
-        public string ManufacturerId { get; set; }
-        public string CategoryId { get; set; }
+        public string Unit { get; set; }
+        public double Price { get; set; }
+        public int Supplier { get; set; }
+        public int ManufacturerID { get; set; }
+        public int CategoryID { get; set; }
         public int Discount { get; set; }
-        public int Quantity { get; set; }
+        public int Amount { get; set; }
         public string Description { get; set; }
-        public string Photo { get; set; }
-    
+        public string ImageUrl { get; set; }
+        public bool idDeleted { get; set; }
+        private static readonly Brush HighDiscountBrush = new SolidColorBrush(Color.FromRgb(0x48, 0x3D, 0x8B));
+        private static readonly Brush OutOfStockBrush = Brushes.LightGray;
+        public bool IsOutOfStock => Amount<= 0;
+        public bool HasDiscount => Discount > 0;
+        public bool HasHighDiscount => Discount> 15;
+        public double FinalPrice
+        {
+            get
+            {
+                if (!HasDiscount) return Price;
+                return Price * (1.0 - Discount / 100.0);
+            }
+        }
+        public Brush RowBackground
+        {
+            get
+            {
+                if (IsOutOfStock) return OutOfStockBrush;
+                if (HasHighDiscount) return HighDiscountBrush;
+                return Brushes.Transparent;
+            }
+        }
+        static Product()
+        {
+            HighDiscountBrush.Freeze();
+        }
         public virtual Category Category { get; set; }
         public virtual Manufacturer Manufacturer { get; set; }
-        public virtual MeasuringUnit MeasuringUnit { get; set; }
-        public virtual Supplier Supplier { get; set; }
-        public virtual ICollection<ProductOrder> ProductOrder { get; set; }
+        public virtual ICollection<OrderProduct> OrderProduct { get; set; }
+        public virtual Supplier Supplier1 { get; set; }
     }
 }

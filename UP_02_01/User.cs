@@ -12,16 +12,20 @@ namespace UP_02_01
     using System;
     using System.Collections.Generic;
     
-    public partial class MeasuringUnit
+    public partial class User
     {
-        public MeasuringUnit()
+        public User()
         {
-            this.Product = new HashSet<Product>();
+            this.Order = new HashSet<Order>();
         }
     
-        public string Id { get; set; }
-        public string UnitName { get; set; }
+        public int ID { get; set; }
+        public int RoleID { get; set; }
+        public string FIO { get; set; }
+        public string Login { get; set; }
+        public string Password { get; set; }
     
-        public virtual ICollection<Product> Product { get; set; }
+        public virtual ICollection<Order> Order { get; set; }
+        public virtual Role Role { get; set; }
     }
 }

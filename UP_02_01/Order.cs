@@ -16,20 +16,22 @@ namespace UP_02_01
     {
         public Order()
         {
-            this.ProductOrder = new HashSet<ProductOrder>();
+            this.OrderProduct = new HashSet<OrderProduct>();
         }
     
-        public int Id { get; set; }
-        public System.DateTime OrderDate { get; set; }
-        public System.DateTime DelieveryDate { get; set; }
-        public string DeliveryPointId { get; set; }
-        public string UserId { get; set; }
-        public int ReceivingCode { get; set; }
-        public string StatusId { get; set; }
+        public int ID { get; set; }
+        public Nullable<System.DateTime> OrderDate { get; set; }
+        public Nullable<System.DateTime> DeliveryDate { get; set; }
+        public int IDPickUpPoint { get; set; }
+        public int ClientID { get; set; }
+        public string CodeForTaking { get; set; }
+        public int StatusID { get; set; }
+        public string Article { get; set; }
+        public bool isDeleted { get; set; }
     
-        public virtual DeliveryPoint DeliveryPoint { get; set; }
-        public virtual OrderStatus OrderStatus { get; set; }
-        public virtual Users Users { get; set; }
-        public virtual ICollection<ProductOrder> ProductOrder { get; set; }
+        public virtual PickUpPoint PickUpPoint { get; set; }
+        public virtual Status Status { get; set; }
+        public virtual User User { get; set; }
+        public virtual ICollection<OrderProduct> OrderProduct { get; set; }
     }
 }

@@ -12,16 +12,16 @@ namespace UP_02_01
     using System;
     using System.Collections.Generic;
     
-    public partial class Roles
+    public partial class PickUpPoint
     {
-        public Roles()
+        public PickUpPoint()
         {
-            this.Users = new HashSet<Users>();
+            this.Order = new HashSet<Order>();
         }
     
-        public string Id { get; set; }
-        public string Name { get; set; }
+        public int ID { get; set; }
+        public string Adress { get; set; }
     
-        public virtual ICollection<Users> Users { get; set; }
+        public virtual ICollection<Order> Order { get; set; }
     }
 }

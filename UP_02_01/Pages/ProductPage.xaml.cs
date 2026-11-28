@@ -70,8 +70,8 @@ namespace UP_02_01.Pages
                 {
                     case 0: ProductsListView.ItemsSource = Products.OrderByDescending(a => a.Price).ToList(); break;
                     case 1: ProductsListView.ItemsSource = Products.OrderBy(a => a.Price).ToList(); break;
-                    case 2: ProductsListView.ItemsSource = Products.OrderByDescending(a => a.Quantity).ToList(); break;
-                    case 3: ProductsListView.ItemsSource = Products.OrderBy(a => a.Quantity).ToList(); break;
+                    case 2: ProductsListView.ItemsSource = Products.OrderByDescending(a => a.Amount).ToList(); break;
+                    case 3: ProductsListView.ItemsSource = Products.OrderBy(a => a.Amount).ToList(); break;
                     case 4: ProductsListView.ItemsSource = Products.OrderByDescending(a => a.Discount).ToList(); break;
                     case 5: ProductsListView.ItemsSource = Products.OrderBy(a => a.Discount).ToList(); break;
                 }

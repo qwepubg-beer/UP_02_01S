@@ -12,15 +12,15 @@ namespace UP_02_01
     using System;
     using System.Collections.Generic;
     
-    public partial class DeliveryPoint
+    public partial class Status
     {
-        public DeliveryPoint()
+        public Status()
         {
             this.Order = new HashSet<Order>();
         }
     
-        public string Id { get; set; }
-        public string Adress { get; set; }
+        public int ID { get; set; }
+        public string Name { get; set; }
     
         public virtual ICollection<Order> Order { get; set; }
     }

@@ -47,7 +47,7 @@
                     <TextBox x:Name="TxtQuantity" Margin="0,0,0,5"/>
 
                     <TextBlock Text="Единица измерения:"/>
-                    <ComboBox x:Name="CmbUnit" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtUnit" Margin="0,0,0,5"/>
 
                     <TextBlock Text="Скидка (%):"/>
                     <TextBox x:Name="TxtDiscount" Margin="0,0,0,5"/>
