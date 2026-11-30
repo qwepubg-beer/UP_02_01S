@@ -17,7 +17,7 @@
                 <RowDefinition Height="8*"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <Image Name="ProductImage" Stretch="Uniform" MaxHeight="200" MaxWidth="300" Source="{Binding ProductImagePath, TargetNullValue='/Images/picture.png'}" />
+            <Image Name="ProductImage" Stretch="Uniform" MaxHeight="200" MaxWidth="300" Source="{Binding ImageP}" />
             <Button Name="EditPath" Content="Изменить фото" Grid.Row="1" MaxHeight="40" MaxWidth="200" Click="BtnChangeImage_Click"/>
         </Grid>
         <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1,0,0,0" Padding="10">

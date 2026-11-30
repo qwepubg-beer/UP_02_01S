@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Xml.Linq;
-
+using static UP_02_01.Services.Message;
 namespace UP_02_01.Pages
 {
     /// <summary>
@@ -42,8 +42,8 @@ namespace UP_02_01.Pages
         }
         private void LoadComboBoxes()
         {
-            CmbStatatus.ItemsSource = Core.ToyEntities.Category.ToList();
-            CmbDeviveryPoint.ItemsSource = Core.ToyEntities.Manufacturer.ToList();
+            CmbStatatus.ItemsSource = Core.ToyEntities.Status.ToList();
+            CmbDeviveryPoint.ItemsSource = Core.ToyEntities.PickUpPoint.ToList();
         }
         private void LoadProductData()
         {
@@ -57,7 +57,7 @@ namespace UP_02_01.Pages
         {
             if (Article.Text.Length<50)
             {
-                MessageBox.Show("Артикль должен быит меньше 50 символов.");
+                ShowInfo("Артикль должен быит меньше 50 символов.");
                 return false;
             }
             return true;
@@ -95,11 +95,11 @@ namespace UP_02_01.Pages
                 {
                     Core.ToyEntities.Order.Remove(CurrentOrder);
                     Core.ToyEntities.SaveChanges();
-                    MessageBox.Show("Товар удален.");
+                    ShowInfo("Товар удален.");
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Ошибка удаления: {ex.Message}");
+                    ShowError($"Ошибка удаления: {ex.Message}");
                 }
             }
         }

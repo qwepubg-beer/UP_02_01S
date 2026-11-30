@@ -31,16 +31,19 @@ namespace UP_02_01.Pages
         }
         private void loadMenu()
         {
-            AdminMenu.Visibility = Visibility.Visible;
-            if(Core.AuthUsers!=null)
+            if (Core.AuthUsers != null)
             {
-                if(Core.AuthUsers.RoleId==1) { GoToAddWindow.Visibility = Visibility.Visible; GoToEditWindow.Visibility = Visibility.Visible; }
+                AdminMenu.Visibility = Visibility.Visible;
+                if (Core.AuthUsers.RoleID == 1) { GoToAddWindow.Visibility = Visibility.Visible; GoToEditWindow.Visibility = Visibility.Visible; }
             }
-           
+            else
+            {
+
+            }
         }
         private void load()
         {
-            Products = new ObservableCollection<Product>(Core.ToyEntities.Product.Where(a => a.IsActive).ToList());   
+            Products = new ObservableCollection<Product>(Core.ToyEntities.Product.Where(a => !a.idDeleted).ToList());   
             ProductsListView.ItemsSource = Products;
         }
         private void DiscountProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

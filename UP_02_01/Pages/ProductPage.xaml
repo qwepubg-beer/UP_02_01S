@@ -41,8 +41,7 @@
         <ListView Name="ProductsListView" HorizontalContentAlignment="Stretch" Grid.Row="1" Margin="0,5">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Border BorderBrush="Black" BorderThickness="1" Margin="5" Padding="5"
-                    Background="{Binding RowBackground}">
+                    <Border BorderBrush="Black" BorderThickness="1" Margin="5" Padding="5" Background="{Binding RowBackground}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="200" />
@@ -53,12 +52,12 @@
                             Width="130" Height="100"
                             HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <Grid>
-                                    <Image Stretch="Uniform" MaxHeight="200" MaxWidth="300" Source="{Binding ProductImagePath, TargetNullValue='/Images/picture.png'}" />
+                                    <Image Stretch="Uniform" MaxHeight="200" MaxWidth="300" Source="{Binding ImageP}" />
                                 </Grid>
                             </Border>
                             <StackPanel Grid.Column="1" Margin="15,0,15,0" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
-                                    <TextBlock Text="{Binding Product_Category.Name}" FontWeight="Bold" FontSize="14"/>
+                                    <TextBlock Text="{Binding Category.Name}" FontWeight="Bold" FontSize="14"/>
                                     <TextBlock Text=" | " FontWeight="Bold" FontSize="14"/>
                                     <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="14"/>
                                 </StackPanel>
@@ -68,11 +67,11 @@
                                 </TextBlock>
                                 <TextBlock Margin="0,2">
                             <Run Text="Производитель: "/>
-                            <Run Text="{Binding Manufactorer.Name}"/>
+                            <Run Text="{Binding Manufacturer.Name}"/>
                                 </TextBlock>
                                 <TextBlock Margin="0,2">
                             <Run Text="Поставщик: "/>
-                            <Run Text="{Binding Suppliers.Name}"/>
+                            <Run Text="{Binding Supplier1.Name}"/>
                                 </TextBlock>
                                 <StackPanel Orientation="Horizontal" Margin="0,2">
                                     <TextBlock>
@@ -106,11 +105,11 @@
                                 </StackPanel>
                                 <TextBlock Margin="0,2">
                             <Run Text="Единица измерения: "/>
-                            <Run Text="{Binding Units.Name}"/>
+                            <Run Text="{Binding Unit}"/>
                                 </TextBlock>
                                 <TextBlock Margin="0,2">
                             <Run Text="Количество: "/>
-                            <Run Text="{Binding Quantity}"/>
+                            <Run Text="{Binding Amount}"/>
                                 </TextBlock>
                             </StackPanel>
                            <Border Grid.Column="2" BorderBrush="Gray" BorderThickness="1,0,0,0" Padding="10,0,0,0">
