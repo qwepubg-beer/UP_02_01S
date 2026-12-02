@@ -83,6 +83,7 @@
     <Compile Include="Manufactorer.cs">
       <DependentUpon>bd.tt</DependentUpon>
     </Compile>
+    <Compile Include="Messedge.cs" />
     <Compile Include="Orders.cs">
       <DependentUpon>bd.tt</DependentUpon>
     </Compile>

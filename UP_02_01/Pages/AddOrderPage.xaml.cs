@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Xml.Linq;
-
+using static UP_02_01.Messedge;
 namespace UP_02_01.Pages
 {
     /// <summary>
@@ -57,7 +57,7 @@ namespace UP_02_01.Pages
         {
             if (Article.Text.Length<50)
             {
-                MessageBox.Show("Артикль должен быит меньше 50 символов.");
+                ShowError("Артикль должен быит меньше 50 символов.");
                 return false;
             }
             return true;
@@ -75,6 +75,7 @@ namespace UP_02_01.Pages
             CurrentOrder.DeliveryDate = DiliveryDatePicker.SelectedDate;
             CurrentOrder.OrderStatusID = CmbStatatus.SelectedValue as int? ?? 0;
             CurrentOrder.DeliveryPointID = CmbDeviveryPoint.SelectedValue as int? ?? 0;
+            ShowInfo("Заказ сохранен.")
         }
         private void BtnAdd_Click(object sender, RoutedEventArgs e)
         {
@@ -95,11 +96,11 @@ namespace UP_02_01.Pages
                 {
                     Core.BicycleEntities.Orders.Remove(CurrentOrder);
                     Core.BicycleEntities.SaveChanges();
-                    MessageBox.Show("Товар удален.");
+                    ShowInfo("Заказ удален.");
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Ошибка удаления: {ex.Message}");
+                    ShowError($"Ошибка удаления: {ex.Message}");
                 }
             }
         }
