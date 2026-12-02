@@ -29,12 +29,14 @@ namespace UP_02_01.Pages
             if (CurrentOrder != null)
             {
                 LoadProductData();
+                LoadComboBoxes();
                 BtnAdd.Visibility = Visibility.Collapsed;
                 BtnSave.Visibility = Visibility.Visible;
                 BtnDelete.Visibility = Visibility.Visible;
             }
             else
             {
+                LoadComboBoxes();
                 BtnAdd.Visibility = Visibility.Visible;
                 BtnSave.Visibility = Visibility.Collapsed;
                 BtnDelete.Visibility = Visibility.Collapsed;

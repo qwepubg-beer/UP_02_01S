@@ -38,7 +38,7 @@
                     <ComboBox x:Name="CmbManufactorer" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
 
                     <TextBlock Text="Поставщик:"/>
-                    <ComboBox x:Name="CmbSupplier" DisplayMemberPath="Supplier1" SelectedValuePath="ID" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="CmbSupplier" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
 
                     <TextBlock Text="Цена:"/>
                     <TextBox x:Name="TxtPrice" Margin="0,0,0,5"/>

@@ -65,7 +65,7 @@ namespace UP_02_01
                 if (string.IsNullOrWhiteSpace(ImageUrl))
                     return Path.Combine(baseDir, "Images", "picture.png");
                 string relativePath = ImageUrl.TrimStart('\\', '/');
-                string fullPath = Path.Combine(baseDir, relativePath);
+                string fullPath = Path.Combine(baseDir, "Images", relativePath);
                 return File.Exists(fullPath) ? fullPath : Path.Combine(baseDir, "Images", "picture.png");
             }
             set
