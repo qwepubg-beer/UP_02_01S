@@ -33,8 +33,17 @@ namespace UP_02_01.Pages
         {
             if (Core.AuthUsers != null)
             {
-                AdminMenu.Visibility = Visibility.Visible;
-                if (Core.AuthUsers.RoleID == 1) { GoToAddWindow.Visibility = Visibility.Visible; GoToEditWindow.Visibility = Visibility.Visible; }
+                switch(Core.AuthUsers.RoleID)
+                {
+                    case 1:
+                        AdminMenu.Visibility = Visibility.Visible;
+                        GoToAddWindow.Visibility = Visibility.Visible;
+                        GoToEditWindow.Visibility = Visibility.Visible;
+                        break;
+                    case 2:
+                        AdminMenu.Visibility = Visibility.Visible; break;
+                    case 3:break;
+                }
             }
             else
             {
@@ -43,7 +52,7 @@ namespace UP_02_01.Pages
         }
         private void load()
         {
-            Products = new ObservableCollection<Product>(Core.ToyEntities.Product.Where(a => !a.idDeleted).ToList());   
+            Products = new ObservableCollection<Product>(Core.ToyEntities.Product.Where(a => a.IsActive).ToList());   
             ProductsListView.ItemsSource = Products;
         }
         private void DiscountProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

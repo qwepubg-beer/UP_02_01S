@@ -95,9 +95,12 @@ namespace UP_02_01.Pages
                 try
                 {
                     var orderProducts = Core.ToyEntities.OrderProduct
-                        .Where(op => op.OrderID == CurrentOrder.OrderID)
+                        .Where(op => op.OrderID == CurrentOrder.ID)
                         .ToList();
-                    Core.ToyEntities.OrderProduct.RemoveRange(orderProducts);
+                    foreach (var product in orderProducts)
+                    {
+                        Core.ToyEntities.OrderProduct.Remove(product);
+                    }
                     Core.ToyEntities.Order.Remove(CurrentOrder);
                     Core.ToyEntities.SaveChanges();
                     ShowInfo("Заказ и его состав удалены.");

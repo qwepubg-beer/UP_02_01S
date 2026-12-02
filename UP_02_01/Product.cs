@@ -34,12 +34,12 @@ namespace UP_02_01
         public int Amount { get; set; }
         public string Description { get; set; }
         public string ImageUrl { get; set; }
-        public bool idDeleted { get; set; }
+        public bool IsActive { get; set; }
         private static readonly Brush HighDiscountBrush = new SolidColorBrush(Color.FromRgb(0xFF, 0xDE, 0xAD));
         private static readonly Brush OutOfStockBrush = Brushes.LightBlue;
-        public bool IsOutOfStock => Amount<= 0;
+        public bool IsOutOfStock => Amount <= 0;
         public bool HasDiscount => Discount > 0;
-        public bool HasHighDiscount => Discount> 17;
+        public bool HasHighDiscount => Discount > 17;
         public double FinalPrice
         {
             get
@@ -109,10 +109,7 @@ namespace UP_02_01
                 }
             }
         }
-        static Product()
-        {
-            HighDiscountBrush.Freeze();
-        }
+
         public virtual Category Category { get; set; }
         public virtual Manufacturer Manufacturer { get; set; }
         public virtual ICollection<OrderProduct> OrderProduct { get; set; }

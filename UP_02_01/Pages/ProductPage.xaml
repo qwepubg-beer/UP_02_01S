@@ -76,7 +76,7 @@
                                 <StackPanel Orientation="Horizontal" Margin="0,2">
                                     <TextBlock>
                                 <Run Text="Цена: "/>
-                                <Run Text="{Binding Price, StringFormat={}{0:C}}">
+                                <Run Text="{Binding Price, StringFormat={}{0}}">
                                     <Run.Style>
                                         <Style TargetType="Run">
                                             <Style.Triggers>
@@ -89,7 +89,7 @@
                                     </Run.Style>
                                 </Run>
                                     </TextBlock>
-                                    <TextBlock Text="{Binding FinalPrice, StringFormat={}{0:C}}"
+                                    <TextBlock Text="{Binding FinalPrice, StringFormat={}{0}}"
                                        Foreground="Black" Margin="6,0,0,0">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">

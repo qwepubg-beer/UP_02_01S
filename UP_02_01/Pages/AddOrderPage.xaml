@@ -22,7 +22,7 @@
                     <TextBlock Text="Статус заказа:"/>
                     <ComboBox x:Name="CmbStatatus" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
                     <TextBlock Text="Адрес пункта выдачи:"/>
-                    <ComboBox x:Name="CmbDeviveryPoint" DisplayMemberPath="adress" SelectedValuePath="ID" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="CmbDeviveryPoint" DisplayMemberPath="Adress" SelectedValuePath="ID" Margin="0,0,0,5"/>
                     <TextBlock Text="Дата заказа:"/>
                     <DatePicker Name="OrderDatePicker"></DatePicker>
                     <TextBlock Text="Дата доставки"/>

@@ -62,7 +62,6 @@ namespace UP_02_01.Pages
             TxtPrice.Text = CurrentProduct.Price.ToString();
             TxtUnit.Text = CurrentProduct.Unit;
             TxtDiscount.Text = CurrentProduct.Discount.ToString();
-            ChkIsActive.IsChecked = CurrentProduct.idDeleted;
             TxtQuantity.Text=CurrentProduct.Amount.ToString();  
             OldImagePath = CurrentProduct.ImageP;
         }
@@ -129,7 +128,6 @@ namespace UP_02_01.Pages
             CurrentProduct.Amount = int.Parse(TxtQuantity.Text.Replace(".", ","));
             CurrentProduct.Unit = TxtUnit.Text;
             CurrentProduct.Discount = int.Parse(TxtDiscount.Text.Replace(".", ","));
-            CurrentProduct.idDeleted = ChkIsActive.IsChecked ?? false;
             if (TempNewImagePath != null)
             {
                 if (!string.IsNullOrEmpty(OldImagePath) && OldImagePath != "picture.png")
@@ -185,7 +183,7 @@ namespace UP_02_01.Pages
                         string imgPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, CurrentProduct.ImageUrl);
                         if (File.Exists(imgPath)) File.Delete(imgPath);
                     }
-                    CurrentProduct.idDeleted = true;
+                    CurrentProduct.IsActive = true;
                     Core.ToyEntities.SaveChanges();
                     ShowInfo("Товар удален.");
                 }
@@ -202,7 +200,6 @@ namespace UP_02_01.Pages
             TxtPrice.Clear();
             TxtQuantity.Clear();
             TxtDiscount.Clear();
-            ChkIsActive.IsChecked = false;
             CmbCategory.SelectedIndex = -1;
             CmbManufactorer.SelectedIndex = -1;
             CmbSupplier.SelectedIndex = -1;

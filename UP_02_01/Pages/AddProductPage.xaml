@@ -32,13 +32,13 @@
                     <TextBox x:Name="TxtDescription" Margin="0,0,0,5" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
 
                     <TextBlock Text="Категория:"/>
-                    <ComboBox x:Name="CmbCategory" DisplayMemberPath="Name" SelectedValuePath="Category_Product_ID" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="CmbCategory" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
 
                     <TextBlock Text="Производитель:"/>
                     <ComboBox x:Name="CmbManufactorer" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
 
                     <TextBlock Text="Поставщик:"/>
-                    <ComboBox x:Name="CmbSupplier" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="CmbSupplier" DisplayMemberPath="Supplier1" SelectedValuePath="ID" Margin="0,0,0,5"/>
 
                     <TextBlock Text="Цена:"/>
                     <TextBox x:Name="TxtPrice" Margin="0,0,0,5"/>
@@ -51,9 +51,6 @@
 
                     <TextBlock Text="Скидка (%):"/>
                     <TextBox x:Name="TxtDiscount" Margin="0,0,0,5"/>
-
-                    <CheckBox x:Name="ChkIsActive" Content="Активен" Margin="0,10,0,10"/>
-
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <Button x:Name="BtnAdd" Content="Добавить" Width="90" Height="30" Margin="0,0,10,0" Click="BtnAdd_Click"/>
                         <Button x:Name="BtnSave" Content="Сохранить" Width="90" Height="30" Margin="0,0,10,0" Click="BtnSave_Click"/>

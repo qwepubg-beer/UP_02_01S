@@ -71,7 +71,6 @@ namespace UP_02_01
         }
         private void putAwayMenu()
         {
-            Product.Visibility = Visibility.Collapsed;
             Order.Visibility = Visibility.Collapsed;
         }
         private void Close_Click(object sender, RoutedEventArgs e)
