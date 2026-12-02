@@ -9,6 +9,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.IO;
 using Microsoft.Win32;
+using static UP_02_01.Services.Message;
 namespace UP_02_01.Pages
 {
     /// <summary>
@@ -16,11 +17,11 @@ namespace UP_02_01.Pages
     /// </summary>
     public partial class AddProductPage : Page
     {
-        private Products CurrentProduct;
+        private Product CurrentProduct;
         private string OldImagePath = null;
         private string TempNewImagePath = null;
         private bool isDirty = false;
-        public AddProductPage(Products product = null)
+        public AddProductPage(Product product = null)
         {
             InitializeComponent();
             CurrentProduct = product;
@@ -46,57 +47,47 @@ namespace UP_02_01.Pages
         }
         private void LoadComboBoxes()
         {
-            CmbCategory.ItemsSource = Core.BicycleEntities.Product_Category.ToList();
-            CmbManufactorer.ItemsSource = Core.BicycleEntities.Manufactorer.ToList();
-            CmbSupplier.ItemsSource = Core.BicycleEntities.Suppliers.ToList();
-            CmbUnit.ItemsSource = Core.BicycleEntities.Units.ToList();
+            CmbCategory.ItemsSource = Core.ToyEntities.Category.ToList();
+            CmbManufactorer.ItemsSource = Core.ToyEntities.Manufacturer.ToList();
+            CmbSupplier.ItemsSource = Core.ToyEntities.Supplier.ToList();
         }
         private void LoadProductData()
         {
-            TxtId.Text = CurrentProduct.Id.ToString();
+            TxtId.Text = CurrentProduct.ID.ToString();
             TxtName.Text = CurrentProduct.Name;
             TxtDescription.Text = CurrentProduct.Description;
             CmbCategory.SelectedValue = CurrentProduct.CategoryID;
-            CmbManufactorer.SelectedValue = CurrentProduct.ManufactorerID;
-            CmbSupplier.SelectedValue = CurrentProduct.SupplierID;
-            TxtPrice.Text = CurrentProduct.Price?.ToString();
-            TxtQuantity.Text = CurrentProduct.Quantity?.ToString();
-            CmbUnit.SelectedValue = CurrentProduct.UnitID;
-            TxtDiscount.Text = CurrentProduct.Discount?.ToString();
-            ChkIsActive.IsChecked = CurrentProduct.IsActive;
-            OldImagePath = CurrentProduct.Photo;
-            if (!string.IsNullOrEmpty(OldImagePath) && File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, OldImagePath)))
-            {
-                ProductImage.Source = new BitmapImage(new Uri(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, OldImagePath), UriKind.Absolute));
-            }
-            else
-            {
-                ProductImage.Source = new BitmapImage(new Uri("pack://application:,,,/Images/picture.png"));
-            }
+            CmbManufactorer.SelectedValue = CurrentProduct.ManufacturerID;
+            CmbSupplier.SelectedValue = CurrentProduct.Supplier;
+            TxtPrice.Text = CurrentProduct.Price.ToString();
+            TxtUnit.Text = CurrentProduct.Unit;
+            TxtDiscount.Text = CurrentProduct.Discount.ToString();
+            TxtQuantity.Text=CurrentProduct.Amount.ToString();  
+            OldImagePath = CurrentProduct.ImageP;
         }
         private bool ValidateForm()
         {
             if (string.IsNullOrWhiteSpace(TxtName.Text))
             {
-                MessageBox.Show("Введите название товара.");
+                ShowError("Введите название товара.");
                 return false;
             }
 
             if (!double.TryParse(TxtPrice.Text.Replace(".", ","), out double price) || price < 0)
             {
-                MessageBox.Show("Цена должна быть неотрицательным числом (разрещены сотые).");
+                ShowError("Цена должна быть неотрицательным числом (разрещены сотые).");
                 return false;
             }
 
             if (!double.TryParse(TxtQuantity.Text.Replace(".", ","), out double quantity) || quantity < 0)
             {
-                MessageBox.Show("Количество не может быть отрицательным.");
+                ShowError("Количество не может быть отрицательным.");
                 return false;
             }
 
             if (!string.IsNullOrWhiteSpace(TxtDiscount.Text) && (!double.TryParse(TxtDiscount.Text.Replace(".", ","), out double discount) || discount < 0 || discount > 100))
             {
-                MessageBox.Show("Скидка должна быть от 0 до 100.");
+                ShowError("Скидка должна быть от 0 до 100.");
                 return false;
             }
 
@@ -116,53 +107,27 @@ namespace UP_02_01.Pages
 
             if (openFileDialog.ShowDialog() == true)
             {
-                try
-                {
-                    string imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
-                    if (!Directory.Exists(imagesFolder))
-                        Directory.CreateDirectory(imagesFolder);
-                    string fileName = $"{Guid.NewGuid()}.png";
-                    string newFilePath = Path.Combine(imagesFolder, fileName);
-                    BitmapImage bitmap = new BitmapImage();
-                    bitmap.BeginInit();
-                    bitmap.UriSource = new Uri(openFileDialog.FileName);
-                    bitmap.DecodePixelWidth = 300;
-                    bitmap.DecodePixelHeight = 200;
-                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                    bitmap.EndInit();
-                    PngBitmapEncoder encoder = new PngBitmapEncoder();
-                    encoder.Frames.Add(BitmapFrame.Create(bitmap));
-                    using (FileStream stream = new FileStream(newFilePath, FileMode.Create))
-                    {
-                        encoder.Save(stream);
-                    }
-                    ProductImage.Source = new BitmapImage(new Uri(newFilePath, UriKind.Absolute));
-                    TempNewImagePath = fileName;
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Ошибка при загрузке изображения: {ex.Message}");
-                }
-            } 
-        }
+                CurrentProduct.ImageP = openFileDialog.FileName;
+                ProductImage.Source = new BitmapImage(new Uri(CurrentProduct.ImageP, UriKind.Absolute));
+            }
+        } 
         private void SaveProductToDb(bool isAdding)
         {
             if (!ValidateForm()) return;
             if (isAdding)
             {
-                CurrentProduct = new Products();
-                Core.BicycleEntities.Products.Add(CurrentProduct);
+                CurrentProduct = new Product();
+                Core.ToyEntities.Product.Add(CurrentProduct);
             }
             CurrentProduct.Name = TxtName.Text;
             CurrentProduct.Description = TxtDescription.Text;
-            CurrentProduct.CategoryID = CmbCategory.SelectedValue as int?;
-            CurrentProduct.ManufactorerID = CmbManufactorer.SelectedValue as int? ?? 0;
-            CurrentProduct.SupplierID = CmbSupplier.SelectedValue as int? ?? 0;
+            CurrentProduct.CategoryID = CmbCategory.SelectedValue as int? ?? 0;
+            CurrentProduct.ManufacturerID = CmbManufactorer.SelectedValue as int? ?? 0;
+            CurrentProduct.Supplier = CmbSupplier.SelectedValue as int? ?? 0;
             CurrentProduct.Price = double.Parse(TxtPrice.Text.Replace(".", ","));
-            CurrentProduct.Quantity = double.Parse(TxtQuantity.Text.Replace(".", ","));
-            CurrentProduct.UnitID = CmbUnit.SelectedValue as int? ?? 0;
-            CurrentProduct.Discount = string.IsNullOrWhiteSpace(TxtDiscount.Text) ? (double?)null : double.Parse(TxtDiscount.Text.Replace(".", ","));
-            CurrentProduct.IsActive = ChkIsActive.IsChecked ?? false;
+            CurrentProduct.Amount = int.Parse(TxtQuantity.Text.Replace(".", ","));
+            CurrentProduct.Unit = TxtUnit.Text;
+            CurrentProduct.Discount = int.Parse(TxtDiscount.Text.Replace(".", ","));
             if (TempNewImagePath != null)
             {
                 if (!string.IsNullOrEmpty(OldImagePath) && OldImagePath != "picture.png")
@@ -174,22 +139,23 @@ namespace UP_02_01.Pages
                         {
                             File.Delete(oldFullPath);
                         }
-                        catch (IOException)
+                        catch (Exception ex)
                         {
+                            ShowError($"Ошибка сохранения: {ex.Message}");
                         }
                     }
                 }
-                CurrentProduct.Photo = TempNewImagePath;
+                CurrentProduct.ImageUrl = TempNewImagePath;
             }
 
             try
             {
-                Core.BicycleEntities.SaveChanges();
-                MessageBox.Show("Данные успешно сохранены!");
+                Core.ToyEntities.SaveChanges();
+                ShowInfo("Данные успешно сохранены!");
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Ошибка сохранения: {ex.Message}");
+                ShowError($"Ошибка сохранения: {ex.Message}");
             }
         }
 
@@ -212,18 +178,18 @@ namespace UP_02_01.Pages
             {
                 try
                 {
-                    if (!string.IsNullOrEmpty(CurrentProduct.Photo))
+                    if (!string.IsNullOrEmpty(CurrentProduct.ImageUrl))
                     {
-                        string imgPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, CurrentProduct.Photo);
+                        string imgPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, CurrentProduct.ImageUrl);
                         if (File.Exists(imgPath)) File.Delete(imgPath);
                     }
-                    Core.BicycleEntities.Products.Remove(CurrentProduct);
-                    Core.BicycleEntities.SaveChanges();
-                    MessageBox.Show("Товар удален.");
+                    CurrentProduct.IsActive = true;
+                    Core.ToyEntities.SaveChanges();
+                    ShowInfo("Товар удален.");
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Ошибка удаления: {ex.Message}");
+                    ShowError($"Ошибка удаления: {ex.Message}");
                 }
             }
         }
@@ -234,11 +200,10 @@ namespace UP_02_01.Pages
             TxtPrice.Clear();
             TxtQuantity.Clear();
             TxtDiscount.Clear();
-            ChkIsActive.IsChecked = false;
             CmbCategory.SelectedIndex = -1;
             CmbManufactorer.SelectedIndex = -1;
             CmbSupplier.SelectedIndex = -1;
-            CmbUnit.SelectedIndex = -1;
+            TxtUnit.Clear();
             ProductImage.Source = new BitmapImage(new Uri("pack://application:,,,/Images/picture.png"));
             TempNewImagePath = null;
         }

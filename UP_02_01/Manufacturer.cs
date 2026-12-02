@@ -12,16 +12,16 @@ namespace UP_02_01
     using System;
     using System.Collections.Generic;
     
-    public partial class Units
+    public partial class Manufacturer
     {
-        public Units()
+        public Manufacturer()
         {
-            this.Products = new HashSet<Products>();
+            this.Product = new HashSet<Product>();
         }
     
         public int ID { get; set; }
         public string Name { get; set; }
     
-        public virtual ICollection<Products> Products { get; set; }
+        public virtual ICollection<Product> Product { get; set; }
     }
 }

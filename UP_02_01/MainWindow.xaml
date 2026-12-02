@@ -27,7 +27,7 @@
             </Grid.ColumnDefinitions>
             <Button Name="Exit" Content="Выход" Click="Exit_Click" Grid.Column="5" Visibility="Collapsed"></Button>
             <Button Name="Back" Content="Назад" Click="Back_Click" Grid.Column="0"></Button>
-            <Button Name="Product" Content="Продукты" Click="Product_Click" Grid.Column="1" Visibility="Collapsed"></Button>
+            <Button Name="Product" Content="Продукты" Click="Product_Click" Grid.Column="1" Visibility="Visible"></Button>
             <Button Name="Order" Content="Заказы" Click="Order_Click" Grid.Column="2" Visibility="Collapsed"></Button>
             <Button Name="Close" Content="Закрыть" Click="Close_Click" Grid.Column="3" Visibility="Visible"></Button>
         </Grid>

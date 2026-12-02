@@ -12,16 +12,26 @@ namespace UP_02_01
     using System;
     using System.Collections.Generic;
     
-    public partial class User_Roles
+    public partial class Order
     {
-        public User_Roles()
+        public Order()
         {
-            this.Users = new HashSet<Users>();
+            this.OrderProduct = new HashSet<OrderProduct>();
         }
     
         public int ID { get; set; }
-        public string Name { get; set; }
+        public Nullable<System.DateTime> OrderDate { get; set; }
+        public Nullable<System.DateTime> DeliveryDate { get; set; }
+        public int IDPickUpPoint { get; set; }
+        public int ClientID { get; set; }
+        public string CodeForTaking { get; set; }
+        public int StatusID { get; set; }
+        public string Article { get; set; }
+        public bool isDeleted { get; set; }
     
-        public virtual ICollection<Users> Users { get; set; }
+        public virtual PickUpPoint PickUpPoint { get; set; }
+        public virtual Status Status { get; set; }
+        public virtual User User { get; set; }
+        public virtual ICollection<OrderProduct> OrderProduct { get; set; }
     }
 }

@@ -34,10 +34,10 @@
                                 <ColumnDefinition Width="auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0" Margin="15,0,15,0" VerticalAlignment="Center">
-                                <TextBlock Margin="0,2"><Run Text="Артикул заказа: "/><Run Text="{Binding article}"/></TextBlock>
-                                <TextBlock Margin="0,2"><Run Text="Статус заказа: "/><Run Text="{Binding Order_Status.Name}"/>
+                                <TextBlock Margin="0,2"><Run Text="Артикул заказа: "/><Run Text="{Binding Article}"/></TextBlock>
+                                <TextBlock Margin="0,2"><Run Text="Статус заказа: "/><Run Text="{Binding Status.Name}"/>
                                 </TextBlock>
-                                <TextBlock Margin="0,2"><Run Text="Адрес пункта выдачи заказа: "/><Run Text="{Binding DeliveryPoint.Name}"/></TextBlock>
+                                <TextBlock Margin="0,2"><Run Text="Адрес пункта выдачи заказа: "/><Run Text="{Binding PickUpPoint.Name}"/></TextBlock>
                                 <TextBlock Margin="0,2"><Run Text="Дата заказа: "/><Run Text="{Binding OrderDate, StringFormat={}{0:dd MMMM yyyy 'г.'}}"/>
                                 </TextBlock>
                             </StackPanel>

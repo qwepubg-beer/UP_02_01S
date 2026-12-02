@@ -21,7 +21,7 @@ namespace UP_02_01.Pages
     /// </summary>
     public partial class OrderPage : Page
     {
-        public ObservableCollection<Orders> Orders { get; set; }
+        public ObservableCollection<Order> Orders { get; set; }
         MainWindow MainWindow = Application.Current.MainWindow as MainWindow;
         public OrderPage()
         {
@@ -31,7 +31,7 @@ namespace UP_02_01.Pages
         }
         private void load()
         {
-            Orders = new ObservableCollection<Orders>(Core.BicycleEntities.Orders.ToList());
+            Orders = new ObservableCollection<Order>(Core.ToyEntities.Order.ToList());
             OrdersListView.ItemsSource = Orders;
         }
         private void loadMenu()
@@ -42,7 +42,7 @@ namespace UP_02_01.Pages
         {
             if (OrdersListView.SelectedItem != null)
             {
-                MainWindow.MainFrame.NavigationService.Navigate(new AddOrderPage(OrdersListView.SelectedItem as Orders));
+                MainWindow.MainFrame.NavigationService.Navigate(new AddOrderPage(OrdersListView.SelectedItem as Order));
             }
         }
         private void GoToAddWindow_Click(object sender, RoutedEventArgs e)

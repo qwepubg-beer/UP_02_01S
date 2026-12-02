@@ -13,7 +13,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Xml.Linq;
-
+using static UP_02_01.Services.Message;
 namespace UP_02_01.Pages
 {
     /// <summary>
@@ -21,20 +21,22 @@ namespace UP_02_01.Pages
     /// </summary>
     public partial class AddOrderPage : Page
     {
-        private Orders CurrentOrder;
-        public AddOrderPage(Orders order = null)
+        private Order CurrentOrder;
+        public AddOrderPage(Order order = null)
         {
             InitializeComponent();
             CurrentOrder = order;
             if (CurrentOrder != null)
             {
                 LoadProductData();
+                LoadComboBoxes();
                 BtnAdd.Visibility = Visibility.Collapsed;
                 BtnSave.Visibility = Visibility.Visible;
                 BtnDelete.Visibility = Visibility.Visible;
             }
             else
             {
+                LoadComboBoxes();
                 BtnAdd.Visibility = Visibility.Visible;
                 BtnSave.Visibility = Visibility.Collapsed;
                 BtnDelete.Visibility = Visibility.Collapsed;
@@ -42,14 +44,14 @@ namespace UP_02_01.Pages
         }
         private void LoadComboBoxes()
         {
-            CmbStatatus.ItemsSource = Core.BicycleEntities.Product_Category.ToList();
-            CmbDeviveryPoint.ItemsSource = Core.BicycleEntities.Manufactorer.ToList();
+            CmbStatatus.ItemsSource = Core.ToyEntities.Status.ToList();
+            CmbDeviveryPoint.ItemsSource = Core.ToyEntities.PickUpPoint.ToList();
         }
         private void LoadProductData()
         {
-            Article.Text = CurrentOrder.article;
-            CmbStatatus.SelectedValue = CurrentOrder.OrderStatusID;
-            CmbDeviveryPoint.SelectedValue = CurrentOrder.DeliveryPoint;
+            Article.Text = CurrentOrder.Article;
+            CmbStatatus.SelectedValue = CurrentOrder.StatusID;
+            CmbDeviveryPoint.SelectedValue = CurrentOrder.PickUpPoint;
             OrderDatePicker.SelectedDate = CurrentOrder.OrderDate;
             DiliveryDatePicker.SelectedDate = CurrentOrder.DeliveryDate;
         }
@@ -57,7 +59,7 @@ namespace UP_02_01.Pages
         {
             if (Article.Text.Length<50)
             {
-                MessageBox.Show("Артикль должен быит меньше 50 символов.");
+                ShowInfo("Артикль должен быть меньше 50 символов.");
                 return false;
             }
             return true;
@@ -67,14 +69,15 @@ namespace UP_02_01.Pages
             if (!ValidateForm()) return;
             if (isAdding)
             {
-                CurrentOrder = new Orders();
-                Core.BicycleEntities.Orders.Add(CurrentOrder);
+                CurrentOrder = new Order();
+                Core.ToyEntities.Order.Add(CurrentOrder);
             }
-            CurrentOrder.article = Article.Text;
+            CurrentOrder.Article = Article.Text;
             CurrentOrder.OrderDate = OrderDatePicker.SelectedDate;
             CurrentOrder.DeliveryDate = DiliveryDatePicker.SelectedDate;
-            CurrentOrder.OrderStatusID = CmbStatatus.SelectedValue as int? ?? 0;
-            CurrentOrder.DeliveryPointID = CmbDeviveryPoint.SelectedValue as int? ?? 0;
+            CurrentOrder.StatusID = CmbStatatus.SelectedValue as int? ?? 0;
+            CurrentOrder.IDPickUpPoint = CmbDeviveryPoint.SelectedValue as int? ?? 0;
+            ShowInfo("Заказ изменен!");
         }
         private void BtnAdd_Click(object sender, RoutedEventArgs e)
         {
@@ -93,13 +96,20 @@ namespace UP_02_01.Pages
             {
                 try
                 {
-                    Core.BicycleEntities.Orders.Remove(CurrentOrder);
-                    Core.BicycleEntities.SaveChanges();
-                    MessageBox.Show("Товар удален.");
+                    var orderProducts = Core.ToyEntities.OrderProduct
+                        .Where(op => op.OrderID == CurrentOrder.ID)
+                        .ToList();
+                    foreach (var product in orderProducts)
+                    {
+                        Core.ToyEntities.OrderProduct.Remove(product);
+                    }
+                    Core.ToyEntities.Order.Remove(CurrentOrder);
+                    Core.ToyEntities.SaveChanges();
+                    ShowInfo("Заказ и его состав удалены.");
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Ошибка удаления: {ex.Message}");
+                    ShowError($"Ошибка удаления: {ex.Message}");
                 }
             }
         }

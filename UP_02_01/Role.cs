@@ -12,20 +12,16 @@ namespace UP_02_01
     using System;
     using System.Collections.Generic;
     
-    public partial class Users
+    public partial class Role
     {
-        public Users()
+        public Role()
         {
-            this.Orders = new HashSet<Orders>();
+            this.User = new HashSet<User>();
         }
     
-        public int UserID { get; set; }
-        public int RoleID { get; set; }
-        public string FIO { get; set; }
-        public string Login { get; set; }
-        public string Password { get; set; }
+        public int ID { get; set; }
+        public string Name { get; set; }
     
-        public virtual ICollection<Orders> Orders { get; set; }
-        public virtual User_Roles User_Roles { get; set; }
+        public virtual ICollection<User> User { get; set; }
     }
 }

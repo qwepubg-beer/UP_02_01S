@@ -33,17 +33,14 @@ namespace UP_02_01
                 switch (Core.AuthUsers.RoleID)
                 {
                     case 1:
-                        Product.Visibility= Visibility.Visible;
                         Order.Visibility = Visibility.Visible;
                         addMenu();
                         break;
                     case 2:
-                        Product.Visibility = Visibility.Visible; 
                         Order.Visibility = Visibility.Visible;
                         addMenu();
                         break;
                     case 3:
-                        Product.Visibility = Visibility.Visible;
                         addMenu();
                         break;
                 }
@@ -74,7 +71,6 @@ namespace UP_02_01
         }
         private void putAwayMenu()
         {
-            Product.Visibility = Visibility.Collapsed;
             Order.Visibility = Visibility.Collapsed;
         }
         private void Close_Click(object sender, RoutedEventArgs e)

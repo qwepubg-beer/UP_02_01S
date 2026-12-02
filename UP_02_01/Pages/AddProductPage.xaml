@@ -17,7 +17,7 @@
                 <RowDefinition Height="8*"/>
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
-            <Image Name="ProductImage" Stretch="Uniform" MaxHeight="200" MaxWidth="300" Source="{Binding ProductImagePath, TargetNullValue='/Images/picture.png'}" />
+            <Image Name="ProductImage" Stretch="Uniform" MaxHeight="200" MaxWidth="300" Source="{Binding ImageP}" />
             <Button Name="EditPath" Content="Изменить фото" Grid.Row="1" MaxHeight="40" MaxWidth="200" Click="BtnChangeImage_Click"/>
         </Grid>
         <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1,0,0,0" Padding="10">
@@ -32,7 +32,7 @@
                     <TextBox x:Name="TxtDescription" Margin="0,0,0,5" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
 
                     <TextBlock Text="Категория:"/>
-                    <ComboBox x:Name="CmbCategory" DisplayMemberPath="Name" SelectedValuePath="Category_Product_ID" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="CmbCategory" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
 
                     <TextBlock Text="Производитель:"/>
                     <ComboBox x:Name="CmbManufactorer" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
@@ -47,13 +47,10 @@
                     <TextBox x:Name="TxtQuantity" Margin="0,0,0,5"/>
 
                     <TextBlock Text="Единица измерения:"/>
-                    <ComboBox x:Name="CmbUnit" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TxtUnit" Margin="0,0,0,5"/>
 
                     <TextBlock Text="Скидка (%):"/>
                     <TextBox x:Name="TxtDiscount" Margin="0,0,0,5"/>
-
-                    <CheckBox x:Name="ChkIsActive" Content="Активен" Margin="0,10,0,10"/>
-
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <Button x:Name="BtnAdd" Content="Добавить" Width="90" Height="30" Margin="0,0,10,0" Click="BtnAdd_Click"/>
                         <Button x:Name="BtnSave" Content="Сохранить" Width="90" Height="30" Margin="0,0,10,0" Click="BtnSave_Click"/>
