@@ -195,6 +195,7 @@
     <None Include="bd.edmx.diagram">
       <DependentUpon>bd.edmx</DependentUpon>
     </None>
+    <None Include="docs\алгоритм разработки приложения.docx" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -220,6 +221,7 @@
       <DependentUpon>bd.edmx</DependentUpon>
       <LastGenOutput>bd.cs</LastGenOutput>
     </Content>
+    <Content Include="docs\script.sql" />
     <Content Include="todo.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>todo.cs</LastGenOutput>

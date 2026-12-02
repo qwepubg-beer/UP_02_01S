@@ -51,7 +51,7 @@ namespace UP_02_01.Pages
             CmbStatatus.SelectedValue = CurrentOrder.StatusID;
             CmbDeviveryPoint.SelectedValue = CurrentOrder.PickUpPoint;
             OrderDatePicker.SelectedDate = CurrentOrder.OrderDate;
-            DiliveryDatePicker.SelectedDate = CurrentOrder.DelieveryDate;
+            DiliveryDatePicker.SelectedDate = CurrentOrder.DeliveryDate;
         }
         private bool ValidateForm()
         {
