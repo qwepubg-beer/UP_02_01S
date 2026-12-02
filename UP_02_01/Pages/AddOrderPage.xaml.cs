@@ -57,7 +57,7 @@ namespace UP_02_01.Pages
         {
             if (Article.Text.Length<50)
             {
-                ShowInfo("Артикль должен быит меньше 50 символов.");
+                ShowInfo("Артикль должен быть меньше 50 символов.");
                 return false;
             }
             return true;
@@ -75,6 +75,7 @@ namespace UP_02_01.Pages
             CurrentOrder.DeliveryDate = DiliveryDatePicker.SelectedDate;
             CurrentOrder.StatusID = CmbStatatus.SelectedValue as int? ?? 0;
             CurrentOrder.IDPickUpPoint = CmbDeviveryPoint.SelectedValue as int? ?? 0;
+            ShowInfo("Заказ изменен!");
         }
         private void BtnAdd_Click(object sender, RoutedEventArgs e)
         {
@@ -93,9 +94,13 @@ namespace UP_02_01.Pages
             {
                 try
                 {
+                    var orderProducts = Core.ToyEntities.OrderProduct
+                        .Where(op => op.OrderID == CurrentOrder.OrderID)
+                        .ToList();
+                    Core.ToyEntities.OrderProduct.RemoveRange(orderProducts);
                     Core.ToyEntities.Order.Remove(CurrentOrder);
                     Core.ToyEntities.SaveChanges();
-                    ShowInfo("Товар удален.");
+                    ShowInfo("Заказ и его состав удалены.");
                 }
                 catch (Exception ex)
                 {
