@@ -33,7 +33,7 @@ namespace UP_02_01.Pages
         {
             if (Core.AuthUsers != null)
             {
-                switch(Core.AuthUsers.RoleID)
+                switch(Core.AuthUsers.RoleId)
                 {
                     case 1:
                         AdminMenu.Visibility = Visibility.Visible;
@@ -52,7 +52,7 @@ namespace UP_02_01.Pages
         }
         private void load()
         {
-            Products = new ObservableCollection<Product>(Core.ToyEntities.Product.Where(a => a.IsActive).ToList());   
+            Products = new ObservableCollection<Product>(Core.BuildEntities.Product.Where(a => a.IsActive).ToList());   
             ProductsListView.ItemsSource = Products;
         }
         private void DiscountProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

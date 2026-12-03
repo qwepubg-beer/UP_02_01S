@@ -19,7 +19,7 @@ namespace UP_02_01
             this.User = new HashSet<User>();
         }
     
-        public int ID { get; set; }
+        public int Id { get; set; }
         public string Name { get; set; }
     
         public virtual ICollection<User> User { get; set; }

@@ -47,20 +47,20 @@ namespace UP_02_01.Pages
         }
         private void LoadComboBoxes()
         {
-            CmbCategory.ItemsSource = Core.ToyEntities.Category.ToList();
-            CmbManufactorer.ItemsSource = Core.ToyEntities.Manufacturer.ToList();
-            CmbSupplier.ItemsSource = Core.ToyEntities.Supplier.ToList();
+            CmbCategory.ItemsSource = Core.BuildEntities.Category.ToList();
+            CmbManufactorer.ItemsSource = Core.BuildEntities.Manufacturer.ToList();
+            CmbSupplier.ItemsSource = Core.BuildEntities.Supplier.ToList();
         }
         private void LoadProductData()
         {
             TxtId.Text = CurrentProduct.ID.ToString();
             TxtName.Text = CurrentProduct.Name;
             TxtDescription.Text = CurrentProduct.Description;
-            CmbCategory.SelectedValue = CurrentProduct.CategoryID;
-            CmbManufactorer.SelectedValue = CurrentProduct.ManufacturerID;
+            CmbCategory.SelectedValue = CurrentProduct.CategoryId;
+            CmbManufactorer.SelectedValue = CurrentProduct.ManufacturerId;
             CmbSupplier.SelectedValue = CurrentProduct.Supplier;
             TxtPrice.Text = CurrentProduct.Price.ToString();
-            TxtUnit.Text = CurrentProduct.Unit;
+            TxtUnit.Text = CurrentProduct.MessarmentUnit;
             TxtDiscount.Text = CurrentProduct.Discount.ToString();
             TxtQuantity.Text=CurrentProduct.Amount.ToString();  
             OldImagePath = CurrentProduct.ImageP;
@@ -117,16 +117,16 @@ namespace UP_02_01.Pages
             if (isAdding)
             {
                 CurrentProduct = new Product();
-                Core.ToyEntities.Product.Add(CurrentProduct);
+                Core.BuildEntities.Product.Add(CurrentProduct);
             }
             CurrentProduct.Name = TxtName.Text;
             CurrentProduct.Description = TxtDescription.Text;
-            CurrentProduct.CategoryID = CmbCategory.SelectedValue as int? ?? 0;
-            CurrentProduct.ManufacturerID = CmbManufactorer.SelectedValue as int? ?? 0;
-            CurrentProduct.Supplier = CmbSupplier.SelectedValue as int? ?? 0;
+            CurrentProduct.CategoryId = CmbCategory.SelectedValue as int? ?? 0;
+            CurrentProduct.ManufacturerId = CmbManufactorer.SelectedValue as int? ?? 0;
+            CurrentProduct.SupplierId = CmbSupplier.SelectedValue as int? ?? 0;
             CurrentProduct.Price = double.Parse(TxtPrice.Text.Replace(".", ","));
             CurrentProduct.Amount = int.Parse(TxtQuantity.Text.Replace(".", ","));
-            CurrentProduct.Unit = TxtUnit.Text;
+            CurrentProduct.MessarmentUnit = TxtUnit.Text;
             CurrentProduct.Discount = int.Parse(TxtDiscount.Text.Replace(".", ","));
             if (TempNewImagePath != null)
             {
@@ -150,7 +150,7 @@ namespace UP_02_01.Pages
 
             try
             {
-                Core.ToyEntities.SaveChanges();
+                Core.BuildEntities.SaveChanges();
                 ShowInfo("Данные успешно сохранены!");
             }
             catch (Exception ex)
@@ -183,8 +183,8 @@ namespace UP_02_01.Pages
                         string imgPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, CurrentProduct.ImageUrl);
                         if (File.Exists(imgPath)) File.Delete(imgPath);
                     }
-                    CurrentProduct.IsActive = true;
-                    Core.ToyEntities.SaveChanges();
+                    CurrentProduct.isActive = true;
+                    Core.BuildEntities.SaveChanges();
                     ShowInfo("Товар удален.");
                 }
                 catch (Exception ex)

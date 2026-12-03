@@ -25,16 +25,16 @@ namespace UP_02_01
         public int ID { get; set; }
         public string Article { get; set; }
         public string Name { get; set; }
-        public string Unit { get; set; }
+        public string MessarmentUnit { get; set; }
         public double Price { get; set; }
-        public int Supplier { get; set; }
-        public int ManufacturerID { get; set; }
-        public int CategoryID { get; set; }
+        public int SupplierId { get; set; }
+        public int ManufacturerId { get; set; }
+        public int CategoryId { get; set; }
         public int Discount { get; set; }
         public int Amount { get; set; }
         public string Description { get; set; }
         public string ImageUrl { get; set; }
-        public bool IsActive { get; set; }
+        public bool isActive { get; set; }
         private static readonly Brush HighDiscountBrush = new SolidColorBrush(Color.FromRgb(0xFF, 0xDE, 0xAD));
         private static readonly Brush OutOfStockBrush = Brushes.LightBlue;
         public bool IsOutOfStock => Amount <= 0;
@@ -109,10 +109,9 @@ namespace UP_02_01
                 }
             }
         }
-
         public virtual Category Category { get; set; }
         public virtual Manufacturer Manufacturer { get; set; }
         public virtual ICollection<OrderProduct> OrderProduct { get; set; }
-        public virtual Supplier Supplier1 { get; set; }
+        public virtual Supplier Supplier { get; set; }
     }
 }
