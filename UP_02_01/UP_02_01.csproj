@@ -219,7 +219,6 @@
       <DependentUpon>bd.edmx</DependentUpon>
       <LastGenOutput>bd.cs</LastGenOutput>
     </Content>
-    <Content Include="docs\scriptV1.sql" />
     <Resource Include="Images\1.jpg" />
     <Resource Include="Images\10.JPG" />
     <Resource Include="Images\2.JPG" />
