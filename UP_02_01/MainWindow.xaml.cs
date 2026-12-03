@@ -30,7 +30,7 @@ namespace UP_02_01
         {
             if (Core.AuthUsers !=null)
             {       
-                switch (Core.AuthUsers.RoleID)
+                switch (Core.AuthUsers.RoleId)
                 {
                     case 1:
                         Order.Visibility = Visibility.Visible;

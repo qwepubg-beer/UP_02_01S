@@ -21,7 +21,8 @@ namespace UP_02_01.Pages
     /// </summary>
     public partial class ProductPage : Page
     {
-        public ObservableCollection<Product> Products { get; set; }
+        private ObservableCollection<Product> Products { get; set; }
+        private ObservableCollection<Supplier> Suppliers { get; set; }
         MainWindow MainWindow = Application.Current.MainWindow as MainWindow;
         public ProductPage()
         {
@@ -52,23 +53,11 @@ namespace UP_02_01.Pages
         }
         private void load()
         {
-            Products = new ObservableCollection<Product>(Core.BuildEntities.Product.Where(a => a.IsActive).ToList());   
+            Products = new ObservableCollection<Product>(Core.BuildEntities.Product.Where(a => a.IsActive).ToList());
+            Suppliers = new ObservableCollection<Supplier>(Core.BuildEntities.Supplier.ToList());
+            SupplierCmb.ItemsSource = Suppliers;
             ProductsListView.ItemsSource = Products;
         }
-        private void DiscountProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
-            if (DiscountProductComboBox.SelectedItem != null)
-            {
-                switch (DiscountProductComboBox.SelectedIndex)
-                {
-                    case 0: ProductsListView.ItemsSource = Products; break;
-                    case 1: ProductsListView.ItemsSource = Products.Where(a => a.Discount < 12).ToList(); break;
-                    case 2: ProductsListView.ItemsSource = Products.Where(a => a.Discount < 19 && a.Discount >= 12).ToList(); break;
-                    case 3: ProductsListView.ItemsSource = Products.Where(a => a.Discount > 19).ToList(); break;
-                }
-            }
-        }
-
         private void Search_SelectionChanged(object sender, RoutedEventArgs e)
         {
             ProductsListView.ItemsSource = Products.Where(a => a.Name.Contains(Search.Text)).ToList();
@@ -98,6 +87,14 @@ namespace UP_02_01.Pages
         private void GoToAddWindow_Click(object sender, RoutedEventArgs e)
         {
             MainWindow.MainFrame.NavigationService.Navigate(new AddProductPage(null));
+        }
+
+        private void SupplierCmb_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (SupplierCmb.SelectedItem != null)
+            {
+                SupplierCmb.ItemsSource= Suppliers.Where(a=>a.Id== SupplierCmb.SelectedValue as int?).ToList();
+            }
         }
     }
 }
