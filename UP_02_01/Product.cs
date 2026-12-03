@@ -35,11 +35,11 @@ namespace UP_02_01
         public string Description { get; set; }
         public string ImageUrl { get; set; }
         public bool isActive { get; set; }
-        private static readonly Brush HighDiscountBrush = new SolidColorBrush(Color.FromRgb(0xFF, 0xDE, 0xAD));
+        private static readonly Brush HighDiscountBrush = new SolidColorBrush(Color.FromRgb(0xB8, 0x86, 0x0B));
         private static readonly Brush OutOfStockBrush = Brushes.LightBlue;
         public bool IsOutOfStock => Amount <= 0;
         public bool HasDiscount => Discount > 0;
-        public bool HasHighDiscount => Discount > 17;
+        public bool HasHighDiscount => Discount > 12;
         public double FinalPrice
         {
             get
