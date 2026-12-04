@@ -126,8 +126,8 @@ namespace UP_02_01.Pages
 
             if (ofd.ShowDialog() == true)
             {
-                CurrentProduct.ImageP = ofd.FileName;
-                ProductImage.Source = new BitmapImage(new Uri(CurrentProduct.ImageP, UriKind.Absolute));
+                TempNewImagePath = ofd.FileName; 
+                ProductImage.Source = new BitmapImage(new Uri(ofd.FileName, UriKind.Absolute));
                 isDirty = true;
             }
         }
@@ -158,6 +158,8 @@ namespace UP_02_01.Pages
             CurrentProduct.Amount = int.Parse(TxtQuantity.Text);
             CurrentProduct.Unit = TxtUnit.Text;
             CurrentProduct.Discount = string.IsNullOrWhiteSpace(TxtDiscount.Text)? 0: int.Parse(TxtDiscount.Text);
+            CurrentProduct.ImageP = TempNewImagePath; 
+            TempNewImagePath = null;
             try
             {
                 Core.ToyEntities.SaveChanges();
