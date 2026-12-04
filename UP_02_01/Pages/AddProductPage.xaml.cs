@@ -41,7 +41,7 @@ namespace UP_02_01.Pages
                 BtnSave.Visibility = Visibility.Collapsed;
                 BtnDelete.Visibility = Visibility.Collapsed;
             }
-            AttachChangeTracking();
+            AttachChangeTracking(); 
             isDirty = false;
         }
         public bool HasUnsavedChanges() => isDirty;
