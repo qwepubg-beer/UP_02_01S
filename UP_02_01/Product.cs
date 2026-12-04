@@ -64,44 +64,41 @@ namespace UP_02_01
                 string baseDir = AppDomain.CurrentDomain.BaseDirectory;
                 if (string.IsNullOrWhiteSpace(ImageUrl))
                     return Path.Combine(baseDir, "Images", "picture.png");
-                string relativePath = ImageUrl.TrimStart('\\', '/');
-                string fullPath = Path.Combine(baseDir, "Images", relativePath);
+
+                string fullPath = Path.Combine(baseDir, "Images", Path.GetFileName(ImageUrl));
                 return File.Exists(fullPath) ? fullPath : Path.Combine(baseDir, "Images", "picture.png");
             }
             set
             {
                 if (string.IsNullOrWhiteSpace(value) || !File.Exists(value))
                     return;
+
                 try
                 {
                     string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-                    string productsFolder = Path.Combine(baseDir, "products");
-                    if (!Directory.Exists(productsFolder))
-                        Directory.CreateDirectory(productsFolder);
-                    if (!string.IsNullOrWhiteSpace(ImageUrl))
+                    string imagesFolder = Path.Combine(baseDir, "Images");
+                    if (!Directory.Exists(imagesFolder))
+                        Directory.CreateDirectory(imagesFolder);
+
+                    // удалить старое (кроме дефолтной картинки)
+                    if (!string.IsNullOrWhiteSpace(ImageUrl) && Path.GetFileName(ImageUrl) != "picture.png")
                     {
-                        string oldFileName = Path.GetFileName(ImageUrl);
-                        if (oldFileName != "picture.png")
+                        string oldFullPath = Path.Combine(imagesFolder, Path.GetFileName(ImageUrl));
+                        if (File.Exists(oldFullPath))
                         {
-                            string oldFullPath = Path.Combine(baseDir, ImageUrl.TrimStart('\\', '/'));
-                            if (File.Exists(oldFullPath))
-                            {
-                                try
-                                {
-                                    File.Delete(oldFullPath);
-                                }
-                                catch (IOException)
-                                {
-                                }
-                            }
+                            try { File.Delete(oldFullPath); }
+                            catch (IOException) { /* файл занят — пропускаем */ }
                         }
                     }
+
                     string extension = Path.GetExtension(value);
                     if (string.IsNullOrEmpty(extension)) extension = ".png";
+
                     string newFileName = $"{Guid.NewGuid()}{extension}";
-                    string destinationPath = Path.Combine(productsFolder, newFileName);
-                    File.Copy(value, destinationPath, true);
-                    ImageUrl = $"{newFileName}";
+                    string destinationPath = Path.Combine(imagesFolder, newFileName);
+
+                    File.Copy(value, destinationPath, overwrite: true);
+                    ImageUrl = newFileName;
                 }
                 catch (Exception ex)
                 {

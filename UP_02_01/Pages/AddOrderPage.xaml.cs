@@ -19,29 +19,45 @@ namespace UP_02_01.Pages
     /// <summary>
     /// Логика взаимодействия для AddOrderPage.xaml
     /// </summary>
-    public partial class AddOrderPage : Page
+    public partial class AddOrderPage : Page, ITrackChanges
     {
         private Order CurrentOrder;
+        private bool isDirty = false;
+
         public AddOrderPage(Order order = null)
         {
             InitializeComponent();
             CurrentOrder = order;
+
+            LoadComboBoxes();
+
             if (CurrentOrder != null)
             {
                 LoadProductData();
-                LoadComboBoxes();
                 BtnAdd.Visibility = Visibility.Collapsed;
                 BtnSave.Visibility = Visibility.Visible;
                 BtnDelete.Visibility = Visibility.Visible;
             }
             else
             {
-                LoadComboBoxes();
                 BtnAdd.Visibility = Visibility.Visible;
                 BtnSave.Visibility = Visibility.Collapsed;
                 BtnDelete.Visibility = Visibility.Collapsed;
             }
+            AttachChangeTracking();
+            isDirty = false;
         }
+        public bool HasUnsavedChanges() => isDirty;
+
+        private void AttachChangeTracking()
+        {
+            Article.TextChanged += OnFieldChanged;
+            CmbStatatus.SelectionChanged += OnFieldChanged;
+            CmbDeviveryPoint.SelectionChanged += OnFieldChanged;
+            OrderDatePicker.SelectedDateChanged += OnFieldChanged;
+            DiliveryDatePicker.SelectedDateChanged += OnFieldChanged;
+        }
+        private void OnFieldChanged(object sender, EventArgs e) => isDirty = true;
         private void LoadComboBoxes()
         {
             CmbStatatus.ItemsSource = Core.ToyEntities.Status.ToList();
@@ -55,56 +71,51 @@ namespace UP_02_01.Pages
             OrderDatePicker.SelectedDate = CurrentOrder.OrderDate;
             DiliveryDatePicker.SelectedDate = CurrentOrder.DeliveryDate;
         }
-        private bool ValidateForm()
-        {
-            if (Article.Text.Length<50)
-            {
-                ShowInfo("Артикль должен быть меньше 50 символов.");
-                return false;
-            }
-            return true;
-        }
         private void SaveProductToDb(bool isAdding)
         {
-            if (!ValidateForm()) return;
             if (isAdding)
             {
                 CurrentOrder = new Order();
                 Core.ToyEntities.Order.Add(CurrentOrder);
             }
+
             CurrentOrder.Article = Article.Text;
             CurrentOrder.OrderDate = OrderDatePicker.SelectedDate;
             CurrentOrder.DeliveryDate = DiliveryDatePicker.SelectedDate;
             CurrentOrder.StatusID = CmbStatatus.SelectedValue as int? ?? 0;
             CurrentOrder.IDPickUpPoint = CmbDeviveryPoint.SelectedValue as int? ?? 0;
-            ShowInfo("Заказ изменен!");
-        }
-        private void BtnAdd_Click(object sender, RoutedEventArgs e)
-        {
-            SaveProductToDb(true);
-        }
 
-        private void BtnSave_Click(object sender, RoutedEventArgs e)
-        {
-            SaveProductToDb(false);
+            try
+            {
+                Core.ToyEntities.SaveChanges();
+                isDirty = false; 
+                ShowInfo(isAdding ? "Заказ добавлен!" : "Заказ изменён!");
+            }
+            catch (Exception ex)
+            {
+                ShowError($"Ошибка сохранения: {ex.Message}");
+            }
         }
+        private void BtnAdd_Click(object sender, RoutedEventArgs e) => SaveProductToDb(true);
+        private void BtnSave_Click(object sender, RoutedEventArgs e) => SaveProductToDb(false);
 
         private void BtnDelete_Click(object sender, RoutedEventArgs e)
         {
             if (CurrentOrder == null) return;
-            if (MessageBox.Show("Вы уверены, что хотите удалить заказ?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+
+            if (MessageBox.Show("Вы уверены, что хотите удалить заказ?",
+                                "Подтверждение",
+                                MessageBoxButton.YesNo,
+                                MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
                 try
                 {
-                    var orderProducts = Core.ToyEntities.OrderProduct
-                        .Where(op => op.OrderID == CurrentOrder.ID)
-                        .ToList();
+                    var orderProducts = Core.ToyEntities.OrderProduct.Where(op => op.OrderID == CurrentOrder.ID).ToList();
                     foreach (var product in orderProducts)
-                    {
                         Core.ToyEntities.OrderProduct.Remove(product);
-                    }
                     Core.ToyEntities.Order.Remove(CurrentOrder);
                     Core.ToyEntities.SaveChanges();
+                    isDirty = false;
                     ShowInfo("Заказ и его состав удалены.");
                 }
                 catch (Exception ex)
@@ -113,7 +124,6 @@ namespace UP_02_01.Pages
                 }
             }
         }
-
         private void BtnClear_Click(object sender, RoutedEventArgs e)
         {
             Article.Clear();
@@ -121,6 +131,7 @@ namespace UP_02_01.Pages
             CmbDeviveryPoint.SelectedIndex = -1;
             OrderDatePicker.SelectedDate = DateTime.Now;
             DiliveryDatePicker.SelectedDate = DateTime.Now;
+            isDirty = true;
         }
     }
 }
