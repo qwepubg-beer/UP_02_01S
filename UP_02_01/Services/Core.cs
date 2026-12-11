@@ -8,7 +8,7 @@ namespace UP_02_01
 {
     internal class Core
     {
-        public static DemoToysEntities ToyEntities = new DemoToysEntities();
+        public static DemoBicycleEntities BicycleEntities = new DemoBicycleEntities();
         public static User AuthUsers = null;
     }
 }

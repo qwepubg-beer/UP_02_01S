@@ -44,16 +44,16 @@ namespace UP_02_01.Pages
         }
         private void LoadComboBoxes()
         {
-            CmbStatatus.ItemsSource = Core.ToyEntities.Status.ToList();
-            CmbDeviveryPoint.ItemsSource = Core.ToyEntities.PickUpPoint.ToList();
+            CmbStatatus.ItemsSource = Core.BicycleEntities.Status.ToList();
+            CmbDeviveryPoint.ItemsSource = Core.BicycleEntities.PickUpPoint.ToList();
         }
         private void LoadProductData()
         {
             Article.Text = CurrentOrder.Article;
-            CmbStatatus.SelectedValue = CurrentOrder.StatusID;
+            CmbStatatus.SelectedValue = CurrentOrder.StatusId;
             CmbDeviveryPoint.SelectedValue = CurrentOrder.PickUpPoint;
             OrderDatePicker.SelectedDate = CurrentOrder.OrderDate;
-            DiliveryDatePicker.SelectedDate = CurrentOrder.DeliveryDate;
+            DiliveryDatePicker.SelectedDate = CurrentOrder.ReceivingDate;
         }
         private bool ValidateForm()
         {
@@ -70,13 +70,13 @@ namespace UP_02_01.Pages
             if (isAdding)
             {
                 CurrentOrder = new Order();
-                Core.ToyEntities.Order.Add(CurrentOrder);
+                Core.BicycleEntities.Order.Add(CurrentOrder);
             }
             CurrentOrder.Article = Article.Text;
             CurrentOrder.OrderDate = OrderDatePicker.SelectedDate;
-            CurrentOrder.DeliveryDate = DiliveryDatePicker.SelectedDate;
-            CurrentOrder.StatusID = CmbStatatus.SelectedValue as int? ?? 0;
-            CurrentOrder.IDPickUpPoint = CmbDeviveryPoint.SelectedValue as int? ?? 0;
+            CurrentOrder.ReceivingDate = DiliveryDatePicker.SelectedDate;
+            CurrentOrder.StatusId = CmbStatatus.SelectedValue as int? ?? 0;
+            CurrentOrder.PickUpPointId = CmbDeviveryPoint.SelectedValue as int? ?? 0;
             ShowInfo("Заказ изменен!");
         }
         private void BtnAdd_Click(object sender, RoutedEventArgs e)
@@ -96,15 +96,15 @@ namespace UP_02_01.Pages
             {
                 try
                 {
-                    var orderProducts = Core.ToyEntities.OrderProduct
-                        .Where(op => op.OrderID == CurrentOrder.ID)
+                    var orderProducts = Core.BicycleEntities.OrderProduct
+                        .Where(op => op.OrderId == CurrentOrder.Id)
                         .ToList();
                     foreach (var product in orderProducts)
                     {
-                        Core.ToyEntities.OrderProduct.Remove(product);
+                        Core.BicycleEntities.OrderProduct.Remove(product);
                     }
-                    Core.ToyEntities.Order.Remove(CurrentOrder);
-                    Core.ToyEntities.SaveChanges();
+                    Core.BicycleEntities.Order.Remove(CurrentOrder);
+                    Core.BicycleEntities.SaveChanges();
                     ShowInfo("Заказ и его состав удалены.");
                 }
                 catch (Exception ex)

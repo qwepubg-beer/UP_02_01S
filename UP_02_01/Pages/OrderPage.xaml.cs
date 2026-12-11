@@ -31,12 +31,12 @@ namespace UP_02_01.Pages
         }
         private void load()
         {
-            Orders = new ObservableCollection<Order>(Core.ToyEntities.Order.ToList());
+            Orders = new ObservableCollection<Order>(Core.BicycleEntities.Order.ToList());
             OrdersListView.ItemsSource = Orders;
         }
         private void loadMenu()
         {
-            if (Core.AuthUsers.RoleID == 1) { AdminMenu.Visibility = Visibility.Visible; }
+            if (Core.AuthUsers.RoleId == 1) { AdminMenu.Visibility = Visibility.Visible; }
         }
         private void GoToEditWindow_Click(object sender, RoutedEventArgs e)
         {

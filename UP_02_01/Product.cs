@@ -22,30 +22,30 @@ namespace UP_02_01
             this.OrderProduct = new HashSet<OrderProduct>();
         }
     
-        public int ID { get; set; }
+        public int Id { get; set; }
         public string Article { get; set; }
         public string Name { get; set; }
-        public string Unit { get; set; }
-        public double Price { get; set; }
-        public int Supplier { get; set; }
-        public int ManufacturerID { get; set; }
-        public int CategoryID { get; set; }
+        public string MeasurementUnit { get; set; }
+        public decimal Price { get; set; }
+        public int SupplierId { get; set; }
+        public int ManufacturerId { get; set; }
+        public int CategoryId { get; set; }
         public int Discount { get; set; }
-        public int Amount { get; set; }
+        public int InStock { get; set; }
         public string Description { get; set; }
-        public string ImageUrl { get; set; }
+        public string Image { get; set; }
         public bool IsActive { get; set; }
-        private static readonly Brush HighDiscountBrush = new SolidColorBrush(Color.FromRgb(0xFF, 0xDE, 0xAD));
-        private static readonly Brush OutOfStockBrush = Brushes.LightBlue;
-        public bool IsOutOfStock => Amount <= 0;
+        private static readonly Brush HighDiscountBrush = new SolidColorBrush(Color.FromRgb(0x48, 0x3D, 0x8B));
+        private static readonly Brush OutOfStockBrush = Brushes.LightGray;
+        public bool IsOutOfStock =>InStock <= 0;
         public bool HasDiscount => Discount > 0;
-        public bool HasHighDiscount => Discount > 17;
-        public double FinalPrice
+        public bool HasHighDiscount => Discount > 15;
+        public decimal FinalPrice
         {
             get
             {
                 if (!HasDiscount) return Price;
-                return Price * (1.0 - Discount / 100.0);
+                return Price - (Price * Discount / 100);
             }
         }
         public Brush RowBackground
@@ -62,46 +62,43 @@ namespace UP_02_01
             get
             {
                 string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-                if (string.IsNullOrWhiteSpace(ImageUrl))
+                if (string.IsNullOrWhiteSpace(Image))
                     return Path.Combine(baseDir, "Images", "picture.png");
-                string relativePath = ImageUrl.TrimStart('\\', '/');
-                string fullPath = Path.Combine(baseDir, "Images", relativePath);
+
+                string fullPath = Path.Combine(baseDir, "Images", Path.GetFileName(Image));
                 return File.Exists(fullPath) ? fullPath : Path.Combine(baseDir, "Images", "picture.png");
             }
             set
             {
                 if (string.IsNullOrWhiteSpace(value) || !File.Exists(value))
                     return;
+
                 try
                 {
                     string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-                    string productsFolder = Path.Combine(baseDir, "products");
-                    if (!Directory.Exists(productsFolder))
-                        Directory.CreateDirectory(productsFolder);
-                    if (!string.IsNullOrWhiteSpace(ImageUrl))
+                    string imagesFolder = Path.Combine(baseDir, "Images");
+                    if (!Directory.Exists(imagesFolder))
+                        Directory.CreateDirectory(imagesFolder);
+
+                    // удалить старое (кроме дефолтной картинки)
+                    if (!string.IsNullOrWhiteSpace(Image) && Path.GetFileName(Image) != "picture.png")
                     {
-                        string oldFileName = Path.GetFileName(ImageUrl);
-                        if (oldFileName != "picture.png")
+                        string oldFullPath = Path.Combine(imagesFolder, Path.GetFileName(Image));
+                        if (File.Exists(oldFullPath))
                         {
-                            string oldFullPath = Path.Combine(baseDir, ImageUrl.TrimStart('\\', '/'));
-                            if (File.Exists(oldFullPath))
-                            {
-                                try
-                                {
-                                    File.Delete(oldFullPath);
-                                }
-                                catch (IOException)
-                                {
-                                }
-                            }
+                            try { File.Delete(oldFullPath); }
+                            catch (IOException) { /* файл занят — пропускаем */ }
                         }
                     }
+
                     string extension = Path.GetExtension(value);
                     if (string.IsNullOrEmpty(extension)) extension = ".png";
+
                     string newFileName = $"{Guid.NewGuid()}{extension}";
-                    string destinationPath = Path.Combine(productsFolder, newFileName);
-                    File.Copy(value, destinationPath, true);
-                    ImageUrl = $"{newFileName}";
+                    string destinationPath = Path.Combine(imagesFolder, newFileName);
+
+                    File.Copy(value, destinationPath, overwrite: true);
+                    Image = newFileName;
                 }
                 catch (Exception ex)
                 {
@@ -109,10 +106,9 @@ namespace UP_02_01
                 }
             }
         }
-
         public virtual Category Category { get; set; }
         public virtual Manufacturer Manufacturer { get; set; }
         public virtual ICollection<OrderProduct> OrderProduct { get; set; }
-        public virtual Supplier Supplier1 { get; set; }
+        public virtual Supplier Supplier { get; set; }
     }
 }

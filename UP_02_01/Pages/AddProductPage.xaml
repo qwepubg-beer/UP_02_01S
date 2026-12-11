@@ -32,13 +32,13 @@
                     <TextBox x:Name="TxtDescription" Margin="0,0,0,5" Height="60" TextWrapping="Wrap" AcceptsReturn="True"/>
 
                     <TextBlock Text="Категория:"/>
-                    <ComboBox x:Name="CmbCategory" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="CmbCategory" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,0,0,5"/>
 
                     <TextBlock Text="Производитель:"/>
-                    <ComboBox x:Name="CmbManufactorer" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="CmbManufactorer" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,0,0,5"/>
 
                     <TextBlock Text="Поставщик:"/>
-                    <ComboBox x:Name="CmbSupplier" DisplayMemberPath="Name" SelectedValuePath="ID" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="CmbSupplier" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,0,0,5"/>
 
                     <TextBlock Text="Цена:"/>
                     <TextBox x:Name="TxtPrice" Margin="0,0,0,5"/>

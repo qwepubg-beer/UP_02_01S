@@ -30,7 +30,7 @@ namespace UP_02_01
         {
             if (Core.AuthUsers !=null)
             {       
-                switch (Core.AuthUsers.RoleID)
+                switch (Core.AuthUsers.RoleId)
                 {
                     case 1:
                         Order.Visibility = Visibility.Visible;
@@ -65,7 +65,7 @@ namespace UP_02_01
         }
         private void addMenu()
         {
-            TB_UserName.Text = Core.AuthUsers.FIO;
+            TB_UserName.Text = Core.AuthUsers.FullName;
             TB_UserName.Visibility = Visibility.Visible;
             Exit.Visibility = Visibility.Visible;
         }

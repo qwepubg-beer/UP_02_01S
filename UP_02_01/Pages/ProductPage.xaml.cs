@@ -33,7 +33,7 @@ namespace UP_02_01.Pages
         {
             if (Core.AuthUsers != null)
             {
-                switch(Core.AuthUsers.RoleID)
+                switch(Core.AuthUsers.RoleId)
                 {
                     case 1:
                         AdminMenu.Visibility = Visibility.Visible;
@@ -52,7 +52,7 @@ namespace UP_02_01.Pages
         }
         private void load()
         {
-            Products = new ObservableCollection<Product>(Core.ToyEntities.Product.Where(a => a.IsActive).ToList());   
+            Products = new ObservableCollection<Product>(Core.BicycleEntities.Product.Where(a => a.IsActive).ToList());   
             ProductsListView.ItemsSource = Products;
         }
         private void DiscountProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -82,8 +82,8 @@ namespace UP_02_01.Pages
                 {
                     case 0: ProductsListView.ItemsSource = Products.OrderByDescending(a => a.Price).ToList(); break;
                     case 1: ProductsListView.ItemsSource = Products.OrderBy(a => a.Price).ToList(); break;
-                    case 2: ProductsListView.ItemsSource = Products.OrderByDescending(a => a.Amount).ToList(); break;
-                    case 3: ProductsListView.ItemsSource = Products.OrderBy(a => a.Amount).ToList(); break;
+                    case 2: ProductsListView.ItemsSource = Products.OrderByDescending(a => a.InStock).ToList(); break;
+                    case 3: ProductsListView.ItemsSource = Products.OrderBy(a => a.InStock).ToList(); break;
                     case 4: ProductsListView.ItemsSource = Products.OrderByDescending(a => a.Discount).ToList(); break;
                     case 5: ProductsListView.ItemsSource = Products.OrderBy(a => a.Discount).ToList(); break;
                 }
