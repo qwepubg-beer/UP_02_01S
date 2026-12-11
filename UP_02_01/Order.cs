@@ -27,6 +27,7 @@ namespace UP_02_01
         public int UserId { get; set; }
         public int Code { get; set; }
         public int StatusId { get; set; }
+        public bool IsDeleted { get; set; }
     
         public virtual PickUpPoint PickUpPoint { get; set; }
         public virtual Status Status { get; set; }

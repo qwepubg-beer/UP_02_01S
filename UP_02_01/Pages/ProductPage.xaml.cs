@@ -52,7 +52,7 @@ namespace UP_02_01.Pages
         }
         private void load()
         {
-            Products = new ObservableCollection<Product>(Core.BicycleEntities.Product.Where(a => a.IsActive).ToList());   
+            Products = new ObservableCollection<Product>(Core.BicycleEntities.Product.Where(a => !a.IsDeleted).ToList());   
             ProductsListView.ItemsSource = Products;
         }
         private void DiscountProductComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)

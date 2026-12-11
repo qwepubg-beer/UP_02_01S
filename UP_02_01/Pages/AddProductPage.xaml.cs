@@ -183,7 +183,7 @@ namespace UP_02_01.Pages
                         string imgPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, CurrentProduct.Image);
                         if (File.Exists(imgPath)) File.Delete(imgPath);
                     }
-                    CurrentProduct.IsActive = true;
+                    CurrentProduct.IsDeleted = true;
                     Core.BicycleEntities.SaveChanges();
                     ShowInfo("Товар удален.");
                 }
