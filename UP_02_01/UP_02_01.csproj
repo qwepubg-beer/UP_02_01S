@@ -192,6 +192,7 @@
     <None Include="docs\DemoToys.bak" />
     <None Include="docs\ERD.pdf" />
     <None Include="docs\алгоритм разработки приложения.pdf" />
+    <None Include="docs\тесты.docx" />
     <None Include="Model.edmx.diagram">
       <DependentUpon>Model.edmx</DependentUpon>
     </None>
