@@ -188,6 +188,7 @@
     <None Include="bd.edmx.diagram">
       <DependentUpon>bd.edmx</DependentUpon>
     </None>
+    <None Include="docs\DemoBicycle.bak" />
     <None Include="docs\ERD.pdf" />
     <None Include="docs\алгоритм разработки приложения.pdf" />
     <None Include="packages.config" />
@@ -211,6 +212,7 @@
       <LastGenOutput>bd.cs</LastGenOutput>
     </Content>
     <Content Include="Db\scripczxt.sql" />
+    <Resource Include="docs\Снимок экрана 2026-12-11 210726.png" />
   </ItemGroup>
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
