@@ -188,6 +188,8 @@
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>Model.Designer.cs</LastGenOutput>
     </EntityDeploy>
+    <None Include="docs\bak.docx" />
+    <None Include="docs\DemoToys.bak" />
     <None Include="docs\ERD.pdf" />
     <None Include="docs\алгоритм разработки приложения.pdf" />
     <None Include="Model.edmx.diagram">
