@@ -9,9 +9,9 @@ using System.Windows.Media;
 
 namespace UP_02_01
 {
-    public partial Product
+    public partial class Product
     {
-        private static readonly Brush HighDiscountBrush = new SolidColorBrush(Color.FromRgb(0xB8, 0x86, 0x0B));
+    private static readonly Brush HighDiscountBrush = new SolidColorBrush(Color.FromRgb(0xB8, 0x86, 0x0B));
     private static readonly Brush OutOfStockBrush = Brushes.LightBlue;
     public bool IsOutOfStock => Amount <= 0;
     public bool HasDiscount => Discount > 0;
@@ -86,4 +86,4 @@ namespace UP_02_01
         }
     }
 }
-}
+
