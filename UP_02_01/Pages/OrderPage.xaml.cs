@@ -34,6 +34,9 @@ namespace UP_02_01.Pages
             Orders = new ObservableCollection<Order>(Core.ToyEntities.Order.ToList());
             OrdersListView.ItemsSource = Orders;
         }
+        /// <summary>
+        /// Показывает меню администратору (кнопки добаления, редактирования)
+        /// </summary>
         private void loadMenu()
         {
             if (Core.AuthUsers.RoleID == 1) { AdminMenu.Visibility = Visibility.Visible; }

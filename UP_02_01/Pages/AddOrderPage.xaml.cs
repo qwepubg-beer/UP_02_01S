@@ -47,6 +47,12 @@ namespace UP_02_01.Pages
             AttachChangeTracking();
             isDirty = false;
         }
+        /// <summary>
+        /// Реализация интерфейса 
+        /// </summary>
+        /// <returns>
+        /// Булево значение,есть ли несохранененые изменения
+        /// </returns>
         public bool HasUnsavedChanges() => isDirty;
 
         private void AttachChangeTracking()
@@ -77,6 +83,7 @@ namespace UP_02_01.Pages
             {
                 CurrentOrder = new Order();
                 Core.ToyEntities.Order.Add(CurrentOrder);
+                BtnClear.Visibility = Visibility.Visible;
             }
 
             CurrentOrder.Article = Article.Text;

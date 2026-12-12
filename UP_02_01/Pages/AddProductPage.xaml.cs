@@ -1,5 +1,8 @@
-﻿using System;
+﻿using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
+using System.Data.Entity.Validation;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -7,8 +10,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
-using System.IO;
-using Microsoft.Win32;
 using static UP_02_01.Services.Message;
 namespace UP_02_01.Pages
 {
@@ -44,6 +45,12 @@ namespace UP_02_01.Pages
             AttachChangeTracking(); 
             isDirty = false;
         }
+        /// <summary>
+        /// Реализация интерфейса 
+        /// </summary>
+        /// <returns>
+        /// Булево значение,есть ли несохранененые изменения
+        /// </returns>
         public bool HasUnsavedChanges() => isDirty;
 
         private void AttachChangeTracking()
@@ -126,18 +133,10 @@ namespace UP_02_01.Pages
 
             if (ofd.ShowDialog() == true)
             {
-                TempNewImagePath = ofd.FileName; 
+                TempNewImagePath = ofd.FileName;
                 ProductImage.Source = new BitmapImage(new Uri(ofd.FileName, UriKind.Absolute));
                 isDirty = true;
             }
-        }
-        private string CopyImageToImagesFolder(string sourcePath)
-        {
-            string imagesDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
-            Directory.CreateDirectory(imagesDir);
-            string fileName = Guid.NewGuid().ToString("N") + Path.GetExtension(sourcePath);
-            File.Copy(sourcePath, Path.Combine(imagesDir, fileName), overwrite: true);
-            return fileName;
         }
         private void SaveProductToDb(bool isAdding)
         {
@@ -151,14 +150,16 @@ namespace UP_02_01.Pages
 
             CurrentProduct.Name = TxtName.Text;
             CurrentProduct.Description = TxtDescription.Text;
-            CurrentProduct.CategoryID = CmbCategory.SelectedValue as int? ?? 0;
-            CurrentProduct.ManufacturerID = CmbManufactorer.SelectedValue as int? ?? 0;
-            CurrentProduct.Supplier = CmbSupplier.SelectedValue as int? ?? 0;
+            CurrentProduct.CategoryID = CmbCategory.SelectedValue as int? ?? 1;
+            CurrentProduct.ManufacturerID = CmbManufactorer.SelectedValue as int? ?? 1;
+            CurrentProduct.Supplier = CmbSupplier.SelectedValue as int? ?? 1;
             CurrentProduct.Price = double.Parse(TxtPrice.Text.Replace(".", ","));
             CurrentProduct.Amount = int.Parse(TxtQuantity.Text);
             CurrentProduct.Unit = TxtUnit.Text;
             CurrentProduct.Discount = string.IsNullOrWhiteSpace(TxtDiscount.Text)? 0: int.Parse(TxtDiscount.Text);
-            CurrentProduct.ImageP = TempNewImagePath; 
+            CurrentProduct.ImageP = TempNewImagePath;
+            CurrentProduct.Article = "";
+            CurrentProduct.IsActive= true;
             TempNewImagePath = null;
             try
             {
@@ -166,9 +167,18 @@ namespace UP_02_01.Pages
                 isDirty = false;
                 ShowInfo(isAdding ? "Товар добавлен!" : "Данные успешно сохранены!");
             }
-            catch (Exception ex)
+            catch (DbEntityValidationException ex)
             {
-                ShowError($"Ошибка сохранения: {ex.Message}");
+                StringBuilder sb = new StringBuilder();
+                foreach (var failure in ex.EntityValidationErrors)
+                {
+                    sb.AppendLine($"Сущность: {failure.Entry.Entity.GetType().Name}");
+                    foreach (var error in failure.ValidationErrors)
+                    {
+                        sb.AppendLine($" - Поле: {error.PropertyName}, Ошибка: {error.ErrorMessage}");
+                    }
+                }
+                ShowError(sb.ToString());            
             }
         }
 

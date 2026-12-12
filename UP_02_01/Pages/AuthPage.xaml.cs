@@ -44,7 +44,11 @@ namespace UP_02_01.Pages
                 return true;
             }
         }
-
+        /// <summary>
+        /// Вызывает метод основного окна,если авторизация прошла успешно
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void EnterBtn_Click(object sender, RoutedEventArgs e)
         {
             if(Enter(loginText.Text, passwordText.Password))

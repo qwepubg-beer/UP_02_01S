@@ -32,7 +32,7 @@
                         <Button x:Name="BtnSave" Content="Сохранить" Width="90" Height="30" Margin="0,0,10,0" Click="BtnSave_Click"/>
                         <Button x:Name="BtnDelete" Content="Удалить" Width="90" Height="30" Click="BtnDelete_Click"/>
                     </StackPanel>
-                    <Button x:Name="BtnClear" Content="Очистить форму" Width="290" Height="30" Margin="0,10,0,0" Click="BtnClear_Click"/>
+                    <Button x:Name="BtnClear" Content="Очистить форму" Width="290" Height="30" Margin="0,10,0,0" Click="BtnClear_Click" Visibility="Collapsed"/>
                 </StackPanel>
             </ScrollViewer>
         </Border>
