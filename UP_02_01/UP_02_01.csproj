@@ -183,6 +183,8 @@
     </EmbeddedResource>
     <None Include="docs\bak.pdf" />
     <None Include="docs\erd.pdf" />
+    <None Include="docs\job.docx" />
+    <None Include="docs\job.pdf" />
     <None Include="docs\user19.bak" />
     <None Include="docs\алгоритм разработки приложения.pdf" />
     <None Include="docs\тесты.docx" />
