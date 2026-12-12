@@ -183,7 +183,9 @@
     </EmbeddedResource>
     <None Include="docs\bak.pdf" />
     <None Include="docs\DemoToys.bak" />
+    <None Include="docs\ERD.docx" />
     <None Include="docs\ERD.pdf" />
+    <None Include="docs\job.docx" />
     <None Include="docs\алгоритм разработки приложения.pdf" />
     <None Include="docs\тесты.docx" />
     <EntityDeploy Include="Model1.edmx">
