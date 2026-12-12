@@ -44,7 +44,7 @@
                             <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1,0,0,0" Padding="10,0,0,0">
                                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                     <TextBlock Text="Дата доставки" HorizontalAlignment="Center" FontSize="11" TextWrapping="Wrap"/>
-                                    <TextBlock Text="{Binding DeliveryDate, StringFormat={}{0:dd MMMM yyyy 'г.'}}" HorizontalAlignment="Center" FontSize="16" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding ReceivingDate, StringFormat={}{0:dd MMMM yyyy 'г.'}}" HorizontalAlignment="Center" FontSize="16" FontWeight="Bold"/>
                                 </StackPanel>
                             </Border>
                         </Grid>

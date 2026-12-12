@@ -51,22 +51,12 @@ namespace UP_02_01.Pages
         {
             Article.Text = CurrentOrder.Article;
             CmbStatatus.SelectedValue = CurrentOrder.StatusId;
-            CmbDeviveryPoint.SelectedValue = CurrentOrder.PickUpPoint;
+            CmbDeviveryPoint.SelectedValue = CurrentOrder.PickUpPointId;
             OrderDatePicker.SelectedDate = CurrentOrder.OrderDate;
             DiliveryDatePicker.SelectedDate = CurrentOrder.ReceivingDate;
         }
-        private bool ValidateForm()
-        {
-            if (Article.Text.Length<50)
-            {
-                ShowInfo("Артикль должен быть меньше 50 символов.");
-                return false;
-            }
-            return true;
-        }
         private void SaveProductToDb(bool isAdding)
         {
-            if (!ValidateForm()) return;
             if (isAdding)
             {
                 CurrentOrder = new Order();

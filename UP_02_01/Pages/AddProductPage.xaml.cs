@@ -58,7 +58,7 @@ namespace UP_02_01.Pages
             TxtDescription.Text = CurrentProduct.Description;
             CmbCategory.SelectedValue = CurrentProduct.CategoryId;
             CmbManufactorer.SelectedValue = CurrentProduct.ManufacturerId;
-            CmbSupplier.SelectedValue = CurrentProduct.Supplier;
+            CmbSupplier.SelectedValue = CurrentProduct.SupplierId;
             TxtPrice.Text = CurrentProduct.Price.ToString();
             TxtUnit.Text = CurrentProduct.MeasurementUnit;
             TxtDiscount.Text = CurrentProduct.Discount.ToString();
