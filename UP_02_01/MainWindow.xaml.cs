@@ -67,7 +67,6 @@ namespace UP_02_01
         {
             TB_UserName.Text = Core.AuthUsers.FIO;
             TB_UserName.Visibility = Visibility.Visible;
-            Exit.Visibility = Visibility.Visible;
         }
         private void putAwayMenu()
         {
@@ -79,26 +78,6 @@ namespace UP_02_01
             if (result == MessageBoxResult.Yes)
                 this.Close();
         }
-        private void Exit_Click(object sender, RoutedEventArgs e)
-        {
-            var result = MessageBox.Show("Выйти из аккаунта?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Question);
-            if (result == MessageBoxResult.Yes)
-            {
-                if (Core.AuthUsers is null)
-                {
-                    MainFrame.NavigationService.Navigate(new AuthPage());
-                }
-                else
-                {
-                    Core.AuthUsers = null;
-                    putAwayMenu();
-                    TB_UserName.Visibility = Visibility.Collapsed;
-                    Exit.Visibility = Visibility.Collapsed;
-                    MainFrame.NavigationService.Navigate(new AuthPage());
-                }
-            }
-        }
-
         private void Back_Click(object sender, RoutedEventArgs e)
         {
             if (MainFrame.NavigationService.CanGoBack) { MainFrame.NavigationService.GoBack(); }

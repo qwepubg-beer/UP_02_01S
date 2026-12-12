@@ -67,7 +67,7 @@ namespace UP_02_01.Pages
         {
             Article.Text = CurrentOrder.Article;
             CmbStatatus.SelectedValue = CurrentOrder.StatusID;
-            CmbDeviveryPoint.SelectedValue = CurrentOrder.PickUpPoint;
+            CmbDeviveryPoint.SelectedValue = CurrentOrder.IDPickUpPoint;
             OrderDatePicker.SelectedDate = CurrentOrder.OrderDate;
             DiliveryDatePicker.SelectedDate = CurrentOrder.DeliveryDate;
         }

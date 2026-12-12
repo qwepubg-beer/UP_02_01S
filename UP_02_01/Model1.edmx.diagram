@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="e2d10302703d4250b61e341800c13d28" Name="Diagram1">
+      <Diagram DiagramId="5ab237b8c0ec4ddfa22b4972023f3b38" Name="Diagram1">
         <EntityTypeShape EntityType="DemoToysModel.Category" Width="1.5" PointX="0.75" PointY="3.875" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoToysModel.Manufacturer" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoToysModel.Order" Width="1.5" PointX="3" PointY="11.75" IsExpanded="true" />
@@ -14,7 +14,6 @@
         <EntityTypeShape EntityType="DemoToysModel.Role" Width="1.5" PointX="1.5" PointY="18.125" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoToysModel.Status" Width="1.5" PointX="0.75" PointY="12.375" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoToysModel.Supplier" Width="1.5" PointX="0.75" PointY="7.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="DemoToysModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="7.25" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoToysModel.User" Width="1.5" PointX="0.75" PointY="14.625" IsExpanded="true" />
         <AssociationConnector Association="DemoToysModel.FK_Product_Category" ManuallyRouted="false" />
         <AssociationConnector Association="DemoToysModel.FK_Product_Manufacturer" ManuallyRouted="false" />
