@@ -11,10 +11,7 @@ namespace UP_02_01
 {
     using System;
     using System.Collections.Generic;
-    using System.IO;
-    using System.Windows;
-    using System.Windows.Media;
-
+    
     public partial class Product
     {
         public Product()
@@ -27,15 +24,15 @@ namespace UP_02_01
         public string Name { get; set; }
         public string MessarmentUnit { get; set; }
         public double Price { get; set; }
-        public int SupplierId { get; set; }
-        public int ManufacturerId { get; set; }
-        public int CategoryId { get; set; }
+        public int SupplierID { get; set; }
+        public int ManufacturerID { get; set; }
+        public int CategoryID { get; set; }
         public int Discount { get; set; }
         public int Amount { get; set; }
         public string Description { get; set; }
         public string ImageUrl { get; set; }
-        public bool isActive { get; set; }
-        
+        public bool isDeleted { get; set; }
+    
         public virtual Category Category { get; set; }
         public virtual Manufacturer Manufacturer { get; set; }
         public virtual ICollection<OrderProduct> OrderProduct { get; set; }

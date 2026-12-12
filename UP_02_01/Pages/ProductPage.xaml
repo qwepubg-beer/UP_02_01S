@@ -67,7 +67,7 @@
                                 </TextBlock>
                                 <TextBlock Margin="0,2">
                             <Run Text="Поставщик: "/>
-                            <Run Text="{Binding Supplier1.Name}"/>
+                            <Run Text="{Binding Supplier.Name}"/>
                                 </TextBlock>
                                 <StackPanel Orientation="Horizontal" Margin="0,2">
                                     <TextBlock>
@@ -101,7 +101,7 @@
                                 </StackPanel>
                                 <TextBlock Margin="0,2">
                             <Run Text="Единица измерения: "/>
-                            <Run Text="{Binding Unit}"/>
+                            <Run Text="{Binding MessarmentUnit}"/>
                                 </TextBlock>
                                 <TextBlock Margin="0,2">
                             <Run Text="Количество: "/>

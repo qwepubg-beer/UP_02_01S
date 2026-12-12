@@ -56,9 +56,9 @@ namespace UP_02_01.Pages
             TxtId.Text = CurrentProduct.ID.ToString();
             TxtName.Text = CurrentProduct.Name;
             TxtDescription.Text = CurrentProduct.Description;
-            CmbCategory.SelectedValue = CurrentProduct.CategoryId;
-            CmbManufactorer.SelectedValue = CurrentProduct.ManufacturerId;
-            CmbSupplier.SelectedValue = CurrentProduct.Supplier;
+            CmbCategory.SelectedValue = CurrentProduct.CategoryID;
+            CmbManufactorer.SelectedValue = CurrentProduct.ManufacturerID;
+            CmbSupplier.SelectedValue = CurrentProduct.SupplierID;
             TxtPrice.Text = CurrentProduct.Price.ToString();
             TxtUnit.Text = CurrentProduct.MessarmentUnit;
             TxtDiscount.Text = CurrentProduct.Discount.ToString();
@@ -121,9 +121,9 @@ namespace UP_02_01.Pages
             }
             CurrentProduct.Name = TxtName.Text;
             CurrentProduct.Description = TxtDescription.Text;
-            CurrentProduct.CategoryId = CmbCategory.SelectedValue as int? ?? 0;
-            CurrentProduct.ManufacturerId = CmbManufactorer.SelectedValue as int? ?? 0;
-            CurrentProduct.SupplierId = CmbSupplier.SelectedValue as int? ?? 0;
+            CurrentProduct.CategoryID = CmbCategory.SelectedValue as int? ?? 0;
+            CurrentProduct.ManufacturerID = CmbManufactorer.SelectedValue as int? ?? 0;
+            CurrentProduct.SupplierID = CmbSupplier.SelectedValue as int? ?? 0;
             CurrentProduct.Price = double.Parse(TxtPrice.Text.Replace(".", ","));
             CurrentProduct.Amount = int.Parse(TxtQuantity.Text.Replace(".", ","));
             CurrentProduct.MessarmentUnit = TxtUnit.Text;
@@ -183,7 +183,7 @@ namespace UP_02_01.Pages
                         string imgPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, CurrentProduct.ImageUrl);
                         if (File.Exists(imgPath)) File.Delete(imgPath);
                     }
-                    CurrentProduct.isActive = true;
+                    CurrentProduct.isDeleted = false;
                     Core.BuildEntities.SaveChanges();
                     ShowInfo("Товар удален.");
                 }

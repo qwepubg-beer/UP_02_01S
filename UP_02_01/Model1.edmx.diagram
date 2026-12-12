@@ -4,18 +4,17 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="b347574751794c359114f03ff65df043" Name="Diagram1">
+      <Diagram DiagramId="f5baef0c1beb4d4db859447394e4d919" Name="Diagram1">
         <EntityTypeShape EntityType="DemoStroyModel.Category" Width="1.5" PointX="0.75" PointY="3.875" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoStroyModel.Manufacturer" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="DemoStroyModel.Order" Width="1.5" PointX="3" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoStroyModel.Order" Width="1.5" PointX="3" PointY="11.75" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoStroyModel.OrderProduct" Width="1.5" PointX="5.25" PointY="3.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="DemoStroyModel.PickUpPoint" Width="1.5" PointX="0.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoStroyModel.PickUpPoint" Width="1.5" PointX="0.75" PointY="10" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoStroyModel.Product" Width="1.5" PointX="3" PointY="2.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="DemoStroyModel.Role" Width="1.5" PointX="1.5" PointY="17.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="DemoStroyModel.Status" Width="1.5" PointX="0.75" PointY="12.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoStroyModel.Role" Width="1.5" PointX="1.5" PointY="18.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoStroyModel.Status" Width="1.5" PointX="0.75" PointY="12.375" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoStroyModel.Supplier" Width="1.5" PointX="0.75" PointY="7.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="DemoStroyModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="7.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="DemoStroyModel.User" Width="1.5" PointX="0.75" PointY="14.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoStroyModel.User" Width="1.5" PointX="0.75" PointY="14.625" IsExpanded="true" />
         <AssociationConnector Association="DemoStroyModel.FK_Product_Category" ManuallyRouted="false" />
         <AssociationConnector Association="DemoStroyModel.FK_Product_Manufacturer" ManuallyRouted="false" />
         <AssociationConnector Association="DemoStroyModel.FK_Order_PickUpPoint" ManuallyRouted="false" />

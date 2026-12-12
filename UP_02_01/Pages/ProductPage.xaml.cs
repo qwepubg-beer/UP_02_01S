@@ -34,7 +34,7 @@ namespace UP_02_01.Pages
         {
             if (Core.AuthUsers != null)
             {
-                switch(Core.AuthUsers.RoleId)
+                switch(Core.AuthUsers.RoleID)
                 {
                     case 1:
                         AdminMenu.Visibility = Visibility.Visible;
@@ -53,7 +53,7 @@ namespace UP_02_01.Pages
         }
         private void load()
         {
-            Products = new ObservableCollection<Product>(Core.BuildEntities.Product.Where(a => a.IsActive).ToList());
+            Products = new ObservableCollection<Product>(Core.BuildEntities.Product.Where(a => !a.isDeleted).ToList());
             Suppliers = new ObservableCollection<Supplier>(Core.BuildEntities.Supplier.ToList());
             SupplierCmb.ItemsSource = Suppliers;
             ProductsListView.ItemsSource = Products;
@@ -93,7 +93,7 @@ namespace UP_02_01.Pages
         {
             if (SupplierCmb.SelectedItem != null)
             {
-                SupplierCmb.ItemsSource= Suppliers.Where(a=>a.Id== SupplierCmb.SelectedValue as int?).ToList();
+                SupplierCmb.ItemsSource= Suppliers.Where(a=>a.ID== SupplierCmb.SelectedValue as int?).ToList();
             }
         }
     }

@@ -19,7 +19,7 @@ namespace UP_02_01
             this.OrderProduct = new HashSet<OrderProduct>();
         }
     
-        public int Id { get; set; }
+        public int ID { get; set; }
         public Nullable<System.DateTime> CreatedAt { get; set; }
         public Nullable<System.DateTime> ArrivedAt { get; set; }
         public int PickUpPointID { get; set; }
@@ -27,6 +27,7 @@ namespace UP_02_01
         public string CodeForTaking { get; set; }
         public int StatusID { get; set; }
         public string Article { get; set; }
+        public bool isDeleted { get; set; }
     
         public virtual PickUpPoint PickUpPoint { get; set; }
         public virtual Status Status { get; set; }

@@ -36,7 +36,7 @@ namespace UP_02_01.Pages
         }
         private void loadMenu()
         {
-            if (Core.AuthUsers.RoleId == 1) { AdminMenu.Visibility = Visibility.Visible; }
+            if (Core.AuthUsers.RoleID == 1) { AdminMenu.Visibility = Visibility.Visible; }
         }
         private void GoToEditWindow_Click(object sender, RoutedEventArgs e)
         {
