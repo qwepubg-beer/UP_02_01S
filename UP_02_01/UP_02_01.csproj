@@ -181,7 +181,7 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <None Include="docs\bak.docx" />
+    <None Include="docs\bak.pdf" />
     <None Include="docs\DemoToys.bak" />
     <None Include="docs\ERD.pdf" />
     <None Include="docs\алгоритм разработки приложения.pdf" />
